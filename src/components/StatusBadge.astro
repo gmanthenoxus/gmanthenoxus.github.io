@@ -1,0 +1,46 @@
+---
+/*
+  StatusBadge: the single source of truth for build status across the site.
+  One color logic, reused everywhere (home, builds, passion pages, project cards).
+  Honest taxonomy from CLAUDE.md: shipped, building, planned, idea.
+  No emoji. The dot carries the state; "building" gets a live pulse.
+*/
+interface Props {
+  status: 'shipped' | 'building' | 'planned' | 'idea';
+  class?: string;
+}
+
+const { status, class: extra = '' } = Astro.props;
+
+const styles: Record<Props['status'], { wrap: string; dot: string; label: string }> = {
+  shipped: {
+    wrap: 'bg-noxus-green/10 text-noxus-green',
+    dot: 'bg-noxus-green',
+    label: 'Shipped',
+  },
+  building: {
+    wrap: 'bg-noxus-green/10 text-noxus-green',
+    dot: 'bg-noxus-green animate-pulse',
+    label: 'Building',
+  },
+  planned: {
+    wrap: 'bg-noxus-blue/10 text-noxus-blue',
+    dot: 'bg-noxus-blue',
+    label: 'Planned',
+  },
+  idea: {
+    wrap: 'bg-muted/15 text-muted',
+    dot: 'bg-muted',
+    label: 'Idea',
+  },
+};
+
+const s = styles[status];
+---
+
+<span
+  class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wide ${s.wrap} ${extra}`}
+>
+  <span class={`h-1.5 w-1.5 rounded-full ${s.dot}`}></span>
+  {s.label}
+</span>

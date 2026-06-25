@@ -13,28 +13,31 @@ Shared log for the Noxus site rework. Both tools read this at the start of a tas
 - Astro 7 + Tailwind 4 + React 19 at root. Deploy workflow in `.github/workflows`.
 - shadcn initialized and themed to Noxus brand in `src/styles/global.css` (primary = green, accent = blue, `.dark` = night palette; Noxus `@theme` tokens preserved). Dark mode wired. So far only `src/components/ui/button.tsx` exists. Deps include class-variance-authority, clsx, tailwind-merge, lucide-react, radix-ui, tw-animate-css.
 - Content collections in `src/content.config.ts`: passions (7, in Moses' voice, sports is rich with stats/favorites/trivia), projects (4: Athlee featured/building, anime quiz building, 2 ideas), posts (empty).
-- Pages: `index.astro` (direction-B home on real data: hero + passions grid + Athlee feature + builds peek + footer), `passions/index.astro`, `passions/[id].astro` (template with stats/favorites/trivia). `Nav.astro`, `Footer.astro` components.
-- NOT installed yet: astro-icon, gsap, lenis.
-- Known debt: current pages use emoji as icons and the legacy-ish layout. These get rebuilt to the design system (no emoji). Home `index.astro` Phase 2 layout is a placeholder to be redesigned.
+- Pages: `index.astro` (direction-B home on real data: hero + passions grid + Athlee feature + builds peek + footer), `passions/index.astro`, `passions/[id].astro` (template with stats/favorites/trivia), `components.astro` (living style guide, see below). `Nav.astro`, `Footer.astro`, `StatusBadge.astro` components.
+- Installed: astro-icon (+ @iconify-json/lucide), gsap, lenis. `astro-icon` wired in `astro.config.mjs` with `iconDir: 'src/icons'`.
+- shadcn primitives added: button, badge, card, dialog, tabs, accordion, tooltip (in `src/components/ui/`).
+- Design system page `/components` is live: color tokens + brand gradient, type scale, status badges, the icon A/B test, shadcn primitives (themed) as a React island, and three motion demos (scroll-reveal via gsap ScrollTrigger, CSS hover-lift, one-shot gradient sweep). Lenis smooth-scroll is page-scoped on `/components` only for now; move to Layout once direction is locked. All motion guards `prefers-reduced-motion` (content visible by default, so reduced-motion + no-JS always show final state). A page-local dark-mode toggle is on the page for theme checking.
+- `StatusBadge.astro` is the shared status primitive (shipped/building/planned/idea), one color logic, dot + label, "building" pulses. Home still uses inline status logic; migrate it to StatusBadge in the page rebuild.
+- Custom motif placeholders in `src/icons/passion-<id>.svg` (anime, music, sports, games, tech, fitness, sneakers) for the A/B; deliberate placeholders, not final art.
+- Known debt: home `index.astro` + passion pages still use emoji from frontmatter and the legacy-ish layout; these get rebuilt to the chosen icon set (no emoji). Home Phase 2 layout is a placeholder to be redesigned.
 
 ## Next for Claude Code (build brief)
 
-Goal: stand up the design system, then build the `/components` page. Follow `/docs/COMPONENT-AND-MOTION-SPEC.md`.
+Design system + `/components` page are DONE and build clean (10 pages, no errors). Verify in `npm run dev` at `/components`.
 
-1. Install libs: `npm install astro-icon @iconify-json/lucide gsap lenis`. Add `astro-icon` to `astro.config.mjs` integrations.
-2. Add shadcn primitives we need: `npx shadcn@latest add badge card dialog tabs accordion tooltip`.
-3. Build `/components` page (a living style guide) showing: color tokens + gradient, type scale (Barlow/Inter), the shadcn primitives themed to Noxus, status badges (shipped/building/planned/idea), and motion demos (a scroll-reveal, a hover-lift, a gradient sweep) using gsap + a `prefers-reduced-motion` guard.
-4. Icon A/B test on that page: render the 7 passions twice, once with clean Lucide icons (astro-icon `lucide:` set), once with placeholder custom-motif slots (local SVGs in `src/icons/`), side by side, so Moses picks. Do NOT use emoji anywhere (hard rule).
-5. Update this file + commit. Then Cowork reviews and we pick the icon direction.
+Awaiting Cowork review + Moses' icon decision (Lucide vs custom motifs vs hybrid). After the icon direction is locked:
 
-After approval: rebuild shared blocks (StatStrip, FavoriteCard, Trivia, FeatureBlock) to the icon set, then build Sports as the fully bespoke immersive vertical slice.
+1. Rebuild the shared composed blocks to the chosen icon set, no emoji: StatStrip, FavoriteCard, Trivia, FeatureBlock.
+2. Migrate home + passion pages off frontmatter emoji onto the icon set; route status through `StatusBadge.astro`.
+3. Build Sports as the fully bespoke immersive vertical slice (own accent, motif, signature interaction) per `/docs/COMPONENT-AND-MOTION-SPEC.md`.
+4. Promote Lenis from page-scoped to the shared Layout once confirmed it feels right site-wide.
 
 ## Open questions
 
-- Icon direction: Lucide vs custom motifs (decide from the A/B on `/components`).
+- Icon direction: Lucide vs custom motifs (decide from the A/B on `/components`). THIS IS THE BLOCKER for the next build step.
 - Whether any roadmap/quest view appears, and how prominently.
 - Exact launch engagement piece (quiz vs poll vs sharable).
-- 21st.dev MCP + ui-ux-pro Max: not connected yet (Moses adding 21st.dev key; ui-ux-pro source TBD).
+- 21st.dev MCP + ui-ux-pro Max + shadcn MCP: now connected and working in Claude Code. shadcn wired into the project (components.json, cn util, themed tokens). 21st.dev available for component flair.
 
 ## Decisions log
 
