@@ -35,8 +35,8 @@ This Cowork sandbox cannot reach npm (403) or write git locks in the mounted `.g
 
 ## Open questions
 
-- Final visual direction (2 to 3 mockups to be shown before committing).
 - Whether any roadmap/quest view appears, and how prominently.
+- Exact engagement piece for launch (quiz vs poll vs sharable).
 
 ## Decisions log
 
