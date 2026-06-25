@@ -1,20 +1,213 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+
+const passions = (await getCollection('passions')).sort((a, b) => a.data.order - b.data.order);
+const allProjects = await getCollection('projects');
+const featured = allProjects.find((p) => p.data.featured);
+const builds = allProjects.filter((p) => !p.data.featured);
+
+const navLinks = [
+  { label: 'Passions', href: '/passions' },
+  { label: 'Builds', href: '/builds' },
+  { label: 'Athlee', href: '/athlee' },
+  { label: 'Play', href: '/play' },
+  { label: 'Writing', href: '/writing' },
+  { label: 'About', href: '/about' },
+];
+
+const statusStyles: Record<string, string> = {
+  shipped: 'bg-[rgba(0,135,83,0.12)] text-noxus-green',
+  building: 'bg-[rgba(0,135,83,0.12)] text-noxus-green',
+  planned: 'bg-[rgba(1,33,105,0.10)] text-noxus-blue',
+  idea: 'bg-black/5 text-muted',
+};
+const statusLabel: Record<string, string> = {
+  shipped: 'Shipped',
+  building: 'Building',
+  planned: 'Planned',
+  idea: 'Idea',
+};
 ---
 
-<Layout title="Noxus: building in progress">
-  <main class="min-h-screen grid place-items-center bg-surface px-6">
-    <div class="max-w-xl text-center">
-      <p class="font-heading text-sm font-semibold uppercase tracking-[0.2em] text-noxus-green">
-        Noxus
-      </p>
-      <h1 class="mt-4 font-heading text-5xl font-bold leading-tight text-noxus-gradient sm:text-6xl">
-        Something is being built here.
-      </h1>
-      <p class="mt-6 text-lg text-muted">
-        The new home for my projects, my seven passions, and the things I make.
-        Back soon, and you will get to play with some of it.
-      </p>
+<Layout title="Noxus: come play, then watch me build">
+  <div class="relative overflow-hidden bg-night text-white">
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background: radial-gradient(60% 50% at 18% 0%, rgba(0,176,108,0.22), transparent), radial-gradient(50% 50% at 92% 12%, rgba(1,33,105,0.5), transparent)"
+    >
     </div>
-  </main>
+
+    <div class="relative mx-auto max-w-6xl px-6 sm:px-8">
+      <nav class="flex items-center justify-between py-7">
+        <a href="/" class="font-heading text-2xl font-extrabold tracking-tight">
+          the<span
+            class="bg-clip-text text-transparent"
+            style="background-image: linear-gradient(120deg, #00b06c, #3b6fe0)">noxus</span
+          >
+        </a>
+        <div class="hidden gap-7 text-sm text-white/60 md:flex">
+          {navLinks.map((l) => <a href={l.href} class="transition-colors hover:text-white">{l.label}</a>)}
+        </div>
+        <a
+          href="/contact"
+          class="rounded-full border border-white/15 px-4 py-2 font-heading text-sm font-semibold transition-colors hover:bg-white/5"
+          >Contact</a
+        >
+      </nav>
+
+      <section class="grid items-center gap-10 py-14 lg:grid-cols-[1.25fr_0.9fr] lg:py-20">
+        <div>
+          <p class="font-heading text-xs font-bold uppercase tracking-[0.22em] text-noxus-green-bright">
+            Noxus / Moses Gana
+          </p>
+          <h1 class="mt-4 font-heading text-5xl font-extrabold leading-[0.98] sm:text-6xl lg:text-7xl">
+            Come <span
+              class="bg-clip-text text-transparent"
+              style="background-image: linear-gradient(120deg, #00b06c, #3b6fe0)">play</span
+            >,<br />then watch me build.
+          </h1>
+          <p class="mt-6 max-w-xl text-lg text-white/60">
+            Seven passions turned into tools. Take a quiz, pick a side, try a demo. Stick around and
+            you will see exactly what is real and what is next.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href="/play"
+              class="rounded-2xl px-7 py-4 font-heading text-base font-bold text-white"
+              style="background-image: linear-gradient(120deg, #008753, #012169)">Start with a quiz</a
+            >
+            <a
+              href="/builds"
+              class="rounded-2xl border border-white/15 px-7 py-4 font-heading text-base font-bold transition-colors hover:bg-white/5"
+              >See the builds</a
+            >
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <p class="font-heading text-xs font-bold uppercase tracking-[0.18em] text-noxus-green-bright">
+            Daily play
+          </p>
+          <h2 class="mt-2 font-heading text-2xl font-bold">Which anime world would you survive in?</h2>
+          <p class="mt-1 text-sm text-white/55">Three questions. Get a result worth sharing.</p>
+          <div class="mt-5 space-y-2.5">
+            <button
+              class="flex w-full items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-left font-medium transition-colors hover:border-noxus-green-bright hover:bg-[rgba(0,176,108,0.08)]"
+              >Re:Zero <span class="font-heading text-noxus-green-bright">A</span></button
+            >
+            <button
+              class="flex w-full items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-left font-medium transition-colors hover:border-noxus-green-bright hover:bg-[rgba(0,176,108,0.08)]"
+              >Solo Leveling <span class="font-heading text-noxus-green-bright">B</span></button
+            >
+            <button
+              class="flex w-full items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-left font-medium transition-colors hover:border-noxus-green-bright hover:bg-[rgba(0,176,108,0.08)]"
+              >Frieren <span class="font-heading text-noxus-green-bright">C</span></button
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-wrap gap-2.5 pb-16">
+        {
+          passions.map((p) => (
+            <span class="rounded-full border border-white/10 px-4 py-2 font-heading text-sm font-semibold text-white/80">
+              <span class="mr-2">{p.data.emoji}</span>{p.data.name}
+            </span>
+          ))
+        }
+      </section>
+    </div>
+  </div>
+
+  <section class="mx-auto max-w-6xl px-6 py-20 sm:px-8">
+    <p class="font-heading text-xs font-bold uppercase tracking-[0.2em] text-noxus-green">The seven passions</p>
+    <h2 class="mt-3 font-heading text-3xl font-bold text-ink sm:text-4xl">Everything here grows from one of these.</h2>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        passions.map((p) => (
+          <a
+            href={`/passions/${p.id}`}
+            class="group rounded-2xl border border-line p-6 transition-colors hover:border-noxus-green"
+          >
+            <div class="text-3xl">{p.data.emoji}</div>
+            <h3 class="mt-3 font-heading text-xl font-bold text-ink">{p.data.name}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{p.data.blurb}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    featured && (
+      <section class="bg-surface">
+        <div class="mx-auto max-w-6xl px-6 py-20 sm:px-8">
+          <p class="font-heading text-xs font-bold uppercase tracking-[0.2em] text-noxus-green">Featured</p>
+          <div class="mt-6 overflow-hidden rounded-3xl border border-line bg-white">
+            <div class="h-2 w-full" style="background-image: linear-gradient(120deg, #008753, #012169)" />
+            <div class="p-8 sm:p-10">
+              <div class="flex flex-wrap items-center gap-3">
+                <h2 class="font-heading text-3xl font-extrabold text-ink">{featured.data.title}</h2>
+                <span class={`rounded-md px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wide ${statusStyles[featured.data.status]}`}>
+                  {statusLabel[featured.data.status]}
+                </span>
+              </div>
+              <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink/80">{featured.data.summary}</p>
+              <div class="mt-7 flex flex-wrap gap-3">
+                <a href="/athlee" class="rounded-xl px-6 py-3 font-heading text-sm font-bold text-white" style="background-image: linear-gradient(120deg, #008753, #012169)">
+                  The full story
+                </a>
+                {featured.data.liveUrl && (
+                  <a href={featured.data.liveUrl} class="rounded-xl border border-line px-6 py-3 font-heading text-sm font-bold text-ink transition-colors hover:bg-surface">
+                    Watch on Instagram
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="mx-auto max-w-6xl px-6 py-20 sm:px-8">
+    <div class="flex items-end justify-between">
+      <div>
+        <p class="font-heading text-xs font-bold uppercase tracking-[0.2em] text-noxus-green">Selected builds</p>
+        <h2 class="mt-3 font-heading text-3xl font-bold text-ink sm:text-4xl">Honest about what is real.</h2>
+      </div>
+      <a href="/builds" class="hidden font-heading text-sm font-semibold text-noxus-blue hover:underline sm:block">All builds</a>
+    </div>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        builds.map((b) => (
+          <a href={`/builds/${b.id}`} class="group flex flex-col rounded-2xl border border-line p-6 transition-colors hover:border-noxus-green">
+            <span class={`self-start rounded-md px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wide ${statusStyles[b.data.status]}`}>
+              {statusLabel[b.data.status]}
+            </span>
+            <h3 class="mt-4 font-heading text-lg font-bold text-ink">{b.data.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{b.data.summary}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <footer class="bg-night text-white">
+    <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <div>
+        <div class="font-heading text-xl font-extrabold">
+          the<span class="bg-clip-text text-transparent" style="background-image: linear-gradient(120deg, #00b06c, #3b6fe0)">noxus</span>
+        </div>
+        <p class="mt-1 text-sm text-white/50">Built by Moses Gana. UK.</p>
+      </div>
+      <div class="flex flex-wrap gap-5 font-heading text-sm font-semibold text-white/70">
+        <a href="https://github.com/gmanthenoxus" class="hover:text-white">GitHub</a>
+        <a href="https://instagram.com/just.callme_noxus" class="hover:text-white">Instagram</a>
+        <a href="https://instagram.com/_athlee" class="hover:text-white">Athlee</a>
+        <a href="mailto:thisisnoxus@gmail.com" class="hover:text-white">Email</a>
+      </div>
+    </div>
+  </footer>
 </Layout>

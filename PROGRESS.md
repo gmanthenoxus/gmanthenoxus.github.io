@@ -4,7 +4,7 @@ Living state for the Noxus site rework. Orchestrator-maintained, kept short and 
 
 ## Current phase
 
-Phase 0: Foundation. Astro project stood up and themed. Verifying build, then done.
+Phase 2/3: Home page built in direction B on real content. Next: passion/build/Athlee pages + the Play engagement piece (shadcn init here).
 
 ## Done
 
@@ -19,10 +19,15 @@ Phase 0: Foundation. Astro project stood up and themed. Verifying build, then do
 - Content collections defined in `src/content.config.ts` (projects, passions, posts) with honest status taxonomy + empty stub folders.
 - `astro.config.mjs` site set; `tsconfig` `@/*` alias added; package name fixed.
 
-## In flight (Phase 0)
+- Phase 1 docs: `/docs/IA-FLOW.md`, `/docs/UI-UX-BRIEF.md`, 3 mockups in `/docs/mockups`. Direction B (disciplined) chosen.
+- Home hero built in direction B (dark stage, gradient, quiz teaser, passions).
+- Content migrated: 7 passions (in Moses' voice) + 4 builds (Athlee featured/building, anime quiz building, 2 ideas) in collections.
+- Home expanded on real data: passions grid, Athlee feature, selected-builds peek, footer with real socials.
 
-- Moses to verify `npm run dev` renders the placeholder, then commit. That closes Phase 0.
-- shadcn deferred to the first real component (start of Phase 3): no point initializing a component library before there is UI to build. `npx shadcn init` then.
+## In flight
+
+- Moses to verify the expanded home renders, then commit.
+- shadcn deferred to the first real component (start of Phase 3): `npx shadcn init` then.
 
 ## Workflow note (environment constraint)
 
@@ -49,3 +54,4 @@ This Cowork sandbox cannot reach npm (403) or write git locks in the mounted `.g
 - Content rule: no AI em-dash character in any published copy.
 - shadcn: initialized at first-component time (Phase 3), not Phase 0.
 - Tailwind v4 uses CSS-based config (`@theme` in `global.css`), no `tailwind.config.js`.
+- Visual direction: B (Bold Arcade) with Editorial discipline. Engagement-forward, dark hero, kept classy with strong type and whitespace. Mockups in `/docs/mockups`.

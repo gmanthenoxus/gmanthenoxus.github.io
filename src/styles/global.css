@@ -17,6 +17,11 @@
   --color-noxus-green: #008753;
   --color-noxus-blue: #012169;
 
+  /* Dark hero palette (direction B) */
+  --color-night: #0a0f1c;
+  --color-night-soft: #0c1322;
+  --color-noxus-green-bright: #00b06c;
+
   /* Typography */
   --font-heading: "Barlow", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
