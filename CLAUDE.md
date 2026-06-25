@@ -46,6 +46,11 @@ Athlee / AthleHub is the **featured case study** (the one piece with real tracti
 - **Teach as you go.** He wants to truly understand what gets built. Explain the parts, the why behind decisions, and the tradeoffs. Do not just hand over finished code with no explanation.
 - **Be direct, no fluff.** Give real recommendations, not "it depends." If an idea has a problem, say so. He values useful pushback over polite agreement. (See his operating profile: attack the premise, name the tradeoff, lead with the uncomfortable conclusion.)
 - **Nothing is lost.** Before destructive changes, the old Jekyll site should be archived/tagged so we can always roll back.
+- **Change management (standing rule).** If anything in this file, in `ME.md`, or in the reasoning behind a past decision needs to change as the project evolves, propose the change and get Moses' sign-off first, then update the file. Keep `ME.md` current as Moses' profile, voice, and brand evolve. Never silently rewrite an instruction or a decision.
+
+## Tooling decision (recorded)
+
+Agents are sourced as lightweight definitions adapted from **VoltAgent/awesome-claude-code-subagents**, with workflow ideas borrowed from **garrytan/gstack** (CLAUDE.md as the spine, role separation, a QA/release gate). The heavyweight **ruvnet/ruflo** swarm harness was evaluated and shelved: overkill for a content site and counter to the "understand each part / reduce tokens" goals. Revisit ruflo only if the Athlee/AthleHub app is built at scale. Planned custom agents: `noxus-copywriter`, `ui-ux-reviewer`, `astro-frontend`, optional `qa-prelaunch`. Search/planning use the built-in Explore and Plan agents.
 
 ## Voice and content rules (for anything published)
 
