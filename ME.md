@@ -82,6 +82,7 @@ Don't:
 - No corporate tone, ever.
 - No AI clichés ("in today's fast-paced world," "delve," "unlock," "elevate," "game-changer," "great question").
 - No AI em-dash character anywhere in content.
+- No emoji as icons or UI decoration. Use the chosen icon set.
 - No overselling or fake metrics.
 
 ---

@@ -29,6 +29,33 @@ const passions = defineCollection({
     emoji: z.string().optional(),
     blurb: z.string(),
     order: z.number().default(0),
+    tagline: z.string().optional(),
+    stats: z
+      .array(z.object({ label: z.string(), value: z.string(), note: z.string().optional() }))
+      .default([]),
+    favorites: z
+      .array(
+        z.object({
+          title: z.string(),
+          rating: z.number().optional(),
+          tags: z.array(z.string()).default([]),
+          why: z.string(),
+          meta: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+        })
+      )
+      .default([]),
+    trivia: z
+      .array(
+        z.object({
+          question: z.string(),
+          options: z.array(z.object({ text: z.string(), correct: z.boolean().default(false) })),
+          explanation: z.string().optional(),
+        })
+      )
+      .default([]),
+    links: z
+      .array(z.object({ name: z.string(), url: z.string(), note: z.string().optional() }))
+      .default([]),
   }),
 });
 
