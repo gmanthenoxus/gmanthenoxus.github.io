@@ -1,0 +1,14 @@
+# OS
+.DS_Store
+
+# Jekyll (legacy site)
+docs/_site/
+docs/.jekyll-cache/
+docs/.jekyll-metadata
+
+# Node / Astro (incoming stack)
+node_modules/
+dist/
+.astro/
+.env
+.env.*
