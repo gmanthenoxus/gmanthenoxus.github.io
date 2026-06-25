@@ -1,0 +1,82 @@
+---
+import { Icon } from 'astro-icon/components';
+import StatusBadge from '../StatusBadge.astro';
+
+/*
+  FeatureBlock: the Athlee-style featured callout. A bordered card with the
+  brand gradient top accent, eyebrow, title + status, summary, and CTAs.
+  Reused for any "the one with receipts" highlight. Gradient stays brand
+  (the identity); --accent tints the eyebrow.
+*/
+interface Link {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+interface Props {
+  eyebrow?: string;
+  title: string;
+  summary: string;
+  status?: 'shipped' | 'building' | 'planned' | 'idea';
+  primary?: Link;
+  secondary?: Link[];
+  accent?: string;
+  class?: string;
+}
+
+const {
+  eyebrow = 'Featured',
+  title,
+  summary,
+  status,
+  primary,
+  secondary = [],
+  accent = '#008753',
+  class: extra = '',
+} = Astro.props;
+---
+
+<div
+  class={`overflow-hidden rounded-3xl border border-line bg-white ${extra}`}
+  style={`--accent:${accent}`}
+>
+  <div class="bg-noxus-gradient h-2 w-full"></div>
+  <div class="p-8 sm:p-10">
+    <p class="font-heading text-xs font-bold uppercase tracking-[0.2em]" style="color:var(--accent)">
+      {eyebrow}
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-3">
+      <h2 class="font-heading text-3xl font-extrabold text-ink">{title}</h2>
+      {status && <StatusBadge status={status} />}
+    </div>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink/80">{summary}</p>
+
+    {
+      (primary || secondary.length > 0) && (
+        <div class="mt-7 flex flex-wrap gap-3">
+          {primary && (
+            <a
+              href={primary.href}
+              class="inline-flex items-center gap-2 rounded-xl px-6 py-3 font-heading text-sm font-bold text-white transition-transform hover:scale-[1.02]"
+              style="background-image: linear-gradient(120deg, #008753, #012169)"
+            >
+              {primary.label}
+              <Icon name="lucide:arrow-right" class="h-4 w-4" />
+            </a>
+          )}
+          {secondary.map((l) => (
+            <a
+              href={l.href}
+              target={l.external ? '_blank' : undefined}
+              rel={l.external ? 'noopener noreferrer' : undefined}
+              class="inline-flex items-center gap-2 rounded-xl border border-line px-6 py-3 font-heading text-sm font-bold text-ink transition-colors hover:bg-surface"
+            >
+              {l.label}
+              {l.external && <Icon name="lucide:external-link" class="h-4 w-4" />}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</div>
