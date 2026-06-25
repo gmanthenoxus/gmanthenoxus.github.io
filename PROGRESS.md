@@ -25,16 +25,17 @@ Shared log for the Noxus site rework. Both tools read this at the start of a tas
 
 Design system + `/components` page are DONE and build clean (10 pages, no errors). Verify in `npm run dev` at `/components`.
 
-Awaiting Cowork review + Moses' icon decision (Lucide vs custom motifs vs hybrid). After the icon direction is locked:
+Icon direction LOCKED: hybrid (Lucide for UI, `passion-<id>` motifs for passions). Next, in order:
 
-1. Rebuild the shared composed blocks to the chosen icon set, no emoji: StatStrip, FavoriteCard, Trivia, FeatureBlock.
-2. Migrate home + passion pages off frontmatter emoji onto the icon set; route status through `StatusBadge.astro`.
-3. Build Sports as the fully bespoke immersive vertical slice (own accent, motif, signature interaction) per `/docs/COMPONENT-AND-MOTION-SPEC.md`.
-4. Promote Lenis from page-scoped to the shared Layout once confirmed it feels right site-wide.
+1. Add a shared passion icon helper so the hybrid is codified once (passion id -> motif name + accent), consumed by all blocks. No emoji.
+2. Rebuild the shared composed blocks to the icon set: StatStrip, FavoriteCard, Trivia, FeatureBlock.
+3. Migrate home + passion pages off frontmatter emoji onto the motif set; route status through `StatusBadge.astro`.
+4. Build Sports as the fully bespoke immersive vertical slice (own accent, motif, signature interaction) per `/docs/COMPONENT-AND-MOTION-SPEC.md`.
+5. Promote Lenis from page-scoped to the shared Layout once confirmed it feels right site-wide.
 
 ## Open questions
 
-- Icon direction: Lucide vs custom motifs (decide from the A/B on `/components`). THIS IS THE BLOCKER for the next build step.
+- Icon direction: DECIDED (hybrid). Lucide for general UI, custom motifs (`src/icons/passion-<id>.svg`) for the seven passions. Open sub-question: are the placeholder motifs good enough for launch, or do we commission/redraw final passion art? (Decide before/at QA.)
 - Whether any roadmap/quest view appears, and how prominently.
 - Exact launch engagement piece (quiz vs poll vs sharable).
 - 21st.dev MCP + ui-ux-pro Max + shadcn MCP: now connected and working in Claude Code. shadcn wired into the project (components.json, cn util, themed tokens). 21st.dev available for component flair.
@@ -48,4 +49,5 @@ Awaiting Cowork review + Moses' icon decision (Lucide vs custom motifs vs hybrid
 - Brand: Noxus brand, Moses the person. Drop the "49" count.
 - Tooling: light agents (VoltAgent + gstack ideas); ruflo shelved. shadcn in use; 21st.dev + ui-ux-pro pending.
 - Hard content/UI rules: no AI em-dash; no emoji as icons; components designed intentionally, not copied from legacy; motion is core; each passion page feels personal.
+- Icon system: HYBRID (decided from `/components` A/B). Lucide line set for general UI (nav, buttons, status, affordances); bespoke per-passion motifs (`src/icons/passion-<id>.svg`) for the seven passions. Current motifs are placeholders; final art TBD.
 - Working model: Claude Code builds, Cowork plans/designs/reviews, PROGRESS.md is the shared log.
