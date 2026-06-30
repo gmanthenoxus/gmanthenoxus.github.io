@@ -1,6 +1,6 @@
 # PROGRESS
 
-Shared log for the Noxus site rework. Both tools read this at the start of a task and update it after any change. For who Moses is + voice see `ME.md`; for rules + decisions see `CLAUDE.md`/`AGENTS.md`; for strategy see `REWORK_PLAN.md`; for design see `/docs/UI-UX-BRIEF.md` and `/docs/COMPONENT-AND-MOTION-SPEC.md`.
+Shared log for the Noxus site rework. Both tools read this at the start of a task and update it after any change. For who Moses is + voice see `ME.md`; for rules + decisions see `CLAUDE.md`/`AGENTS.md`; for strategy see `REWORK_PLAN.md`; for the current phase see `/docs/PHASE-1.md`.
 
 ## Working model
 
@@ -10,33 +10,20 @@ Shared log for the Noxus site rework. Both tools read this at the start of a tas
 
 ## Current state (verified on disk)
 
-- Astro 7 + Tailwind 4 + React 19 at root. Deploy workflow in `.github/workflows`.
-- shadcn initialized and themed to Noxus brand in `src/styles/global.css` (primary = green, accent = blue, `.dark` = night palette; Noxus `@theme` tokens preserved). Dark mode wired. So far only `src/components/ui/button.tsx` exists. Deps include class-variance-authority, clsx, tailwind-merge, lucide-react, radix-ui, tw-animate-css.
-- Content collections in `src/content.config.ts`: passions (7, in Moses' voice, sports is rich with stats/favorites/trivia), projects (4: Athlee featured/building, anime quiz building, 2 ideas), posts (empty).
-- Pages: `index.astro` (direction-B home on real data: hero + passions grid + Athlee feature + builds peek + footer), `passions/index.astro`, `passions/[id].astro` (template with stats/favorites/trivia), the `/components` library (see below). `Nav.astro`, `Footer.astro`, `StatusBadge.astro` components.
-- Component library is now a docs SITE, not one page (Moses' call): `/components/index.astro` lists cards grouped by type from `src/lib/componentLibrary.ts` (the registry: slug/name/category/status/summary); each card links to `/components/<slug>` with a "When to use / Avoid" terms block + live examples. Shared shell `src/components/docs/DocPage.astro` + example frame `src/components/docs/Demo.astro` (light/dark tone). 13 pages live: colors, typography, icons, buttons, status-badge, badges, interactive-primitives, card, stat-strip, favorite-card, feature-block, trivia, motion. Old monolithic `components.astro` deleted. It grows as the site grows: add a registry entry + a page.
-- Button system DECIDED (Moses): solid green is the primary everywhere; the brand gradient is a one-off reserved for the Home hero CTA only. Applied: `FeatureBlock` primary, `Trivia` next/result button, and the home Athlee CTA are now solid green; home hero "Start with a quiz" keeps the gradient. Documented on `/components/buttons`.
-- Installed: astro-icon (+ @iconify-json/lucide), gsap, lenis. `astro-icon` wired in `astro.config.mjs` with `iconDir: 'src/icons'`.
-- shadcn primitives added: button, badge, card, dialog, tabs, accordion, tooltip (in `src/components/ui/`).
-- Design system page `/components` is live: color tokens + brand gradient, type scale, status badges, the icon A/B test, shadcn primitives (themed) as a React island, and three motion demos (scroll-reveal via gsap ScrollTrigger, CSS hover-lift, one-shot gradient sweep). Lenis smooth-scroll is page-scoped on `/components` only for now; move to Layout once direction is locked. All motion guards `prefers-reduced-motion` (content visible by default, so reduced-motion + no-JS always show final state). A page-local dark-mode toggle is on the page for theme checking.
-- `StatusBadge.astro` is the shared status primitive (shipped/building/planned/idea), one color logic, dot + label, "building" pulses. Home still uses inline status logic; migrate it to StatusBadge in the page rebuild.
-- Shared composed blocks BUILT + rebuilt to the general A/C card (`src/components/blocks/`): `StatStrip.astro`, `FavoriteCard.astro` (Lucide-star rating, no emoji), `FeatureBlock.astro` (Athlee-style, reuses StatusBadge), `Trivia.tsx` (React island, interactive reveal + score, feeds Play). All accent-driven via a `--accent` CSS var and theme-aware via a `tone` prop (light default / dark). The general A/C card is APPROVED (Moses) with NO gradient top accent; its hover (accent border + glow, both tones) lives in `global.css` as `.card-ac` / `.card-ac-light` / `.card-ac-dark`, reduced-motion guarded. Gradient top accent removed from FeatureBlock, the home Athlee block, and the `/card-lab` reference card.
-- `src/lib/passions.ts`: the hybrid icon registry (single source of truth). Per passion: motif (`passion-<id>`), Lucide UI glyph, and a PROPOSED accent (anime violet, music pink, sports orange, games blue, tech cyan, fitness green, sneakers gold). Accents are tunable; change here and all blocks re-theme. Confirm per passion with Moses.
-- `/components` now also documents the composed blocks with real Sports data and the proposed Sports accent. Page hydrates two islands (PrimitivesIsland, Trivia).
-- Custom motif placeholders in `src/icons/passion-<id>.svg` (anime, music, sports, games, tech, fitness, sneakers) for the A/B; deliberate placeholders, not final art.
-- Known debt: home `index.astro` + passion pages still use emoji from frontmatter and the legacy-ish layout; these get rebuilt to the chosen icon set (no emoji). Home Phase 2 layout is a placeholder to be redesigned.
+- PIVOT (30 June 2026): reset to discovery-first. The first Astro build (themed Astro 7 + Tailwind 4 + React 19, shadcn, the `/components` library, the A/C card system, button rule, passion registry, shared blocks, home + passion pages) was ARCHIVED to the `legacy2` branch (commit `2e33acc`, full build, recoverable in whole or part). The original Jekyll site remains on `jekyll-v1` (+ `/legacy` folder).
+- `main` working tree is now a CLEAN SLATE for the redesign: `/public`, `/src` (`components`, `pages`, `styles`, all empty with `.gitkeep`), `/docs`. No Astro app, package.json, or config on main right now (all on `legacy2`).
+- Kept at root for context: `CLAUDE.md`/`AGENTS.md` (rules), `ME.md` (who Moses is + voice), `REWORK_PLAN.md` (strategy), `README.md`. Deploy workflow `.github/workflows` still present but dormant (no app to build until Phase 2).
+- `/docs/PHASE-1.md` is the live discovery doc: visual style, pages, one-liner, how people find the tools, content (who am I / what is Noxus / tools), wireframes. Each field seeded with a DRAFT from `ME.md` for Moses to confirm or replace. `/docs/wireframes/` awaits sketch uploads.
 
-## Next for Claude Code (build brief)
+## Next
 
-Design system + `/components` page are DONE and build clean (10 pages, no errors). Verify in `npm run dev` at `/components`.
+Phase 1 is PLANNING ONLY (no code). In order:
 
-Icon registry + 4 shared blocks DONE and documented on `/components` (build clean, 10 pages). Done so far: (1) passion registry `src/lib/passions.ts`, (2) StatStrip / FavoriteCard / FeatureBlock / Trivia. Remaining, in order:
+1. Moses fills in / confirms `/docs/PHASE-1.md`: visual style (+ reference sites), launch page set, one-liner, how-people-find-tools, content, and the real tools list with honest status.
+2. Moses adds wireframe sketches to `/docs/wireframes/` and links them in the doc.
+3. Once design decisions + content + wireframes are confirmed (checkboxes in PHASE-1), move to Phase 2: scaffold a fresh Astro app and rebuild from the doc, pulling proven pieces back from `legacy2` as useful (the A/C card system, button rule, passion registry, and shared blocks are all good reference).
 
-3. Migrate home + passion pages off frontmatter emoji onto the motif set; route status through `StatusBadge.astro`; compose the shared blocks into `passions/[id].astro`. (NEXT)
-4. Build Sports as the fully bespoke immersive vertical slice (own accent, motif, signature interaction) per `/docs/COMPONENT-AND-MOTION-SPEC.md`.
-5. Promote Lenis from page-scoped to the shared Layout once confirmed it feels right site-wide.
-
-Open design call for Moses: confirm or adjust the proposed per-passion accents in `src/lib/passions.ts` (see `/components` Composed blocks, shown in Sports orange).
+The earlier `## Decisions log` below records what was settled during the first build. Treat it as strong input to Phase 1, not as locked: this discovery pass can revisit any of it.
 
 ## Open questions
 
