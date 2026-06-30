@@ -1,0 +1,76 @@
+---
+import DocPage from '../../components/docs/DocPage.astro';
+
+const brandColors = [
+  { name: 'Noxus green', token: '--color-noxus-green', hex: '#008753' },
+  { name: 'Noxus blue', token: '--color-noxus-blue', hex: '#012169' },
+  { name: 'Green bright', token: '--color-noxus-green-bright', hex: '#00b06c' },
+  { name: 'Night', token: '--color-night', hex: '#0a0f1c' },
+  { name: 'Night soft', token: '--color-night-soft', hex: '#0c1322' },
+];
+const neutralColors = [
+  { name: 'Ink', token: '--color-ink', hex: '#2d3747' },
+  { name: 'Ink strong', token: '--color-ink-strong', hex: '#1a202c' },
+  { name: 'Muted', token: '--color-muted', hex: '#718096' },
+  { name: 'Line', token: '--color-line', hex: '#e5e7eb' },
+  { name: 'Surface', token: '--color-surface', hex: '#f7fafc' },
+];
+---
+
+<DocPage
+  slug="colors"
+  use={[
+    'Reference every color through its CSS variable in global.css, never a raw hex in a component.',
+    'Use the brand gradient for identity moments: the Home hero and intentional accents.',
+    'Use ink / muted / line for text and structure; surface and night for stages.',
+  ]}
+  avoid={[
+    'Hardcoding hex values inside components or pages.',
+    'Putting the gradient on every element. It loses meaning when overused.',
+    'Low-contrast pairings like muted-on-surface for body text.',
+  ]}
+  files={['src/styles/global.css']}
+  related={[{ name: 'Typography', href: '/components/typography' }, { name: 'Buttons', href: '/components/buttons' }]}
+>
+  <div>
+    <h2 class="font-heading text-2xl font-bold text-ink">Brand gradient</h2>
+    <p class="mt-2 max-w-2xl text-muted">The identity. 135 degrees, green to blue. Used with intent, never everywhere.</p>
+    <div class="mt-6 overflow-hidden rounded-2xl">
+      <div class="bg-noxus-gradient flex h-28 items-end p-4">
+        <span class="font-heading text-sm font-bold text-white">Brand gradient · 135° green to blue</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h2 class="font-heading text-2xl font-bold text-ink">Brand</h2>
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {
+        brandColors.map((c) => (
+          <div class="rounded-xl border border-line p-3">
+            <div class="h-14 w-full rounded-lg" style={`background:${c.hex}`} />
+            <p class="mt-2 font-heading text-sm font-semibold text-ink">{c.name}</p>
+            <p class="font-mono text-xs text-muted">{c.hex}</p>
+            <p class="font-mono text-[0.7rem] text-muted/70">{c.token}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div>
+    <h2 class="font-heading text-2xl font-bold text-ink">Neutrals</h2>
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {
+        neutralColors.map((c) => (
+          <div class="rounded-xl border border-line p-3">
+            <div class="h-14 w-full rounded-lg border border-line" style={`background:${c.hex}`} />
+            <p class="mt-2 font-heading text-sm font-semibold text-ink">{c.name}</p>
+            <p class="font-mono text-xs text-muted">{c.hex}</p>
+            <p class="font-mono text-[0.7rem] text-muted/70">{c.token}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</DocPage>

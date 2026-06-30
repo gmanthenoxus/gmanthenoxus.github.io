@@ -120,6 +120,36 @@
   }
 }
 
+/*
+  General card (A/C hybrid). Site-wide surface card: clean editorial bones,
+  accent-driven, with an accent border + glow lift on hover. Theme-aware via the
+  -light / -dark modifier. Per-card accent comes from the --accent CSS var.
+  No gradient top accent (Moses' call). Used by the composed blocks and any
+  general card across the site.
+*/
+.card-ac {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.card-ac-light:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  box-shadow: 0 16px 40px -18px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.card-ac-dark:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 18px 44px -18px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-ac {
+    transition: none;
+  }
+  .card-ac-light:hover,
+  .card-ac-dark:hover {
+    transform: none;
+  }
+}
+
 /* Base defaults */
 html {
   font-family: var(--font-body);

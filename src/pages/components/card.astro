@@ -1,0 +1,51 @@
+---
+import DocPage from '../../components/docs/DocPage.astro';
+import Demo from '../../components/docs/Demo.astro';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../../components/ui/card';
+
+/*
+  Card. The site-wide general card is the A/C hybrid (Editorial Bento structure
+  + Glass Arcade polish), approved with no gradient top accent. Its hover (accent
+  border + glow, theme-aware) lives in global.css as .card-ac / .card-ac-light /
+  .card-ac-dark. The composed blocks (FavoriteCard, FeatureBlock, Trivia) are
+  built on it. The shadcn base Card below is the low-level primitive underneath.
+*/
+---
+
+<DocPage
+  slug="card"
+  use={[
+    'The general A/C card is the default surface site-wide: clean top, whitespace, clear hierarchy.',
+    'Theme-aware: light tone on white stages, dark glass on night stages (tone prop on the blocks).',
+    'Accent-driven via the --accent CSS var, so a passion re-themes by changing one value.',
+    'Apply .card-ac with .card-ac-light or .card-ac-dark for the accent border + glow hover.',
+    'Per-passion pages may override with a bespoke variant (Games uses Neubrutalism).',
+  ]}
+  avoid={[
+    'A gradient top accent on cards. It was removed by design; keep the top clean.',
+    'Hardcoding a passion accent; pass it from src/lib/passions.ts.',
+    'Bespoke card styling on general site pages; reserve it for passion shells.',
+  ]}
+  files={['src/styles/global.css', 'src/components/ui/card.tsx', 'src/pages/card-lab.astro']}
+  related={[
+    { name: 'Open the card lab', href: '/card-lab' },
+    { name: 'FavoriteCard', href: '/components/favorite-card' },
+    { name: 'FeatureBlock', href: '/components/feature-block' },
+  ]}
+>
+  <div>
+    <h2 class="font-heading text-2xl font-bold text-ink">shadcn base Card</h2>
+    <p class="mt-2 max-w-2xl text-muted">The low-level primitive the general card composes.</p>
+    <Demo class="mt-6" label="ui/card.tsx">
+      <Card class="max-w-sm">
+        <CardHeader>
+          <CardTitle>Base surface card</CardTitle>
+          <CardDescription>Header, content, optional footer. Themed to Noxus tokens.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p class="text-sm text-muted">Use this as the structural base; apply the A/C language on top.</p>
+        </CardContent>
+      </Card>
+    </Demo>
+  </div>
+</DocPage>

@@ -1,0 +1,34 @@
+---
+/*
+  Demo: a labeled example frame for component pages. Optional `tone` switches
+  the stage between light (default) and dark (night), so theme-aware components
+  can be shown in both. Keeps every example on the docs site consistent.
+*/
+interface Props {
+  label?: string;
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+const { label, tone = 'light', class: extra = '' } = Astro.props;
+const stage =
+  tone === 'dark'
+    ? 'border-white/10 bg-night text-white'
+    : 'border-line bg-surface text-ink';
+---
+
+<figure class={`overflow-hidden rounded-2xl border ${stage} ${extra}`}>
+  {
+    label && (
+      <figcaption
+        class={`border-b px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-[0.16em] ${
+          tone === 'dark' ? 'border-white/10 text-white/50' : 'border-line text-muted'
+        }`}
+      >
+        {label}
+      </figcaption>
+    )
+  }
+  <div class="p-6 sm:p-8">
+    <slot />
+  </div>
+</figure>

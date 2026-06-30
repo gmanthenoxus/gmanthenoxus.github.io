@@ -145,7 +145,6 @@ const statusLabel: Record<string, string> = {
         <div class="mx-auto max-w-6xl px-6 py-20 sm:px-8">
           <p class="font-heading text-xs font-bold uppercase tracking-[0.2em] text-noxus-green">Featured</p>
           <div class="mt-6 overflow-hidden rounded-3xl border border-line bg-white">
-            <div class="h-2 w-full" style="background-image: linear-gradient(120deg, #008753, #012169)" />
             <div class="p-8 sm:p-10">
               <div class="flex flex-wrap items-center gap-3">
                 <h2 class="font-heading text-3xl font-extrabold text-ink">{featured.data.title}</h2>
@@ -155,7 +154,7 @@ const statusLabel: Record<string, string> = {
               </div>
               <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink/80">{featured.data.summary}</p>
               <div class="mt-7 flex flex-wrap gap-3">
-                <a href="/athlee" class="rounded-xl px-6 py-3 font-heading text-sm font-bold text-white" style="background-image: linear-gradient(120deg, #008753, #012169)">
+                <a href="/athlee" class="rounded-xl bg-noxus-green px-6 py-3 font-heading text-sm font-bold text-white transition-colors hover:bg-noxus-green/90">
                   The full story
                 </a>
                 {featured.data.liveUrl && (

@@ -1,0 +1,35 @@
+---
+import DocPage from '../../components/docs/DocPage.astro';
+import Demo from '../../components/docs/Demo.astro';
+import { Badge } from '../../components/ui/badge';
+
+/*
+  Badges & tags. shadcn Badge, themed. For labels and categories. Build status
+  is a separate, fixed taxonomy: see StatusBadge.
+*/
+---
+
+<DocPage
+  slug="badges"
+  use={[
+    'Label or categorize content: a tag, a count, a category chip.',
+    'Default (solid green) for emphasis; secondary and outline for quieter labels.',
+    'Keep the text short, one or two words.',
+  ]}
+  avoid={[
+    'Using a badge to show build status. That is StatusBadge, with its own fixed taxonomy.',
+    'Stacking many solid badges; reserve the solid variant for the one that matters.',
+  ]}
+  files={['src/components/ui/badge.tsx']}
+  related={[{ name: 'Status badge', href: '/components/status-badge' }]}
+>
+  <Demo label="Variants">
+    <div class="flex flex-wrap items-center gap-3">
+      <Badge>Default</Badge>
+      <Badge variant="secondary">Secondary</Badge>
+      <Badge variant="outline">Outline</Badge>
+      <Badge variant="ghost">Ghost</Badge>
+      <Badge variant="destructive">Destructive</Badge>
+    </div>
+  </Demo>
+</DocPage>

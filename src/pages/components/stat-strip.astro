@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import DocPage from '../../components/docs/DocPage.astro';
+import Demo from '../../components/docs/Demo.astro';
+import StatStrip from '../../components/blocks/StatStrip.astro';
+import { getPassionMeta } from '../../lib/passions';
+
+const sports = (await getCollection('passions')).find((p) => p.id === 'sports');
+const accent = getPassionMeta('sports').accent;
+---
+
+<DocPage
+  slug="stat-strip"
+  use={[
+    'Show a row of real numbers with labels and short notes.',
+    'Pass the passion accent; the top bar and emphasis pick it up via --accent.',
+    'Use tabular figures (built in) so columns do not shift.',
+  ]}
+  avoid={[
+    'Fake or rounded-up metrics. Only real numbers belong here (IA honesty rule).',
+    'More than four stats per row; it stops reading as a glance.',
+    'Decoration that competes with the numbers.',
+  ]}
+  files={['src/components/blocks/StatStrip.astro']}
+  related={[{ name: 'FeatureBlock', href: '/components/feature-block' }]}
+>
+  {
+    sports && (
+      <Demo label="Real Sports data, Sports accent">
+        <StatStrip stats={sports.data.stats} accent={accent} />
+      </Demo>
+    )
+  }
+</DocPage>

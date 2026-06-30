@@ -1,0 +1,29 @@
+---
+import DocPage from '../../components/docs/DocPage.astro';
+import Demo from '../../components/docs/Demo.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+
+const statuses = ['shipped', 'building', 'planned', 'idea'] as const;
+---
+
+<DocPage
+  slug="status-badge"
+  use={[
+    'Label the real state of any build or project: shipped, building, planned, idea.',
+    'One color logic across the whole site. The dot carries the state.',
+    'Let "building" pulse to signal active work.',
+  ]}
+  avoid={[
+    'Inventing new statuses or a fake "done". The taxonomy is fixed and honest.',
+    'Using it for non-status labels (use Badges & tags for those).',
+    'Re-implementing status colors inline; always go through this component.',
+  ]}
+  files={['src/components/StatusBadge.astro']}
+  related={[{ name: 'Badges & tags', href: '/components/badges' }, { name: 'FeatureBlock', href: '/components/feature-block' }]}
+>
+  <Demo label="The four states">
+    <div class="flex flex-wrap gap-4">
+      {statuses.map((s) => <StatusBadge status={s} />)}
+    </div>
+  </Demo>
+</DocPage>

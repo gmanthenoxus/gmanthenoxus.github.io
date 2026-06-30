@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import DocPage from '../../components/docs/DocPage.astro';
+import Demo from '../../components/docs/Demo.astro';
+import { getPassionMeta } from '../../lib/passions';
+
+const passions = (await getCollection('passions')).sort((a, b) => a.data.order - b.data.order);
+
+const uiIcons = [
+  'lucide:arrow-right',
+  'lucide:arrow-left',
+  'lucide:external-link',
+  'lucide:check',
+  'lucide:x',
+  'lucide:star',
+  'lucide:rotate-ccw',
+  'lucide:menu',
+];
+---
+
+<DocPage
+  slug="icons"
+  use={[
+    'Lucide line icons for all general UI: nav, buttons, status, affordances.',
+    'Bespoke passion motifs (src/icons/passion-<id>.svg) for the seven passions only.',
+    'Render both through one astro-icon <Icon> component; size with h-/w- utilities.',
+    'Pull the right glyph and accent from src/lib/passions.ts, the single registry.',
+  ]}
+  avoid={[
+    'Emoji as icons or UI decoration, anywhere. Hard rule.',
+    'Mixing icon sets for the same purpose (e.g. a Lucide and a motif in one nav).',
+    'Using a passion motif for general UI, or a Lucide glyph as a passion identity.',
+  ]}
+  files={['src/lib/passions.ts', 'src/icons/passion-*.svg', 'astro.config.mjs']}
+  related={[{ name: 'Buttons', href: '/components/buttons' }, { name: 'Status badge', href: '/components/status-badge' }]}
+>
+  <div>
+    <h2 class="font-heading text-2xl font-bold text-ink">General UI: Lucide</h2>
+    <p class="mt-2 max-w-2xl text-muted">Consistent line set for everything that is not a passion identity.</p>
+    <Demo class="mt-6">
+      <div class="grid grid-cols-4 gap-4 sm:grid-cols-8">
+        {
+          uiIcons.map((name) => (
+            <div class="flex flex-col items-center gap-2 text-ink">
+              <Icon name={name} class="h-6 w-6" />
+              <span class="font-mono text-[0.65rem] text-muted">{name.replace('lucide:', '')}</span>
+            </div>
+          ))
+        }
+      </div>
+    </Demo>
+  </div>
+
+  <div>
+    <h2 class="font-heading text-2xl font-bold text-ink">Passions: bespoke motifs</h2>
+    <p class="mt-2 max-w-2xl text-muted">
+      One per passion, each carrying its own accent. Current motifs are placeholders; final art is
+      still a decision before launch.
+    </p>
+    <Demo class="mt-6">
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
+        {
+          passions.map((p) => {
+            const meta = getPassionMeta(p.id);
+            return (
+              <div class="flex flex-col items-center gap-2" style={`color:${meta.accent}`}>
+                <Icon name={meta.motif} class="h-8 w-8" />
+                <span class="font-heading text-xs font-semibold text-ink">{p.data.name}</span>
+              </div>
+            );
+          })
+        }
+      </div>
+    </Demo>
+  </div>
+</DocPage>

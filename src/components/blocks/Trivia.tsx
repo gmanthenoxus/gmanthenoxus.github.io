@@ -5,7 +5,8 @@ import { cn } from "@/lib/utils";
 /*
   Trivia: interactive question with reveal. Shared across passion pages and the
   feeder for the Play layer. Self-contained React island (real state), so it goes
-  in with client:visible. Accent-driven via the --accent CSS var on the root.
+  in with client:visible. Built on the general A/C card surface (clean, no
+  gradient top), accent-driven via the --accent CSS var, theme-aware via `tone`.
 */
 
 interface Option {
@@ -20,13 +21,28 @@ interface Question {
 interface Props {
   items: Question[];
   accent?: string;
+  tone?: "light" | "dark";
 }
 
-export default function Trivia({ items, accent = "#008753" }: Props) {
+export default function Trivia({ items, accent = "#008753", tone = "light" }: Props) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
+
+  const dark = tone === "dark";
+  const surface = dark ? "border-white/10 bg-white/[0.04]" : "border-line bg-white";
+  const eyebrow = dark ? "text-white/45" : "text-muted";
+  const heading = dark ? "text-white" : "text-ink";
+  const bodyMuted = dark ? "text-white/60" : "text-muted";
+  const optionIdle = dark
+    ? "border-white/10 hover:bg-white/[0.06] text-white"
+    : "border-line hover:bg-surface text-ink";
+  const optionDim = dark ? "border-white/10 opacity-50 text-white" : "border-line opacity-60 text-ink";
+  const explainBg = dark ? "bg-white/[0.04] text-white/75" : "bg-surface text-ink/75";
+  const replayBtn = dark
+    ? "border-white/15 text-white hover:bg-white/5"
+    : "border-line text-ink hover:bg-surface";
 
   const q = items[index];
   const answered = picked !== null;
@@ -57,10 +73,10 @@ export default function Trivia({ items, accent = "#008753" }: Props) {
   if (done) {
     return (
       <div
-        className="rounded-2xl border border-line bg-white p-8 text-center"
+        className={cn("rounded-2xl border p-8 text-center", surface)}
         style={{ ["--accent" as string]: accent }}
       >
-        <p className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-muted">
+        <p className={cn("font-heading text-xs font-bold uppercase tracking-[0.18em]", eyebrow)}>
           Your score
         </p>
         <p
@@ -69,7 +85,7 @@ export default function Trivia({ items, accent = "#008753" }: Props) {
         >
           {score}/{items.length}
         </p>
-        <p className="mx-auto mt-3 max-w-sm text-sm text-muted">
+        <p className={cn("mx-auto mt-3 max-w-sm text-sm", bodyMuted)}>
           {score === items.length
             ? "Clean sweep. You know your stuff."
             : score === 0
@@ -78,7 +94,10 @@ export default function Trivia({ items, accent = "#008753" }: Props) {
         </p>
         <button
           onClick={restart}
-          className="mt-6 inline-flex items-center gap-2 rounded-xl border border-line px-5 py-2.5 font-heading text-sm font-bold text-ink transition-colors hover:bg-surface"
+          className={cn(
+            "mt-6 inline-flex items-center gap-2 rounded-xl border px-5 py-2.5 font-heading text-sm font-bold transition-colors",
+            replayBtn,
+          )}
         >
           <RotateCcw className="h-4 w-4" />
           Play again
@@ -89,19 +108,19 @@ export default function Trivia({ items, accent = "#008753" }: Props) {
 
   return (
     <div
-      className="rounded-2xl border border-line bg-white p-6 sm:p-8"
+      className={cn("rounded-2xl border p-6 sm:p-8", surface)}
       style={{ ["--accent" as string]: accent }}
     >
       <div className="flex items-center justify-between">
-        <span className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-muted">
+        <span className={cn("font-heading text-xs font-bold uppercase tracking-[0.18em]", eyebrow)}>
           Question {index + 1} of {items.length}
         </span>
-        <span className="font-heading text-xs font-bold tabular-nums text-muted">
+        <span className={cn("font-heading text-xs font-bold tabular-nums", eyebrow)}>
           Score {score}
         </span>
       </div>
 
-      <h3 className="mt-3 font-heading text-xl font-bold text-ink">{q.question}</h3>
+      <h3 className={cn("mt-3 font-heading text-xl font-bold", heading)}>{q.question}</h3>
 
       <div className="mt-5 space-y-2.5">
         {q.options.map((opt, i) => {
@@ -116,10 +135,10 @@ export default function Trivia({ items, accent = "#008753" }: Props) {
               aria-pressed={isPicked}
               className={cn(
                 "flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left font-medium transition-colors",
-                !answered && "border-line hover:bg-surface",
+                !answered && optionIdle,
                 reveal && "border-transparent",
                 wrongPick && "border-transparent",
-                answered && !reveal && !wrongPick && "border-line opacity-60",
+                answered && !reveal && !wrongPick && optionDim,
               )}
               style={
                 reveal
@@ -138,7 +157,7 @@ export default function Trivia({ items, accent = "#008753" }: Props) {
       </div>
 
       {answered && q.explanation && (
-        <p className="mt-5 rounded-xl bg-surface p-4 text-sm leading-relaxed text-ink/75">
+        <p className={cn("mt-5 rounded-xl p-4 text-sm leading-relaxed", explainBg)}>
           {q.explanation}
         </p>
       )}
@@ -146,8 +165,7 @@ export default function Trivia({ items, accent = "#008753" }: Props) {
       {answered && (
         <button
           onClick={next}
-          className="mt-5 rounded-xl px-6 py-3 font-heading text-sm font-bold text-white transition-transform hover:scale-[1.02]"
-          style={{ backgroundImage: "linear-gradient(120deg, #008753, #012169)" }}
+          className="mt-5 rounded-xl bg-noxus-green px-6 py-3 font-heading text-sm font-bold text-white transition-colors hover:bg-noxus-green/90"
         >
           {isLast ? "See result" : "Next question"}
         </button>

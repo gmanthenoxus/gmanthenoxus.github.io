@@ -1,0 +1,507 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '../layouts/Layout.astro';
+
+/*
+  Card design lab. Skill-driven (ui-ux-pro-max) exploration of the FavoriteCard
+  in four distinct visual directions, all on the Noxus brand with the SAME real
+  content so the comparison is apples-to-apples. Moses picks the language; we
+  build the real components from the choice. This page is scratch, not shipped.
+*/
+
+const fav = {
+  title: 'Basketball',
+  rating: 5,
+  tags: ['Team', 'Strategic', 'Fast'],
+  why: 'The sport that chose me. The first shot I ever took was a swish, and that was it. As a pass-first point guard I love running plays and making teammates better.',
+  meta: [
+    { label: 'Position', value: 'Point guard' },
+    { label: 'Style', value: 'Pass-first' },
+    { label: 'Best skill', value: 'Court vision' },
+  ],
+};
+const five = [0, 1, 2, 3, 4];
+
+const options = [
+  {
+    id: 'A',
+    name: 'Glass Arcade',
+    keywords: 'dark glass · gradient glow · sleek',
+    note: 'Matches the hero exactly. Premium and modern. Tradeoff: dark-glass is common, needs the accent + motion to stay distinctive.',
+  },
+  {
+    id: 'B',
+    name: 'Neubrutalism',
+    keywords: 'hard borders · offset shadow · flat pops',
+    note: 'Boldest and most game-like, no two cards feel generic. Tradeoff: loud, needs discipline and strong content to not feel like a gimmick.',
+  },
+  {
+    id: 'C',
+    name: 'Editorial Bento',
+    keywords: 'light · gradient hairline · whitespace',
+    note: 'Mature and credible, gradient used once. Tradeoff: safest, least distinctive, leans on type and content to carry it.',
+  },
+  {
+    id: 'D',
+    name: 'Soft Clay',
+    keywords: 'inflated · tactile · friendly',
+    note: 'Most playful and approachable, very tactile. Tradeoff: heavy soft shadows can read toy-like and cost a little performance.',
+  },
+];
+---
+
+<Layout title="Card design lab">
+  <div class="mx-auto max-w-5xl px-6 py-16 sm:px-8">
+    <p class="font-heading text-xs font-bold uppercase tracking-[0.22em] text-noxus-green">
+      Design lab
+    </p>
+    <h1 class="mt-3 font-heading text-4xl font-extrabold text-ink sm:text-5xl">
+      FavoriteCard, four directions
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+      Same card, same real content, four visual languages from the UI/UX design pass. Each sits on
+      the background it is designed for. Pick the one that feels like the site (a hybrid is fine),
+      and we build the real component system up from it.
+    </p>
+
+    <nav class="mt-6 flex flex-wrap gap-2">
+      {
+        options.map((o) => (
+          <a
+            href={`#opt-${o.id}`}
+            class="rounded-full border border-line px-3.5 py-1.5 font-heading text-sm font-semibold text-ink transition-colors hover:border-noxus-green hover:text-noxus-green"
+          >
+            {o.id} · {o.name}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Proposed general card: A/C hybrid, theme-aware (light + dark) -->
+    <section id="general" class="mt-12 scroll-mt-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-noxus-green pb-3">
+        <h2 class="font-heading text-2xl font-extrabold text-ink">
+          ★ General card · A/C hybrid
+        </h2>
+        <span class="font-mono text-xs uppercase tracking-wide text-muted">
+          editorial structure · clean top · accent glow
+        </span>
+      </div>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+        The site-wide default: editorial bones from C (whitespace, clean hierarchy) with A's accent
+        polish (accent-tinted tags and stars, accent hover-glow), no gradient top accent. One component,
+        theme-aware, so it works in light sections and on the dark stage. Per-passion pages can
+        override with a bespoke variant (Games gets Neubrutalism). Shown both ways below.
+      </p>
+
+      <div class="mt-6 grid gap-5 lg:grid-cols-2">
+        {/* light tone */}
+        <div class="rounded-3xl border border-line bg-white p-8">
+          <p class="mb-4 font-heading text-xs font-bold uppercase tracking-[0.16em] text-muted">
+            Light tone (light sections)
+          </p>
+          <article
+            class="genc genc-light flex flex-col overflow-hidden rounded-2xl border border-line bg-white"
+            style="--accent:#f97316"
+          >
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-4">
+                <h3 class="font-heading text-xl font-bold text-ink">{fav.title}</h3>
+                <div class="flex shrink-0 gap-0.5">
+                  {five.map((i) => (
+                    <Icon
+                      name="lucide:star"
+                      class="h-4 w-4"
+                      style={
+                        i < fav.rating
+                          ? 'color:var(--accent);fill:var(--accent)'
+                          : 'color:#e5e7eb;fill:transparent'
+                      }
+                    />
+                  ))}
+                </div>
+              </div>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {fav.tags.map((t) => (
+                  <li
+                    class="rounded-full px-2.5 py-0.5 font-heading text-xs font-semibold"
+                    style="background:color-mix(in srgb,var(--accent) 12%,transparent);color:color-mix(in srgb,var(--accent) 70%,black)"
+                  >
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <p class="mt-4 text-sm leading-relaxed text-ink/75">{fav.why}</p>
+              <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line pt-4">
+                {fav.meta.map((m) => (
+                  <div>
+                    <dt class="font-heading text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted">
+                      {m.label}
+                    </dt>
+                    <dd class="text-sm font-medium text-ink">{m.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        {/* dark tone */}
+        <div class="relative overflow-hidden rounded-3xl bg-night p-8">
+          <div
+            class="pointer-events-none absolute inset-0"
+            style="background: radial-gradient(60% 60% at 20% 0%, rgba(0,176,108,0.16), transparent), radial-gradient(50% 50% at 95% 10%, rgba(1,33,105,0.45), transparent)"
+          >
+          </div>
+          <div class="relative">
+            <p class="mb-4 font-heading text-xs font-bold uppercase tracking-[0.16em] text-white/45">
+              Dark tone (dark stage)
+            </p>
+            <article
+              class="genc genc-dark flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]"
+              style="--accent:#f97316"
+            >
+              <div class="p-6">
+                <div class="flex items-start justify-between gap-4">
+                  <h3 class="font-heading text-xl font-bold text-white">{fav.title}</h3>
+                  <div class="flex shrink-0 gap-0.5">
+                    {five.map((i) => (
+                      <Icon
+                        name="lucide:star"
+                        class="h-4 w-4"
+                        style={
+                          i < fav.rating
+                            ? 'color:var(--accent);fill:var(--accent)'
+                            : 'color:rgba(255,255,255,0.18);fill:transparent'
+                        }
+                      />
+                    ))}
+                  </div>
+                </div>
+                <ul class="mt-3 flex flex-wrap gap-2">
+                  {fav.tags.map((t) => (
+                    <li
+                      class="rounded-full px-2.5 py-0.5 font-heading text-xs font-semibold"
+                      style="background:color-mix(in srgb,var(--accent) 18%,transparent);color:color-mix(in srgb,var(--accent) 75%,white)"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <p class="mt-4 text-sm leading-relaxed text-white/65">{fav.why}</p>
+                <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-white/10 pt-4">
+                  {fav.meta.map((m) => (
+                    <div>
+                      <dt class="font-heading text-[0.7rem] font-bold uppercase tracking-[0.14em] text-white/40">
+                        {m.label}
+                      </dt>
+                      <dd class="text-sm font-medium text-white/90">{m.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="mt-16 font-heading text-xl font-bold text-ink">The four explorations</h2>
+    <p class="mt-1 text-sm text-muted">For reference. B (Neubrutalism) is the candidate bespoke style for the Games page.</p>
+
+    <div class="mt-6 space-y-14">
+      {
+        options.map((o) => (
+          <section id={`opt-${o.id}`} class="scroll-mt-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
+              <h2 class="font-heading text-2xl font-extrabold text-ink">
+                {o.id} · {o.name}
+              </h2>
+              <span class="font-mono text-xs uppercase tracking-wide text-muted">{o.keywords}</span>
+            </div>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{o.note}</p>
+
+            {/* OPTION A — Glass Arcade (dark stage) */}
+            {o.id === 'A' && (
+              <div
+                class="relative mt-6 overflow-hidden rounded-3xl bg-night p-8 sm:p-12"
+                style="--accent:#f97316"
+              >
+                <div
+                  class="pointer-events-none absolute inset-0"
+                  style="background: radial-gradient(55% 50% at 18% 0%, rgba(0,176,108,0.18), transparent), radial-gradient(45% 45% at 92% 10%, rgba(1,33,105,0.5), transparent)"
+                />
+                <article class="lab-glass relative mx-auto flex max-w-sm flex-col overflow-hidden rounded-[20px] border border-white/10 bg-white/[0.04] p-6">
+                  <span
+                    class="absolute inset-x-0 top-0 h-[3px]"
+                    style="background:linear-gradient(90deg,var(--accent),transparent 70%)"
+                  />
+                  <div class="flex items-start justify-between gap-4">
+                    <h3 class="font-heading text-xl font-bold text-white">{fav.title}</h3>
+                    <div class="flex shrink-0 gap-0.5">
+                      {five.map((i) => (
+                        <Icon
+                          name="lucide:star"
+                          class="h-4 w-4"
+                          style={
+                            i < fav.rating
+                              ? 'color:var(--accent);fill:var(--accent)'
+                              : 'color:rgba(255,255,255,0.18);fill:transparent'
+                          }
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <ul class="mt-3 flex flex-wrap gap-2">
+                    {fav.tags.map((t) => (
+                      <li
+                        class="rounded-full px-2.5 py-0.5 font-heading text-xs font-semibold"
+                        style="background:color-mix(in srgb,var(--accent) 18%,transparent);color:color-mix(in srgb,var(--accent) 75%,white)"
+                      >
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="mt-4 text-sm leading-relaxed text-white/65">{fav.why}</p>
+                  <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-white/10 pt-4">
+                    {fav.meta.map((m) => (
+                      <div>
+                        <dt class="font-heading text-[0.7rem] font-bold uppercase tracking-[0.14em] text-white/40">
+                          {m.label}
+                        </dt>
+                        <dd class="text-sm font-medium text-white/90">{m.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </article>
+              </div>
+            )}
+
+            {/* OPTION B — Neubrutalism (light stage) */}
+            {o.id === 'B' && (
+              <div class="mt-6 rounded-3xl p-8 sm:p-12" style="background:#f4f3ec">
+                <article class="lab-brutal mx-auto flex max-w-sm flex-col bg-white p-6">
+                  <div class="flex items-start justify-between gap-4">
+                    <h3 class="font-heading text-2xl font-extrabold uppercase tracking-tight text-ink-strong">
+                      {fav.title}
+                    </h3>
+                    <div class="flex shrink-0 gap-0.5">
+                      {five.map((i) => (
+                        <Icon
+                          name="lucide:star"
+                          class="h-4 w-4"
+                          style={
+                            i < fav.rating
+                              ? 'color:#008753;fill:#008753'
+                              : 'color:#cbd2dc;fill:transparent'
+                          }
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <ul class="mt-3 flex flex-wrap gap-2">
+                    {fav.tags.map((t, i) => (
+                      <li
+                        class="border-2 border-ink-strong px-2.5 py-0.5 font-heading text-xs font-bold uppercase text-white"
+                        style={`background:${['#008753', '#012169', '#f97316'][i % 3]}`}
+                      >
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="mt-4 text-sm font-medium leading-relaxed text-ink-strong">{fav.why}</p>
+                  <dl class="mt-5 grid grid-cols-2 gap-px border-2 border-ink-strong bg-ink-strong">
+                    {fav.meta.map((m) => (
+                      <div class="bg-white p-3">
+                        <dt class="font-heading text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">
+                          {m.label}
+                        </dt>
+                        <dd class="font-heading text-sm font-bold text-ink-strong">{m.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </article>
+              </div>
+            )}
+
+            {/* OPTION C — Editorial Bento (white stage) */}
+            {o.id === 'C' && (
+              <div class="mt-6 rounded-3xl border border-line bg-white p-8 sm:p-12">
+                <article class="lab-bento group mx-auto flex max-w-sm flex-col overflow-hidden rounded-2xl border border-line bg-white">
+                  <div class="bg-noxus-gradient h-1 w-full" />
+                  <div class="p-6">
+                    <div class="flex items-start justify-between gap-4">
+                      <h3 class="font-heading text-xl font-bold text-ink">{fav.title}</h3>
+                      <div class="flex shrink-0 gap-0.5">
+                        {five.map((i) => (
+                          <Icon
+                            name="lucide:star"
+                            class="h-4 w-4"
+                            style={
+                              i < fav.rating
+                                ? 'color:#008753;fill:#008753'
+                                : 'color:#e5e7eb;fill:transparent'
+                            }
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <ul class="mt-3 flex flex-wrap gap-2">
+                      {fav.tags.map((t) => (
+                        <li class="rounded-full bg-surface px-2.5 py-0.5 font-heading text-xs font-semibold text-ink/70">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                    <p class="mt-4 text-sm leading-relaxed text-ink/75">{fav.why}</p>
+                    <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line pt-4">
+                      {fav.meta.map((m) => (
+                        <div>
+                          <dt class="font-heading text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted">
+                            {m.label}
+                          </dt>
+                          <dd class="text-sm font-medium text-ink">{m.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </article>
+              </div>
+            )}
+
+            {/* OPTION D — Soft Clay (tinted stage) */}
+            {o.id === 'D' && (
+              <div class="mt-6 rounded-3xl p-8 sm:p-12" style="background:#eaf1ee">
+                <article class="lab-clay mx-auto flex max-w-sm flex-col rounded-[28px] bg-white p-6">
+                  <div class="flex items-start justify-between gap-4">
+                    <h3 class="font-heading text-xl font-bold text-ink">{fav.title}</h3>
+                    <div class="flex shrink-0 gap-0.5">
+                      {five.map((i) => (
+                        <Icon
+                          name="lucide:star"
+                          class="h-4 w-4"
+                          style={
+                            i < fav.rating
+                              ? 'color:#00b06c;fill:#00b06c'
+                              : 'color:#dfe7e3;fill:transparent'
+                          }
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <ul class="mt-3 flex flex-wrap gap-2">
+                    {fav.tags.map((t) => (
+                      <li class="lab-clay-pill rounded-full bg-white px-3 py-1 font-heading text-xs font-semibold text-noxus-green">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="mt-4 text-sm leading-relaxed text-ink/70">{fav.why}</p>
+                  <dl class="mt-5 grid grid-cols-2 gap-3">
+                    {fav.meta.map((m) => (
+                      <div class="lab-clay-inset rounded-2xl bg-white p-3">
+                        <dt class="font-heading text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">
+                          {m.label}
+                        </dt>
+                        <dd class="text-sm font-semibold text-ink">{m.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </article>
+              </div>
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* A — glass: accent glow lift */
+  .lab-glass {
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .lab-glass:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow: 0 18px 44px -18px color-mix(in srgb, var(--accent) 65%, transparent);
+  }
+
+  /* B — neubrutalism: hard border + offset shadow, mechanical press */
+  .lab-brutal {
+    border: 3px solid var(--color-ink-strong);
+    border-radius: 6px;
+    box-shadow: 7px 7px 0 0 var(--color-ink-strong);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .lab-brutal:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 4px 4px 0 0 var(--color-ink-strong);
+  }
+
+  /* C — bento: soft refined elevation */
+  .lab-bento {
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .lab-bento:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px -16px rgba(16, 24, 40, 0.22);
+    border-color: #d6dbe2;
+  }
+
+  /* D — clay: layered soft shadows, inflated */
+  .lab-clay {
+    box-shadow:
+      10px 10px 24px rgba(16, 60, 45, 0.12),
+      -8px -8px 20px rgba(255, 255, 255, 0.9);
+    transition: transform 0.2s ease;
+  }
+  .lab-clay:hover {
+    transform: translateY(-3px);
+  }
+  .lab-clay-pill {
+    box-shadow:
+      3px 3px 7px rgba(16, 60, 45, 0.12),
+      -2px -2px 6px rgba(255, 255, 255, 0.95);
+  }
+  .lab-clay-inset {
+    box-shadow:
+      inset 3px 3px 7px rgba(16, 60, 45, 0.1),
+      inset -3px -3px 7px rgba(255, 255, 255, 0.95);
+  }
+
+  /* General A/C hybrid: lift + accent border + glow, both tones */
+  .genc {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .genc-light:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    box-shadow: 0 16px 40px -18px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .genc-dark:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow: 0 18px 44px -18px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lab-glass,
+    .lab-brutal,
+    .lab-bento,
+    .lab-clay,
+    .genc {
+      transition: none;
+    }
+    .lab-glass:hover,
+    .lab-brutal:hover,
+    .lab-bento:hover,
+    .lab-clay:hover,
+    .genc-light:hover,
+    .genc-dark:hover {
+      transform: none;
+    }
+  }
+</style>

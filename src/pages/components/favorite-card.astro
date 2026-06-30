@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import DocPage from '../../components/docs/DocPage.astro';
+import Demo from '../../components/docs/Demo.astro';
+import FavoriteCard from '../../components/blocks/FavoriteCard.astro';
+import { getPassionMeta } from '../../lib/passions';
+
+const sports = (await getCollection('passions')).find((p) => p.id === 'sports');
+const accent = getPassionMeta('sports').accent;
+const favorites = sports?.data.favorites.slice(0, 2) ?? [];
+---
+
+<DocPage
+  slug="favorite-card"
+  use={[
+    'Show a favorite with title, star rating, tags, a short why, and meta facts.',
+    'Pass the passion accent; rating, tags, and the hover border + glow pick it up.',
+    'Use tone="dark" on night stages; defaults to light.',
+    'Compose in a grid inside a passion page shell.',
+  ]}
+  avoid={[
+    'A gradient top accent; the A/C card keeps a clean top by design.',
+    'Emoji for ratings; uses Lucide stars by design.',
+  ]}
+  files={['src/components/blocks/FavoriteCard.astro', 'src/styles/global.css']}
+  related={[{ name: 'Card', href: '/components/card' }, { name: 'StatStrip', href: '/components/stat-strip' }]}
+>
+  {
+    favorites.length > 0 && (
+      <>
+        <Demo label="Light tone (default)">
+          <div class="grid gap-4 sm:grid-cols-2">
+            {favorites.map((f) => (
+              <FavoriteCard favorite={f} accent={accent} />
+            ))}
+          </div>
+        </Demo>
+        <Demo tone="dark" label="Dark tone (night stage)">
+          <div class="grid gap-4 sm:grid-cols-2">
+            {favorites.map((f) => (
+              <FavoriteCard favorite={f} accent={accent} tone="dark" />
+            ))}
+          </div>
+        </Demo>
+      </>
+    )
+  }
+</DocPage>
