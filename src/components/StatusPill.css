@@ -1,0 +1,26 @@
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.status-pill--building {
+  color: var(--color-accent);
+}
+
+.status-pill--stalled {
+  /* muted ink, not red: stalled is honest status, not an alarm */
+  color: color-mix(in srgb, var(--color-ink) 60%, var(--color-base));
+}
+
+.status-pill--shipped {
+  color: var(--color-secondary);
+}
