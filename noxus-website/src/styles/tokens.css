@@ -1,0 +1,21 @@
+/* Design tokens from ARCHITECTURE.md (Curator / Editorial). Read-only source:
+   any visual change starts there, not here. */
+:root {
+  /* color */
+  --color-base: #f7fafc; /* off-white page background */
+  --color-ink: #1a202c; /* text */
+  --color-accent: #008753; /* Noxus green: status/CTA only */
+  --color-secondary: #012169; /* deep blue, rare: link/status-dot accent */
+
+  /* type */
+  --font-display: 'Barlow', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --size-h1: clamp(2.25rem, 5vw, 4rem);
+  --size-body: 17px;
+  --leading: 1.6;
+
+  /* space */
+  --width-content: 720px; /* editorial reading width */
+  --width-section: 1100px;
+  --space-section: clamp(4rem, 10vw, 7rem);
+}
