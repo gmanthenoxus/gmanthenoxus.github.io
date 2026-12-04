@@ -1,4 +1,10 @@
-@import './tokens.css';
+@import "./tokens.css";
+
+/* Titan base + shared component classes.
+   Deliberately class-based rather than one CSS file per component: Titan is ONE physical
+   rule (3px ink border, hard offset shadow, no blur) applied everywhere, and splitting that
+   rule across nine files is how it drifts. Component-specific CSS only when a component
+   genuinely needs it. */
 
 *,
 *::before,
@@ -8,11 +14,11 @@
 
 body {
   margin: 0;
-  background: var(--color-base);
-  color: var(--color-ink);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--size-body);
-  line-height: var(--leading);
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -20,88 +26,259 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  line-height: 1.15;
-  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: var(--track-display);
+  line-height: var(--leading-display);
+  margin: 0;
 }
 
 h1 {
   font-size: var(--size-h1);
-  font-weight: 700;
+  font-weight: 900;
 }
-
 h2 {
-  font-size: 1.6rem;
-  font-weight: 600;
+  font-size: var(--size-h2);
+  font-weight: 900;
 }
-
 h3 {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: var(--size-h3);
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 p {
-  margin: 0 0 1rem;
-  max-width: var(--width-content);
+  margin: 0 0 0.7rem;
+  max-width: var(--measure);
 }
 
 a {
-  color: var(--color-secondary);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  color: inherit;
 }
 
-a:hover {
-  color: var(--color-accent);
+/* ---- layout -------------------------------------------------------- */
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
 }
 
 .section {
-  max-width: var(--width-section);
-  margin: 0 auto;
-  padding: var(--space-section) 1.5rem 0;
+  padding: var(--section-pad) 0;
+  border-top: var(--border);
 }
 
-.section:last-of-type {
-  padding-bottom: var(--space-section);
-}
-
-/* eyebrow label above each section title */
-.section-label {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.85rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin: 0 0 0.5rem;
-}
-
-/* visible last-updated stamp: SCOPE forbids silently stale dates */
-.stamp {
-  display: inline-flex;
+.section-head {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
-  color: color-mix(in srgb, var(--color-ink) 65%, var(--color-base));
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
 }
 
-/* scroll reveal: build-log entries only, per ARCHITECTURE motion rule */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
+/* ---- the physical rule --------------------------------------------- */
+/* Anything raised uses .raised. One class, one rule, no exceptions. */
+
+.raised {
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--lift);
   transition:
-    opacity 0.5s ease-out,
-    transform 0.5s ease-out;
+    transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+.raised:hover {
+  transform: var(--nudge);
+  box-shadow: var(--lift-hover);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+.raised--tile {
+  box-shadow: var(--lift-tile);
+}
+.raised--tile:hover {
+  transform: var(--nudge-tile);
+  box-shadow: var(--lift-tile-hover);
+}
+
+/* ---- type helpers --------------------------------------------------- */
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+  font-weight: 700;
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+}
+
+.lede {
+  font-size: var(--size-lede);
+  font-weight: 500;
+  max-width: 44ch;
+}
+
+.tagline {
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+  font-weight: 700;
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 6px 11px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* ---- buttons -------------------------------------------------------- */
+
+.btn {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 14px 22px;
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--lift);
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.btn:hover {
+  transform: var(--nudge);
+  box-shadow: var(--lift-hover);
+}
+
+.btn--primary {
+  background: var(--sports);
+}
+.btn--play {
+  background: var(--anime);
+}
+
+/* ---- badges --------------------------------------------------------- */
+
+.badge {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.625rem;
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  padding: 7px 11px;
+  border: var(--border-badge);
+  border-radius: var(--radius-badge);
+  white-space: nowrap;
+  display: inline-block;
+  color: var(--on-status);
+}
+
+.badge--shipped {
+  background: var(--status-shipped);
+}
+.badge--building {
+  background: var(--status-building);
+}
+.badge--stalled {
+  background: var(--status-stalled);
+}
+
+/* ---- cards ---------------------------------------------------------- */
+
+.card {
+  background: var(--paper-2);
+  color: var(--ink);
+  padding: 22px;
+}
+/* The explicit colour above is load-bearing, not tidiness. A card dropped inside an
+   inverted container (.slab sets color: paper) would otherwise INHERIT paper text onto
+   its own paper-2 fill: about 1.05:1, invisible. That shipped in the first render of the
+   featured block. Any component that sets a background must set its colour too. */
+
+/* A lane-themed card takes its fill and its text colour together, never apart. */
+.card--lane {
+  background: var(--lane);
+  color: var(--on-lane);
+}
+
+/* ---- slab ----------------------------------------------------------- */
+/* Maximum one per screen. */
+
+.slab {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-slab);
+  padding: 40px;
+}
+
+.slab h2 {
+  color: var(--paper);
+}
+
+/* ---- empty state ---------------------------------------------------- */
+/* Honest absence. Used everywhere something is not built yet. */
+
+.empty {
+  border: 3px dashed rgba(10, 10, 10, 0.3);
+  border-radius: var(--radius-card);
+  padding: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--size-body);
+}
+
+/* ---- focus ---------------------------------------------------------- */
+/* Visible on the loud background, and it uses the same physical language. */
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---- grids ---------------------------------------------------------- */
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+@media (max-width: 900px) {
+  .wall {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phone hardening. Titan's 3px borders and 40px slab padding eat horizontal space
+   fast: on a 390px screen the slab was leaving 310px of usable width. Nothing here has
+   been seen on a real device, so these are the known hazards removed rather than a
+   verified mobile pass. */
+@media (max-width: 520px) {
+  :root {
+    --section-pad: 36px;
+  }
+  .slab {
+    padding: 26px;
+    border-radius: 14px;
+  }
+  .card {
+    padding: 18px;
   }
 }

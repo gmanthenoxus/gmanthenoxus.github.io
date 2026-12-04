@@ -1,0 +1,147 @@
+.cardlab__warning {
+  border: var(--border);
+  border-radius: 10px;
+  background: var(--tech);
+  color: var(--ink);
+  padding: 16px 18px;
+  font-weight: 700;
+  max-width: 62rem;
+}
+
+.cardlab h3 {
+  margin: 40px 0 16px;
+  font-size: 1.375rem;
+}
+
+.cardlab__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px;
+  align-items: flex-start;
+}
+
+.cardlab__item {
+  margin: 0;
+  flex: 0 1 320px;
+}
+
+/* The canvas is inserted at full pixel size and scaled by CSS. Rendering at display size
+   instead would be sharper on screen and useless as a check: the export is 1080 wide and
+   the whole point of this page is to look at what people actually download. */
+.cardlab__frame {
+  border: var(--border);
+  border-radius: 10px;
+  box-shadow: var(--lift);
+  overflow: hidden;
+  background: var(--paper-2);
+}
+
+.cardlab__frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cardlab__item figcaption {
+  margin-top: 14px;
+}
+
+.cardlab__item figcaption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: var(--track-display);
+  font-size: 1.125rem;
+}
+
+.cardlab__meta {
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+.cardlab__item figcaption p {
+  margin: 8px 0 12px;
+  font-size: var(--size-body);
+  max-width: 34ch;
+}
+
+.cardlab__row--covers .cardlab__item {
+  flex: 0 1 260px;
+}
+
+.cardlab__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.cardlab__controls label {
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cardlab__controls input {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 11px 13px;
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  background: var(--paper);
+  color: var(--ink);
+  min-width: 260px;
+}
+
+.cardlab__controls input:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 620px) {
+  .cardlab__item,
+  .cardlab__row--covers .cardlab__item {
+    flex: 1 1 100%;
+  }
+}
+
+/* The split made visible: what the generator produces but the card deliberately omits. */
+.cardlab__page {
+  margin-top: 16px;
+  border-top: 2px dashed var(--ink);
+  padding-top: 12px;
+  max-width: 34ch;
+}
+
+.cardlab__page dl {
+  margin: 8px 0 0;
+}
+
+.cardlab__page dl > div + div {
+  margin-top: 9px;
+}
+
+.cardlab__page dt {
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+.cardlab__page dd {
+  margin: 2px 0 0;
+  font-size: var(--size-body);
+  font-weight: 500;
+}

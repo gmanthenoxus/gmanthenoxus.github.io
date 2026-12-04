@@ -1,0 +1,52 @@
+.ticker {
+  background: var(--lane, var(--sports));
+  color: var(--on-lane, var(--ink));
+  border-top: var(--border);
+  border-bottom: var(--border);
+  padding: 9px 0;
+  overflow: hidden;
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker-slide var(--dur-ticker) linear infinite;
+}
+
+/* Duration goes to 0s under reduced motion (tokens.css), which would freeze the track
+   mid-slide, so the animation is switched off entirely instead. */
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track {
+    animation: none;
+  }
+}
+
+.ticker__run {
+  display: flex;
+  gap: 36px;
+  padding-right: 36px;
+  white-space: nowrap;
+}
+
+.ticker__item {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: inline-flex;
+  gap: 36px;
+}
+
+.ticker__sep {
+  opacity: 0.5;
+}
+
+@keyframes ticker-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check": "bash scripts/check.sh",
+    "ship": "bash scripts/ship.sh"
   },
   "dependencies": {
     "lucide-react": "^0.454.0",

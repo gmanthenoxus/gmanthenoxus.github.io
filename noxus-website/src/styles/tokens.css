@@ -1,21 +1,136 @@
-/* Design tokens from ARCHITECTURE.md (Curator / Editorial). Read-only source:
-   any visual change starts there, not here. */
+/* Noxus design tokens. Style: Titan.
+   Source of truth is /docs/DESIGN-TOKENS.md. Any visual change starts THERE, not here.
+   Supersedes the Curator/Editorial token set (off-white base, Barlow, 720px column).
+
+   Two rules this file encodes and nothing may break:
+   1. Text colour on a passion colour is fixed per lane. Ink on sports/anime/games/tech/
+      fitness, paper on music/sneakers ONLY. Every pairing below is contrast-checked and the
+      measured ratio is in the comment. Getting this backwards is the fastest way to fail
+      accessibility in this system.
+   2. Shadows are hard offsets, never blurred. One physical rule, applied everywhere, is what
+      makes maximalism read as deliberate instead of noisy. */
+
 :root {
-  /* color */
-  --color-base: #f7fafc; /* off-white page background */
-  --color-ink: #1a202c; /* text */
-  --color-accent: #008753; /* Noxus green: status/CTA only */
-  --color-secondary: #012169; /* deep blue, rare: link/status-dot accent */
+  /* ---- base pair ---------------------------------------------------- */
+  --ink: #0a0a0a;
+  --paper: #fff6ec;
+  --paper-2: #ffeedd; /* card fill, separates from page without a new hue */
+  /* ink on paper = 18.52:1 */
 
-  /* type */
-  --font-display: 'Barlow', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --size-h1: clamp(2.25rem, 5vw, 4rem);
-  --size-body: 17px;
-  --leading: 1.6;
+  /* ---- passion colours ---------------------------------------------- */
+  /* ratio quoted is against the REQUIRED text colour for that lane */
+  --sports: #00a85a; /* ink text, 6.36:1 */
+  --anime: #ff3d81; /* ink text, 5.88:1 */
+  --games: #00c2ff; /* ink text, 9.58:1 */
+  --music: #5b22e0; /* PAPER text, 7.14:1 (was #7C4DFF at 4.50, too tight) */
+  --tech: #ffb020; /* ink text, 10.83:1 */
+  --fitness: #ff5a1f; /* ink text, 6.35:1 */
+  --sneakers: #0047ff; /* PAPER text, 5.87:1 */
 
-  /* space */
-  --width-content: 720px; /* editorial reading width */
-  --width-section: 1100px;
-  --space-section: clamp(4rem, 10vw, 7rem);
+  /* Text colour per lane. Use these, never hand-pick. */
+  --on-sports: var(--ink);
+  --on-anime: var(--ink);
+  --on-games: var(--ink);
+  --on-music: var(--paper);
+  --on-tech: var(--ink);
+  --on-fitness: var(--ink);
+  --on-sneakers: var(--paper);
+
+  /* ---- status ------------------------------------------------------- */
+  /* Three states only: shipped, building, stalled. No "planned", no percentages.
+     Direct consequence of the 49 Project Quest post-mortem. */
+  --status-shipped: var(--sports);
+  --status-building: var(--tech);
+  --status-stalled: #d6d0c8;
+  --on-status: var(--ink); /* all three take ink text */
+
+  /* ---- type --------------------------------------------------------- */
+  --font-display: "Archivo", system-ui, sans-serif; /* 800/900, uppercase only */
+  --font-body: "Inter", system-ui, sans-serif; /* 400/500/700 */
+  --font-mono: "JetBrains Mono", ui-monospace, monospace; /* 500/700, labels only */
+
+  --size-h1: clamp(3rem, 8.5vw, 6.6rem);
+  --size-h2: clamp(1.8rem, 4vw, 3rem);
+  --size-h3: 1.375rem; /* 22px */
+  --size-lede: 1.09375rem; /* 17.5px, weight 500 */
+  --size-body: 0.9375rem; /* 15px */
+  --size-mono: 0.6875rem; /* 11px */
+
+  --track-display: -0.04em;
+  --track-mono: 0.1em;
+  --leading-display: 0.92;
+  --leading-body: 1.5;
+  /* Hard cap on any paragraph, ~70 characters.
+     Deliberately rem, NOT ch. The ch unit is the width of the "0" glyph, which in Inter
+     at this size resolves to about 11.7px, so a "74ch" cap was actually rendering 93
+     characters per line: half again as long as intended and past the point where the
+     eye reliably finds the next line. Measured in the browser, not assumed. */
+  --measure: 38rem;
+
+  /* ---- space and grid ----------------------------------------------- */
+  --wrap: 1240px;
+  --gutter: 20px;
+  --section-pad: 52px;
+  --gap: 12px;
+
+  --radius-card: 12px;
+  --radius-btn: 6px;
+  --radius-badge: 4px;
+  --radius-slab: 18px;
+
+  /* ---- the physical rule -------------------------------------------- */
+  --border: 3px solid var(--ink);
+  --border-badge: 2.5px solid var(--ink);
+  --lift: 4px 4px 0 var(--ink);
+  --lift-hover: 7px 7px 0 var(--ink);
+  --lift-tile: 5px 5px 0 var(--ink);
+  --lift-tile-hover: 9px 9px 0 var(--ink);
+  --nudge: translate(-2px, -2px);
+  --nudge-tile: translate(-3px, -3px);
+  /* No blurred shadow exists in this system. If you need depth, use the offset. */
+
+  /* ---- motion -------------------------------------------------------- */
+  /* Only three moves, reused everywhere: shadow lift, row expand, ticker slide. */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 0.16s;
+  --dur-mid: 0.3s;
+  --dur-ticker: 26s;
+
+  /* ---- icons --------------------------------------------------------- */
+  --icon-stroke: 2.2; /* Lucide, matched to the heavy display face */
+}
+
+/* Reduced motion: the ticker stops, expands become instant, the lift becomes a
+   border change. The system still reads because it never depended on movement. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur-mid: 0.01ms;
+    --dur-ticker: 0s;
+    --nudge: none;
+    --nudge-tile: none;
+  }
+}
+
+/* Lane theming. Set data-lane on any container and its children inherit the
+   correct fill AND the correct text colour together, so the pair can never be
+   split by accident. */
+[data-lane="sports"]   { --lane: var(--sports);   --on-lane: var(--on-sports); }
+[data-lane="anime"]    { --lane: var(--anime);    --on-lane: var(--on-anime); }
+[data-lane="games"]    { --lane: var(--games);    --on-lane: var(--on-games); }
+[data-lane="music"]    { --lane: var(--music);    --on-lane: var(--on-music); }
+[data-lane="tech"]     { --lane: var(--tech);     --on-lane: var(--on-tech); }
+[data-lane="fitness"]  { --lane: var(--fitness);  --on-lane: var(--on-fitness); }
+[data-lane="sneakers"] { --lane: var(--sneakers); --on-lane: var(--on-sneakers); }
+
+/* Reading layout. Titan is loud; long prose in a loud frame does not get finished.
+   Chrome stays loud, the article goes quiet. Colour is allowed in the header block
+   and pull quotes only, and never tints body text. */
+.reading {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem; /* 17px, larger than default body on purpose */
+  line-height: 1.65;
+  max-width: var(--measure);
 }

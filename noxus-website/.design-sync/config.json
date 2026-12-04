@@ -1,0 +1,31 @@
+{
+  "pkg": "noxus-website",
+  "globalName": "NoxusUI",
+  "projectId": "c0d68cb3-821a-4f5f-9849-6afcc7a6cd8e",
+  "shape": "package",
+  "entry": "./.ds-barrel.tsx",
+  "tsconfig": "tsconfig.json",
+  "buildCmd": "node .design-sync/gen-ds-styles.mjs",
+  "cssEntry": ".design-sync/ds-styles.css",
+  "extraFonts": [".design-sync/fonts/fonts.css"],
+  "componentSrcMap": {
+    "Header": "src/components/Header.tsx",
+    "IdentityHero": "src/components/IdentityHero.tsx",
+    "NowBlock": "src/components/NowBlock.tsx",
+    "BuildLog": "src/components/BuildLog.tsx",
+    "CTAFooter": "src/components/CTAFooter.tsx",
+    "ProjectEntry": "src/components/ProjectEntry.tsx",
+    "Stamp": "src/components/Stamp.tsx",
+    "StatusPill": "src/components/StatusPill.tsx"
+  },
+  "dtsPropsFor": {
+    "Header": "",
+    "IdentityHero": "",
+    "NowBlock": "",
+    "BuildLog": "",
+    "CTAFooter": "",
+    "StatusPill": "/** Which lifecycle state to display; drives the icon and color. */\n  status: \"building\" | \"stalled\" | \"shipped\";",
+    "Stamp": "/** ISO date (YYYY-MM-DD); rendered as \"Last updated <long date>\" with a calendar icon. */\n  date: string;",
+    "ProjectEntry": "/** A single build-log project. featured pins it first; learned is shown for stalled or abandoned work. */\n  project: {\n    slug: string;\n    name: string;\n    status: \"building\" | \"stalled\" | \"shipped\";\n    problem: string;\n    body: string[];\n    learned?: string;\n    lastUpdated: string;\n    featured?: boolean;\n  };"
+  }
+}

@@ -1,0 +1,63 @@
+/* Paper-2 fill rather than the lane colour: the lane banner directly above already
+   carries the colour, and two coloured blocks stacked is two things shouting. The lane
+   shows up as the left edge only. */
+.lane-now {
+  background: var(--paper-2);
+  color: var(--ink);
+  padding: 20px 22px;
+  border-left-width: 10px;
+  border-left-color: var(--lane);
+  width: 100%;
+  max-width: 34rem;
+}
+
+/* Only needs the top gap when it has stacked under the statement. In the two-column
+   banner the grid gap does that job. */
+@media (max-width: 900px) {
+  .lane-now {
+    margin-top: 28px;
+  }
+}
+
+.lane-now__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.lane-now__head .mono {
+  opacity: 0.55;
+}
+
+.lane-now__list {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.lane-now__row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.lane-now__row dt {
+  opacity: 0.55;
+  font-size: 0.625rem;
+}
+
+.lane-now__row dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.97rem;
+}
+
+@media (max-width: 520px) {
+  .lane-now__row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

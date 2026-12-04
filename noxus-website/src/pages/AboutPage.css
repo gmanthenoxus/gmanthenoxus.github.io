@@ -1,0 +1,63 @@
+.process {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+
+.process__artifact {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 5px 9px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* The lane links carry each lane's colour as a small chip. Ink or paper text is set by
+   data-lane via --on-lane, so this inherits the contrast rule rather than restating it
+   and risking getting one of the seven wrong. */
+.about-lanes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about-lanes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--lane);
+  color: var(--on-lane);
+  border: var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition:
+    transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.about-lanes a:hover {
+  transform: var(--nudge);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+@media (max-width: 900px) {
+  .process {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .process {
+    grid-template-columns: 1fr;
+  }
+}

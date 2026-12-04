@@ -1,0 +1,83 @@
+.log-row {
+  background: var(--paper-2);
+  margin-bottom: 11px;
+}
+
+.log-row__headwrap {
+  margin: 0;
+  font-size: inherit;
+}
+
+/* A real button, so it is keyboard reachable and announces its expanded state.
+   The row is the control; nothing here relies on a click handler on a div. */
+.log-row__head {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+  padding: 18px 20px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.log-row__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.log-row__caret {
+  display: inline-flex;
+  transition: transform var(--dur-mid) var(--ease);
+}
+
+.log-row.is-open .log-row__caret {
+  transform: rotate(180deg);
+}
+
+.log-row__body {
+  padding: 0 20px 20px;
+  border-top: 2px dashed rgba(10, 10, 10, 0.25);
+  margin: 0 20px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.log-row__problem {
+  font-weight: 700;
+  font-size: 1rem;
+  padding-top: 14px;
+}
+
+.log-row__learned {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 0.875rem;
+  max-width: var(--measure);
+}
+
+.log-row__learned b {
+  color: var(--status-building);
+  display: block;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 700px) {
+  .log-row__head {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .log-row__name {
+    grid-column: 1 / -1;
+  }
+}

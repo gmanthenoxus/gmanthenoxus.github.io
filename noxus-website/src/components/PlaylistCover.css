@@ -1,0 +1,144 @@
+.cover {
+  border: var(--border);
+  border-radius: 14px;
+  background: var(--lane);
+  color: var(--on-lane);
+  box-shadow: var(--lift-hover);
+  padding: 30px;
+}
+
+.cover__head h3 {
+  font-size: 1.5rem;
+}
+
+.cover__head p {
+  margin-top: 8px;
+  font-weight: 500;
+  max-width: 48ch;
+}
+
+.cover__body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 28px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.cover__field {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.cover__field span {
+  display: block;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+
+.cover__field input {
+  width: 100%;
+  max-width: 22rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 12px 15px;
+  border: var(--border);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--lift);
+}
+
+.cover__field input::placeholder {
+  color: var(--ink);
+  opacity: 0.35;
+}
+
+.cover__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cover__error {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.cover__note {
+  opacity: 0.7;
+  margin-top: 16px;
+  max-width: 40ch;
+}
+
+/* The preview is the artifact, so it gets the hard border and offset the rest of the
+   system uses for anything real. The canvas is created by the card engine at full
+   export size and scaled down here, so the download is never the thing on screen. */
+.cover__preview canvas {
+  display: block;
+  width: 260px;
+  height: 260px;
+  border: var(--border);
+  border-radius: 10px;
+  box-shadow: var(--lift);
+  background: var(--paper);
+}
+
+.cover__templates {
+  border: 0;
+  padding: 0;
+  margin: 0 0 4px;
+}
+
+.cover__templates legend {
+  padding: 0;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+
+.cover__chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cover__chip {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  padding: 8px 11px;
+  border: var(--border-badge);
+  border-radius: var(--radius-badge);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.cover__chip:hover {
+  transform: translateY(-1px);
+}
+
+.cover__chip.is-on {
+  background: var(--tech);
+}
+
+@media (max-width: 860px) {
+  .cover__body {
+    grid-template-columns: 1fr;
+  }
+  .cover__preview canvas {
+    width: 100%;
+    height: auto;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 620px) {
+  .cover {
+    padding: 22px;
+  }
+}

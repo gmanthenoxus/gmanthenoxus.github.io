@@ -27,10 +27,10 @@ Athlee is the featured case study, not the center. One of seven, the one with re
 
 ## Locked decisions
 
-- Stack: Astro 7 + React islands, Tailwind 4 (CSS `@theme` in `src/styles/global.css`), shadcn/ui (init at first component), 21st.dev for flair.
+- Stack: **Vite + React + TypeScript, plain CSS with custom properties**, lucide-react for icons. Builds from `noxus-website/`. Supersedes "Astro 7 + React islands, Tailwind 4, shadcn/ui", 29 Aug 2026: that stack was never actually set up (no root `package.json`, no `astro.config`, `src/` held only `.gitkeep` files) while `noxus-website/` was live and deploying the whole time. Decision is to build on what ships. Revisit only if content collections become genuinely painful.
 - Hosting: GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`).
 - Content framing: selected work + writing + an engagement layer. No live quest scoreboard.
-- Visual direction: B (Bold Arcade) with Editorial discipline. Dark hero, gradient used intentionally, strong type, real whitespace. Mockups in `/docs/mockups`.
+- Visual direction: **Titan** (maximalist), specified in `/docs/DESIGN-TOKENS.md`. Ink and paper base, seven passion colours, heavy display type, hard offset shadows, three motion moves. Supersedes "B (Bold Arcade) with Editorial discipline", 29 Aug 2026. Mockups in `/docs/mockups`.
 - Brand: Noxus is the builder brand, Moses Gana is the person. Drop the "49" count framing.
 - Public email: thisisnoxus@gmail.com.
 - Docs depth: lean. No formal PRD/TRD/DB docs (static site, no database).
@@ -39,7 +39,8 @@ Athlee is the featured case study, not the center. One of seven, the one with re
 ## Design system rules
 
 - Components are designed intentionally and documented, not inherited from the legacy site.
-- The design system is specified in `/docs/UI-UX-BRIEF.md` and shown as a living `/components` page on the site (style guide: colors, type, icons, buttons, cards, badges, motion).
+- The design system is specified in `/docs/DESIGN-TOKENS.md` (Titan) and shown as a living `/components` page on the site (style guide: colors, type, icons, buttons, cards, badges, motion). Section and component intent is in `/docs/SITE-PLAN.md`.
+- Published copy about any project comes from that project's own `CONTEXT.md`, never from memory or from build docs. See `/docs/CONTEXT-STANDARD.md`.
 - Icon set: chosen, not emoji. Every passion and UI affordance maps to a named icon.
 - Motion is core, not decoration: the site should feel alive (scroll, hover, click, transitions). Tasteful by default, used with intent.
 - Each passion page should feel personal to that passion (its own accent, icon motif, signature interaction) within a shared, consistent system.
@@ -47,6 +48,13 @@ Athlee is the featured case study, not the center. One of seven, the one with re
 
 ## How to work with Moses
 
+- **End every change with the full run block.** After any edit to this project, finish
+  the reply with the complete sequence Moses runs in his terminal, in order, as one
+  copyable block: any `rm` the sandbox refused, `npm run check`, then
+  `npm run ship -- "message"`. Include a suggested commit message. Never assume he
+  remembers the previous block or that a step carries over from last time. If a step is
+  blocked (a human decision outstanding, a check that will fail), say which one and why
+  before the block rather than letting him discover it by running it.
 - Ask before each major step. Propose, get a yes, then build.
 - Teach as you go. He wants to understand what gets built.
 - Be direct, no fluff. Real recommendations, name the tradeoff, useful pushback over agreement.

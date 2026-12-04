@@ -1,0 +1,59 @@
+.build-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  margin-top: 26px;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline__step {
+  padding: 20px;
+}
+
+/* Done steps take the shipped colour. The unfinished step is dashed and pale on
+   purpose: a case study where every step is filled in is selling, not reporting. */
+.timeline__step.is-done {
+  background: var(--status-shipped);
+  color: var(--ink);
+}
+
+.timeline__step.is-next {
+  background: var(--paper-2);
+  color: var(--ink);
+  border-style: dashed;
+}
+
+.timeline__step .mono {
+  opacity: 0.75;
+}
+
+.timeline__step h3 {
+  font-size: 1.06rem;
+  margin: 7px 0 6px;
+}
+
+.timeline__step p {
+  font-size: 0.84rem;
+}
+
+@media (max-width: 900px) {
+  .build-facts,
+  .timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .build-facts,
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+}

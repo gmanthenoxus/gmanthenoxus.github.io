@@ -1,0 +1,71 @@
+.hero {
+  padding: 56px 0 44px;
+}
+
+.hero__in {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 34px;
+  align-items: end;
+}
+
+/* Inverted block: paper text on ink, 18.52:1. */
+.hero__hl {
+  color: var(--paper);
+  background: var(--ink);
+  padding: 0 0.12em;
+  display: inline-block;
+}
+
+/* Outlined type is decoration, and decoration must never be the only carrier of
+   meaning: this word is still real text, so it reads fine to a screen reader and
+   still renders as a solid word if the stroke property is unsupported. */
+.hero__out {
+  -webkit-text-stroke: 2.5px var(--ink);
+  color: transparent;
+}
+
+.hero .lede {
+  margin-top: 22px;
+}
+
+.hero__cta {
+  display: flex;
+  gap: 10px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+
+.hero__card {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 14px;
+  padding: 24px;
+  transform: rotate(-1.4deg);
+}
+
+.hero__card-k {
+  color: var(--status-building);
+}
+
+.hero__card-body {
+  font-size: 0.875rem;
+  color: rgba(255, 246, 236, 0.75);
+  margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__card {
+    transform: none;
+  }
+}
+
+/* 780, not 900: at 877 (a perfectly normal laptop window) the two-column hero still
+   works, and stacking it there wasted the whole right-hand side. The wall keeps its
+   900 breakpoint because four tiles at that width would squeeze "SNEAKERS" at 25px
+   display type; the hero's second column has no such floor. */
+@media (max-width: 780px) {
+  .hero__in {
+    grid-template-columns: 1fr;
+  }
+}

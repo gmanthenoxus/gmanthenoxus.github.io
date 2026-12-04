@@ -1,0 +1,15 @@
+.lane-banner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 34px;
+  align-items: start;
+}
+
+/* Below this the two columns would both be too narrow to read, so it stacks and the
+   block returns to sitting under the statement. */
+@media (max-width: 900px) {
+  .lane-banner {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

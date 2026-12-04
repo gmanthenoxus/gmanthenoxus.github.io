@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noxus / Direction B: Titan</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root{
+  --ink:#0A0A0A;
+  --paper:#FFF6EC;
+  --paper2:#FFEEDD;
+
+  --sports:#00A85A;
+  --anime:#FF3D81;
+  --games:#00C2FF;
+  --music:#5B22E0;
+  --tech:#FFB020;
+  --fitness:#FF5A1F;
+  --sneakers:#0047FF;
+
+  --display:'Archivo',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* chrome */
+.chrome{position:sticky;top:0;z-index:99;background:var(--ink);color:var(--paper);padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.chrome b{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tech)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border:1px solid rgba(255,246,236,.25);border-radius:4px;background:transparent;color:rgba(255,246,236,.65);cursor:pointer;transition:.18s}
+.tab:hover{color:var(--paper)}
+.tab[aria-selected="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:700}
+.screen{display:none}
+.screen.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.note{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:12px 20px;background:var(--tech);color:var(--ink);font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* nav */
+.nav{background:var(--ink);color:var(--paper);padding:14px 0}
+.navin{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.mark{font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:-.04em}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap}
+.navlinks a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:7px 11px;border-radius:3px;transition:.15s}
+.navlinks a:hover{background:var(--paper);color:var(--ink)}
+
+/* ticker */
+.ticker{background:var(--sports);color:var(--ink);overflow:hidden;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:9px 0}
+.tickerin{display:flex;gap:36px;white-space:nowrap;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;animation:slide 26s linear infinite}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* hero */
+.hero{padding:56px 0 44px;position:relative;overflow:hidden}
+.heroin{display:grid;grid-template-columns:1.35fr .65fr;gap:34px;align-items:end}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(3rem,8.5vw,6.6rem);line-height:.88;letter-spacing:-.045em;text-transform:uppercase}
+h1 .hl{position:relative;display:inline-block;padding:0 .12em;color:var(--paper);background:var(--ink)}
+h1 .out{-webkit-text-stroke:2.5px var(--ink);color:transparent}
+.lede{font-size:17.5px;max-width:44ch;margin-top:22px;font-weight:500}
+.herocard{background:var(--ink);color:var(--paper);border-radius:14px;padding:24px;transform:rotate(-1.4deg)}
+.herocard .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--tech)}
+.herocard .v{font-family:var(--display);font-weight:900;font-size:46px;line-height:1;margin:8px 0 4px}
+.herocard p{font-size:13px;color:rgba(255,246,236,.7)}
+.cta{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.09em;text-transform:uppercase;padding:14px 22px;border:3px solid var(--ink);border-radius:6px;text-decoration:none;background:var(--paper);transition:.15s;display:inline-block;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn.solid{background:var(--sports);}
+.btn.pink{background:var(--anime)}
+
+/* section */
+.sect{padding:52px 0;border-top:3px solid var(--ink)}
+.sechead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.035em;text-transform:uppercase;line-height:.95}
+.tagline{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:6px 11px;border-radius:3px}
+
+/* passions wall */
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{border:3px solid var(--ink);border-radius:12px;padding:20px;min-height:158px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.18s;position:relative;overflow:hidden;box-shadow:5px 5px 0 var(--ink)}
+.tile:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.tile h3{font-family:var(--display);font-weight:900;font-size:25px;text-transform:uppercase;letter-spacing:-.03em;line-height:.95}
+.tile .cnt{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.tile.big{grid-column:span 2}
+.tile svg{stroke-width:2.2}
+/* Text-colour rule: ink on sports/anime/games/tech/fitness, paper on music/sneakers only. */
+.t-sports{background:var(--sports)} .t-anime{background:var(--anime)}
+.t-games{background:var(--games)} .t-music{background:var(--music);color:var(--paper)}
+.t-tech{background:var(--tech)} .t-fitness{background:var(--fitness)}
+.t-sneakers{background:var(--sneakers);color:var(--paper)}
+
+/* build log */
+.logrow{display:grid;grid-template-columns:auto 1fr auto auto;gap:18px;align-items:center;border:3px solid var(--ink);border-radius:10px;padding:18px 20px;margin-bottom:11px;background:var(--paper2);transition:.16s;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.logrow:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.logrow h3{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.025em;text-transform:uppercase}
+.badge{font-family:var(--mono);font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border:2.5px solid var(--ink);border-radius:4px;white-space:nowrap}
+.b-ship{background:var(--sports)} .b-build{background:var(--tech)} .b-stall{background:#D6D0C8}
+.stamp{font-family:var(--mono);font-size:10.5px;font-weight:700;opacity:.6;white-space:nowrap}
+.logbody{grid-column:1/-1;display:none;padding-top:14px;border-top:2px dashed rgba(10,10,10,.25);margin-top:4px}
+.logrow.open .logbody{display:block}
+.logbody p{font-size:14.5px;max-width:74ch;margin-bottom:9px}
+.learned{background:var(--ink);color:var(--paper);padding:14px 16px;border-radius:8px;margin-top:12px;font-size:14px}
+.learned b{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--tech);display:block;margin-bottom:6px}
+
+/* featured slab */
+.slab{background:var(--ink);color:var(--paper);border-radius:18px;padding:40px;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:center}
+.slab h2{color:var(--paper)}
+.slab p{color:rgba(255,246,236,.75);max-width:52ch;margin-top:14px;font-size:16px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{border:2px solid rgba(255,246,236,.25);border-radius:10px;padding:16px}
+.st b{font-family:var(--display);font-weight:900;font-size:30px;display:block;line-height:1}
+.st span{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,246,236,.6)}
+
+/* engage */
+.engage{border:3px solid var(--ink);border-radius:14px;padding:32px;background:var(--anime);color:var(--ink);box-shadow:7px 7px 0 var(--ink)}
+.opts{display:flex;flex-direction:column;gap:9px;max-width:540px;margin-top:18px}
+.opt{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:8px;padding:13px 16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;transition:.15s}
+.opt:hover{transform:translateX(5px)}
+.opt.picked{background:var(--tech)}
+.opt .pct{font-family:var(--mono);font-size:12px;font-weight:700;opacity:0;transition:.2s}
+.opts.answered .pct{opacity:1}
+
+/* passion page */
+.phero{padding:0}
+.pbanner{padding:52px 0;border-bottom:3px solid var(--ink)}
+.pmeta{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.mchip{border:3px solid var(--ink);border-radius:8px;padding:13px 17px;background:var(--paper2);box-shadow:3px 3px 0 var(--ink)}
+.mchip b{font-family:var(--display);font-weight:900;font-size:25px;display:block;line-height:1}
+.mchip span{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;opacity:.65}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:3px solid var(--ink);border-radius:12px;padding:22px;background:var(--paper2);box-shadow:4px 4px 0 var(--ink);transition:.16s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.card h4{font-family:var(--display);font-weight:800;font-size:19px;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:7px}
+.card p{font-size:14px}
+
+/* timeline */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tl{border:3px solid var(--ink);border-radius:12px;padding:20px;box-shadow:4px 4px 0 var(--ink)}
+.tl.done{background:var(--sports)}
+.tl.next{background:var(--paper2);border-style:dashed}
+.tl time{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.tl h4{font-family:var(--display);font-weight:800;font-size:17px;text-transform:uppercase;margin:7px 0 6px;letter-spacing:-.02em}
+.tl p{font-size:13.5px}
+
+/* components */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:10px}
+.sw{border:3px solid var(--ink);border-radius:10px;overflow:hidden}
+.sw .c{height:66px}
+.sw .l{padding:9px 11px;font-family:var(--mono);font-size:10px;font-weight:700;background:var(--paper2)}
+.sw .l span{display:block;opacity:.6;font-weight:500;margin-top:2px}
+.typerow{border-bottom:3px solid var(--ink);padding:18px 0;display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.typerow span{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;opacity:.6}
+
+footer{background:var(--ink);color:var(--paper);padding:52px 0;margin-top:0;border-top:3px solid var(--ink)}
+footer h2{color:var(--paper)}
+.flinks{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.flinks a{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:2.5px solid var(--paper);border-radius:5px;padding:10px 14px;transition:.15s}
+.flinks a:hover{background:var(--paper);color:var(--ink)}
+@media(max-width:900px){.wall{grid-template-columns:repeat(2,1fr)}.heroin,.slab{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.logrow{grid-template-columns:1fr;gap:10px}}
+</style>
+</head>
+<body>
+
+<div class="chrome">
+  <b>Direction B / Titan</b>
+  <div class="tabs">
+    <button class="tab" aria-selected="true" data-s="home">Home</button>
+    <button class="tab" aria-selected="false" data-s="passion">Passion page</button>
+    <button class="tab" aria-selected="false" data-s="case">Athlee case study</button>
+    <button class="tab" aria-selected="false" data-s="comp">Components</button>
+  </div>
+</div>
+<div class="note">Mockup. Copy is placeholder in Moses' voice, needs your read-through. Click the build-log rows and the poll.</div>
+
+<!-- ============ HOME ============ -->
+<section class="screen on" id="home">
+  <div class="nav"><div class="navin">
+    <div class="mark">NOXUS</div>
+    <div class="navlinks"><a href="#">Passions</a><a href="#">Builds</a><a href="#">Writing</a><a href="#">Athlee</a><a href="#">Contact</a></div>
+  </div></div>
+
+  <div class="ticker"><div class="tickerin">
+    <span>Now building AthleHub</span><span>/</span><span>2 shipped</span><span>/</span><span>5.6k views, no ads</span><span>/</span><span>7 passions</span><span>/</span><span>Based in the UK</span><span>/</span>
+    <span>Now building AthleHub</span><span>/</span><span>2 shipped</span><span>/</span><span>5.6k views, no ads</span><span>/</span><span>7 passions</span><span>/</span><span>Based in the UK</span><span>/</span>
+  </div></div>
+
+  <div class="wrap">
+    <div class="hero"><div class="heroin">
+      <div>
+        <h1>I build <span class="hl">tools</span><br><span class="out">out of</span><br>my hobbies</h1>
+        <p class="lede">Moses Gana, UK. Seven passions and a habit of turning their most annoying parts into software. Two shipped, one live in testing, and every status on this page is the real one.</p>
+        <div class="cta">
+          <a class="btn solid" href="#">See the builds</a>
+          <a class="btn pink" href="#">Play something</a>
+        </div>
+      </div>
+      <div class="herocard">
+        <div class="k">Right now</div>
+        <div class="v">AthleHub</div>
+        <p>Semi-functional MVP, survived a live test at a real game. Getting it to where a whole run can use it.</p>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="wrap">
+    <div class="sect">
+      <div class="sechead"><h2>Seven lanes</h2><span class="tagline">pick one, it has its own world</span></div>
+      <div class="wall">
+        <div class="tile t-sports big">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg>
+          <div><h3>Sports</h3><div class="cnt">2 builds / Athlee lives here</div></div>
+        </div>
+        <div class="tile t-anime">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20V9l8-5 8 5v11"/><path d="M4 9h16M9 20v-6h6v6"/></svg>
+          <div><h3>Anime</h3><div class="cnt">daily / isekai lane</div></div>
+        </div>
+        <div class="tile t-games">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18.5 14h.01"/></svg>
+          <div><h3>Games</h3><div class="cnt">where the name came from</div></div>
+        </div>
+        <div class="tile t-music">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+          <div><h3>Music</h3><div class="cnt">how I learn</div></div>
+        </div>
+        <div class="tile t-tech">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg>
+          <div><h3>Tech</h3><div class="cnt">the engine</div></div>
+        </div>
+        <div class="tile t-fitness">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>
+          <div><h3>Fitness</h3><div class="cnt">twice a week, honestly</div></div>
+        </div>
+        <div class="tile t-sneakers">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 17h20v-2c0-1-1-1.6-2.5-2L14 11l-2-3H4a2 2 0 0 0-2 2z"/><path d="M8 11v3M11 12.5v2"/></svg>
+          <div><h3>Sneakers</h3><div class="cnt">functional, not hype</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sechead"><h2>Build log</h2><span class="tagline">real status, no scoreboard</span></div>
+
+      <div class="logrow open">
+        <span class="badge b-build">Building</span><h3>Athlee / AthleHub</h3><span class="stamp">2 Jul 2026</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg>
+        <div class="logbody">
+          <p>Pickup sport runs on rumours. Courts sit empty while players look for a game, runs get heard about after they happened, and nobody's stats survive the night.</p>
+          <p>Athlee connects athletes, venues, clubs and teams. Built on the ground: court to court, shooting runs, rating courts, cutting mixtapes. One video hit 5.6k views with no ads. AthleHub reached a live test at a real game with a semi-functional MVP.</p>
+        </div>
+      </div>
+
+      <div class="logrow">
+        <span class="badge b-ship">Shipped</span><h3>Sporelo</h3><span class="stamp">2026</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg>
+        <div class="logbody"><p>Score the game, keep the record. A pickup game is played and thirty seconds later the only record of it is memory and argument. Sporelo is the record layer underneath: an offline app that scores a match, derives the box score from an event log, and hands you an artefact worth sharing at the end.</p><p>Basketball first. Works with no signal, no account and no server, because a court is the worst place to assume you have any of the three.</p></div>
+      </div>
+
+      <div class="logrow">
+        <span class="badge b-ship">Shipped</span><h3>Evenweek</h3><span class="stamp">2026</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg>
+        <div class="logbody"><p>How many hours a week do you actually need? Tell it what you earn an hour and what your month costs, and it works out the rest, after tax. Two questions, about a minute.</p><p>Built it for my own rota. The first version asked nine questions before it answered one, which is a polite way of saying it made you do homework before it was any use. Version two answers first and asks later. Nine countries' tax models, and nothing leaves your browser.</p></div>
+      </div>
+
+      <div class="logrow">
+        <span class="badge b-stall">Stalled</span><h3>The 49 Project Quest</h3><span class="stamp">2 Jul 2026</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg>
+        <div class="logbody">
+          <p>A public quest to ship 49 projects across seven passions, with phase bars and target dates published before any of the work existed.</p>
+          <div class="learned"><b>What I learned</b>The scoreboard collapsed under its own weight. The counts contradicted each other page to page, the phases never left zero, and the first thing it counted as a finished project was the portfolio itself. Never publish a number you will not keep true.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="slab">
+        <div>
+          <span class="tagline" style="background:var(--tech);color:var(--ink)">Featured build</span>
+          <h2 style="margin-top:14px">Athlee</h2>
+          <p>The operating system for grassroots sport. Find a game, find a court, find players, and keep the proof that you can actually play. This is the one with receipts.</p>
+          <div class="cta"><a class="btn solid" href="#">Read the case study</a></div>
+        </div>
+        <div class="statgrid">
+          <div class="st"><b>5.6k</b><span>views, no ads</span></div>
+          <div class="st"><b>1</b><span>live game test</span></div>
+          <div class="st"><b>MVP</b><span>stage</span></div>
+          <div class="st"><b>UK+NG</b><span>regions</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sechead"><h2>Hot take</h2><span class="tagline">vote, then see where you sit</span></div>
+      <div class="engage">
+        <h3 style="font-family:var(--display);font-weight:900;font-size:27px;text-transform:uppercase;letter-spacing:-.03em;line-height:1;max-width:20ch">A tool you build for yourself and use daily beats a polished product nobody asked for.</h3>
+        <div class="opts" id="opts">
+          <div class="opt" data-p="71%">Dead right<span class="pct">71%</span></div>
+          <div class="opt" data-p="18%">Depends on the tool<span class="pct">18%</span></div>
+          <div class="opt" data-p="11%">Nah, ship for others or it is a hobby<span class="pct">11%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer><div class="wrap">
+    <h2>Got a court, a team,<br>or a problem worth building for?</h2>
+    <div class="flinks">
+      <a href="#">thisisnoxus@gmail.com</a><a href="#">GitHub / gmanthenoxus</a><a href="#">@_athlee</a><a href="#">@just.callme_noxus</a>
+    </div>
+  </div></footer>
+</section>
+
+<!-- ============ PASSION PAGE ============ -->
+<section class="screen" id="passion">
+  <div class="nav"><div class="navin"><div class="mark">NOXUS</div><div class="navlinks"><a href="#">Back to all lanes</a></div></div></div>
+  <div class="ticker" style="background:var(--sports)"><div class="tickerin">
+    <span>Sports</span><span>/</span><span>Football</span><span>/</span><span>Badminton</span><span>/</span><span>Table tennis</span><span>/</span><span>Basketball</span><span>/</span><span>Track and field</span><span>/</span>
+    <span>Sports</span><span>/</span><span>Football</span><span>/</span><span>Badminton</span><span>/</span><span>Table tennis</span><span>/</span><span>Basketball</span><span>/</span><span>Track and field</span><span>/</span>
+  </div></div>
+  <div class="wrap">
+    <div class="pbanner">
+      <span class="tagline" style="background:var(--sports);color:var(--ink)">Lane 01</span>
+      <h1 style="font-size:clamp(2.6rem,7vw,5rem);margin-top:16px">The one that<br><span class="hl">became</span> a company</h1>
+      <p class="lede">Football, badminton, table tennis, basketball, track and field. I have competed across most of them, and the same problem showed up every time: nobody knows where the game is.</p>
+      <div class="pmeta">
+        <div class="mchip"><b>6</b><span>sports played</span></div>
+        <div class="mchip"><b>5.6k</b><span>organic views</span></div>
+        <div class="mchip"><b>1</b><span>live MVP test</span></div>
+        <div class="mchip"><b>2</b><span>tools in this lane</span></div>
+      </div>
+    </div>
+    <div class="sect">
+      <div class="sechead"><h2>Built here</h2></div>
+      <div class="grid2">
+        <div class="card" style="background:var(--tech)"><span class="badge b-build">Building</span><h4 style="margin-top:12px">AthleHub</h4><p>The product side of Athlee. Live-tested at a real game.</p></div>
+        <div class="card" style="background:var(--sports)"><span class="badge b-ship" style="background:var(--paper)">Shipped</span><h4 style="margin-top:12px">Sporelo</h4><p>Score the game, keep the record. Live and offline-first.</p></div>
+      </div>
+    </div>
+    <div class="sect">
+      <div class="sechead"><h2>Rate a court</h2><span class="tagline">this lane's own interaction</span></div>
+      <div class="engage" style="background:var(--sports);color:var(--ink)">
+        <p style="font-weight:600;max-width:58ch">The thing I actually do in real life: turn up, shoot the run, rate the court. Do the same here and it feeds a real map.</p>
+        <div class="opts">
+          <div class="opt">Surface and rims<span class="pct" style="opacity:1">4.2</span></div>
+          <div class="opt">Who actually shows up<span class="pct" style="opacity:1">3.8</span></div>
+          <div class="opt">Lighting after 6pm<span class="pct" style="opacity:1">2.9</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sect">
+      <div class="sechead"><h2>Writing</h2></div>
+      <div class="grid2">
+        <div class="card"><h4>What a semi-functional MVP taught me</h4><p>Placeholder. Field notes from the AthleHub live test.</p></div>
+        <div class="card"><h4>Why grassroots sport has no software</h4><p>Placeholder. The market audit, in plain terms.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDY ============ -->
+<section class="screen" id="case">
+  <div class="nav"><div class="navin"><div class="mark">NOXUS</div><div class="navlinks"><a href="#">Back to builds</a></div></div></div>
+  <div class="wrap">
+    <div class="pbanner">
+      <span class="tagline" style="background:var(--tech);color:var(--ink)">Case study / in progress</span>
+      <h1 style="font-size:clamp(3rem,8vw,5.6rem);margin-top:16px">Athlee</h1>
+      <p class="lede">A sports ecosystem for grassroots and community sport. Connecting athletes, venues, clubs and teams so people can find a game, show what they can do, and keep the record of it.</p>
+      <div class="pmeta">
+        <div class="mchip" style="background:var(--sports)"><b>5.6k</b><span>views, no ad spend</span></div>
+        <div class="mchip"><b>1</b><span>live game test</span></div>
+        <div class="mchip"><b>MVP</b><span>current stage</span></div>
+        <div class="mchip"><b>UK + NG</b><span>target regions</span></div>
+      </div>
+    </div>
+    <div class="sect">
+      <div class="sechead"><h2>The problem</h2></div>
+      <p style="font-size:19px;font-weight:500;max-width:60ch">Courts sit empty while players sit at home looking for a game. Runs get heard about the day after. And every stat, every highlight, every bit of proof that you can actually play dies the second everyone walks off the court.</p>
+    </div>
+    <div class="sect">
+      <div class="sechead"><h2>Where it is</h2><span class="tagline">updated by hand, on purpose</span></div>
+      <div class="timeline">
+        <div class="tl done"><time>2025</time><h4>Brand on the ground</h4><p>Court to court: shooting runs, rating courts, cutting mixtapes, building contacts.</p></div>
+        <div class="tl done"><time>2025</time><h4>First reach</h4><p>One video hit 5.6k views with no ads. The audience is there and reachable.</p></div>
+        <div class="tl done"><time>2026</time><h4>Live test</h4><p>Semi-functional MVP taken to a real game. Held up enough to learn from.</p></div>
+        <div class="tl next"><time>Next</time><h4>Discovery core</h4><p>Find a game, find a court, find players. Not another team admin app.</p></div>
+      </div>
+    </div>
+    <div class="sect">
+      <div class="sechead"><h2>Decisions</h2></div>
+      <div class="grid2">
+        <div class="card"><h4>Not competing with Spond</h4><p>Team admin is a free, crowded UK market. Discovery and connection is the empty half.</p></div>
+        <div class="card"><h4>Why Nigeria is on the map</h4><p>133 sports tech companies, almost all betting and fan media. The grassroots layer is open.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPONENTS ============ -->
+<section class="screen" id="comp">
+  <div class="nav"><div class="navin"><div class="mark">NOXUS</div><div class="navlinks"><a href="#">Style guide</a></div></div></div>
+  <div class="wrap">
+    <div class="sect" style="border-top:0">
+      <div class="sechead"><h2>Colour</h2><span class="tagline">one per passion, ink and paper hold it together</span></div>
+      <div class="swatches">
+        <div class="sw"><div class="c" style="background:#0A0A0A"></div><div class="l">INK<span>#0A0A0A</span></div></div>
+        <div class="sw"><div class="c" style="background:#FFF6EC"></div><div class="l">PAPER<span>#FFF6EC</span></div></div>
+        <div class="sw"><div class="c" style="background:#00A85A"></div><div class="l">SPORTS<span>#00A85A</span></div></div>
+        <div class="sw"><div class="c" style="background:#FF3D81"></div><div class="l">ANIME<span>#FF3D81</span></div></div>
+        <div class="sw"><div class="c" style="background:#00C2FF"></div><div class="l">GAMES<span>#00C2FF</span></div></div>
+        <div class="sw"><div class="c" style="background:#5B22E0"></div><div class="l">MUSIC<span>#5B22E0</span></div></div>
+        <div class="sw"><div class="c" style="background:#FFB020"></div><div class="l">TECH<span>#FFB020</span></div></div>
+        <div class="sw"><div class="c" style="background:#FF5A1F"></div><div class="l">FITNESS<span>#FF5A1F</span></div></div>
+        <div class="sw"><div class="c" style="background:#0047FF"></div><div class="l">SNEAKERS<span>#0047FF</span></div></div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sechead"><h2>Type</h2></div>
+      <div class="typerow"><div style="font-family:var(--display);font-weight:900;font-size:52px;text-transform:uppercase;letter-spacing:-.045em">Archivo 900</div><span>display / clamp 3-6.6rem</span></div>
+      <div class="typerow"><div style="font-size:17.5px;font-weight:500;max-width:44ch">Inter 500 carries the lede and body. It is the quiet one that stops the display face from being exhausting.</div><span>body / 14-17.5px</span></div>
+      <div class="typerow"><div style="font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase">JetBrains Mono / badges, stamps, taglines</div><span>mono / 9.5-12px</span></div>
+    </div>
+
+    <div class="sect">
+      <div class="sechead"><h2>Components</h2></div>
+      <div style="display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin-bottom:22px">
+        <a class="btn solid">Primary</a><a class="btn">Secondary</a><a class="btn pink">Play</a>
+        <span class="badge b-ship">Shipped</span><span class="badge b-build">Building</span><span class="badge b-stall">Stalled</span>
+      </div>
+      <div class="grid2">
+        <div class="card"><h4>Card, resting</h4><p>3px ink border, 12px radius, 4px hard offset shadow. No blur, ever.</p></div>
+        <div class="card" style="transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)"><h4>Card, hover</h4><p>Lifts 2px, shadow grows to 7px. The whole system is one physical rule.</p></div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sechead"><h2>Hierarchy under the noise</h2></div>
+      <div style="font-size:15px;max-width:66ch;display:flex;flex-direction:column;gap:9px">
+        <div><b style="font-family:var(--mono);font-size:11.5px;letter-spacing:.06em">LEADS</b> the display headline and the passion colour block. One per screen, never two.</div>
+        <div><b style="font-family:var(--mono);font-size:11.5px;letter-spacing:.06em">SUPPORTS</b> Inter body copy and mono badges, always on paper or ink, never on a passion colour.</div>
+        <div><b style="font-family:var(--mono);font-size:11.5px;letter-spacing:.06em">GRID</b> 12 columns, 20px gutter, 3px border as the visible structure line.</div>
+        <div><b style="font-family:var(--mono);font-size:11.5px;letter-spacing:.06em">MOTION</b> ticker, hard shadow lift, row expand. Energetic but only three moves, reused everywhere.</div>
+        <div><b style="font-family:var(--mono);font-size:11.5px;letter-spacing:.06em">ICONS</b> Lucide, 2.2 stroke to match the heavy type. No emoji anywhere.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected','false'));
+    t.setAttribute('aria-selected','true');
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+    document.getElementById(t.dataset.s).classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+  document.querySelectorAll('.logrow').forEach(r=>r.addEventListener('click',()=>r.classList.toggle('open')));
+  document.querySelectorAll('#opts .opt').forEach(o=>o.addEventListener('click',()=>{
+    document.querySelectorAll('#opts .opt').forEach(x=>x.classList.remove('picked'));
+    o.classList.add('picked');
+    document.getElementById('opts').classList.add('answered');
+  }));
+</script>
+</body>
+</html>

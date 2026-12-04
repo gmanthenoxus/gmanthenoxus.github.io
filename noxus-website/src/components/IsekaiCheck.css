@@ -1,0 +1,110 @@
+.isekai {
+  border: var(--border);
+  border-radius: 14px;
+  background: var(--lane);
+  color: var(--on-lane);
+  box-shadow: var(--lift-hover);
+  padding: 30px;
+}
+
+.isekai__head h3 {
+  font-size: 1.5rem;
+  max-width: 22ch;
+}
+
+.isekai__head p {
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.isekai__list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+/* The whole row is the label, so the checkbox and its text are one target. */
+.isekai__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 8px;
+  padding: 11px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.isekai__item:hover {
+  transform: translateX(4px);
+}
+
+/* Selected state is carried by BOTH the fill and the checkbox itself, never by colour
+   alone: the tech-yellow fill would be invisible to anyone who cannot distinguish it
+   from paper, and the checkbox stays the real signal. */
+.isekai__item.is-on {
+  background: var(--tech);
+}
+
+.isekai__item input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.isekai__name {
+  flex: 1;
+}
+
+.isekai__year {
+  opacity: 0.55;
+}
+
+.isekai__item:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.isekai__result {
+  margin-top: 20px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.isekai__result b {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2rem;
+  display: block;
+  line-height: 1;
+}
+
+.isekai__result .mono {
+  opacity: 0.7;
+  display: block;
+  margin-top: 5px;
+}
+
+.isekai__result p {
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+@media (max-width: 620px) {
+  .isekai {
+    padding: 22px;
+  }
+  .isekai__list {
+    grid-template-columns: 1fr;
+  }
+}

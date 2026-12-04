@@ -1,49 +1,139 @@
 # PROGRESS
 
-Shared log for the Noxus site rework. Both tools read this at the start of a task and update it after any change. For who Moses is + voice see `ME.md`; for rules + decisions see `CLAUDE.md`/`AGENTS.md`; for strategy see `REWORK_PLAN.md`; for the current phase see `/docs/PHASE-1.md`.
+Live state of the Noxus site rebuild. Updated 29 August 2026.
 
-## Working model
+> **This file was rewritten on 29 Aug 2026 because it was wrong.** It previously recorded
+> Phases 0 to 2 as done, including "Astro foundation, tokens, layout, collections, deploy
+> workflow" and "content migrated, home built on real data". None of that existed: the repo
+> root had no `package.json` and no `astro.config`, and `src/` contained three `.gitkeep`
+> files. The only real site was `noxus-website/`, a Vite + React app.
+>
+> That is the same failure the 49 Project Quest died of, in a smaller form: a status document
+> reporting progress that had not happened. Recording it here rather than quietly fixing it,
+> because the lesson only survives if it is written down.
 
-- Claude Code (local machine): builds. Writes/edits code, runs npm/git/dev, commits.
-- Cowork (sandbox): plans, designs, writes content, writes specs, reviews. Does not author code in parallel.
-- Update this file after every change. Hand off via git commit + a note here. Never edit code in both tools at once.
+## Stack
 
-## Current state (verified on disk)
+Vite + React + TypeScript, plain CSS with custom properties, lucide-react for icons.
+Builds and deploys from `noxus-website/` via GitHub Actions. The Astro decision was
+formally superseded in `AGENTS.md` on 29 Aug 2026.
 
-- PIVOT (30 June 2026): reset to discovery-first. The first Astro build (themed Astro 7 + Tailwind 4 + React 19, shadcn, the `/components` library, the A/C card system, button rule, passion registry, shared blocks, home + passion pages) was ARCHIVED to the `legacy2` branch (commit `2e33acc`, full build, recoverable in whole or part). The original Jekyll site remains on `jekyll-v1` (+ `/legacy` folder).
-- `main` working tree is now a CLEAN SLATE for the redesign: `/public`, `/src` (`components`, `pages`, `styles`, all empty with `.gitkeep`), `/docs`. No Astro app, package.json, or config on main right now (all on `legacy2`).
-- Kept at root for context: `CLAUDE.md`/`AGENTS.md` (rules), `ME.md` (who Moses is + voice), `REWORK_PLAN.md` (strategy), `README.md`. Deploy workflow `.github/workflows` still present but dormant (no app to build until Phase 2).
-- `/docs/PHASE-1.md` is the live discovery doc: visual style, pages, one-liner, how people find the tools, content (who am I / what is Noxus / tools), wireframes. Each field seeded with a DRAFT from `ME.md` for Moses to confirm or replace. `/docs/wireframes/` awaits sketch uploads.
+## Where things actually are
 
-## Next
+**Done**
 
-Phase 1 is PLANNING ONLY (no code). In order:
+- Legacy audit of the 49 projects, with verdicts. `docs/PROJECT-AUDIT.md`
+- Project pipeline: what to build next, with verdicts. `docs/PROJECT-PIPELINE.md`
+- Two visual directions mocked at four screens each. `docs/mockups/`
+- Visual direction chosen: **Titan**. Token doc locked. `docs/DESIGN-TOKENS.md`
+- Site plan, section and component level. `docs/SITE-PLAN.md`
+- `CONTEXT.md` standard defined and applied to both shipped projects. `docs/CONTEXT-STANDARD.md`
+- `ME.md` rewritten for the Sporelo era, with a changelog.
+- Titan tokens in `noxus-website/src/styles/tokens.css`, replacing the Curator set.
+- Base stylesheet, data layer, primitives, icons, and these components:
+  Nav, Ticker, Hero, LaneWall, LogRow, Footer.
+- Pages: Home, `/components`, `/builds`, `/builds/<slug>`, `/lanes`, `/lanes/<slug>`,
+  `/writing`, `/writing/<slug>`, `/about`, `/contact`. Every nav link now resolves;
+  none dead-end on the not-built page. Hash routing (GitHub Pages 404s a path router
+  on refresh).
+- `/about` leads with how Moses works (frozen scope, architecture, parking lot,
+  adversarial QA, handover, context file), which was the highest-leverage unbuilt thing.
+- First post published: "I built the same app five times before it worked", drafted
+  through the `noxus-copywriter` seat rather than written inline mid-build.
+- Reading layout: loud chrome, quiet article, ~69 characters per line, measured.
+- `docs/PLANNED.md` holds the single backlog (interactions, site work, project pipeline).
+- Per-lane "Right now" snapshot blocks, six of seven lanes, sitting beside the statement
+  in a two-column banner. Snapshots only, never targets with numbers. All content
+  confirmed by Moses 2026-09-08.
+- `docs/LANE-INTERACTIONS.md` specs Moses' seven interaction concepts. First job there
+  is a shared browser image export: three of the seven end in a downloadable image and
+  building it once also unblocks the share-card takeaway.
+- Case-study data (timeline, decisions, what-I-would-do-differently) for both shipped
+  builds, sourced from their `CONTEXT.md`.
+- Anime lane's signature interaction: isekai coverage checker, local only, no API.
+- Typecheck passes (`tsc --noEmit`, strict).
+- Verified in a real browser at 877px: home, components, builds, lane pages. Two bugs
+  found and fixed this way, both listed under "bugs found by looking" below.
+- **Shared card engine.** `noxus-website/src/cards/`: canvas 2D, no dependencies, Titan
+  tokens mirrored for canvas. Three card layouts built on it, all rendered at full export
+  size and inspected: Sporelo player card (1080x1350), anime character sheet (1080x1920),
+  playlist covers (640x640, four templates, JPEG kept under 256KB for Spotify). Card lab at
+  `#/cards`, not in the nav, same as `#/components`. Sample data only, and it says so on the
+  page: no authored copy exists for any of the three yet.
+- **Card / page split (decision, 8 Sep 2026).** The card carries the result; anything that
+  comments on the result lives on the results page. Cut from the Sporelo card: the overall
+  explainer, the tell, the bag. Cut from the character sheet: the sting, the prescription.
+  Both spec drafts list those as card contents (hooper §13, character-sheet §11) and both
+  lists were written before anyone had seen a card at full size. The copy is not lost: each
+  card module now exports a `Result` type carrying the page-only fields, and the card lab
+  prints them under each card so the split stays visible. Kept on the cards deliberately:
+  the percentile line, and the contradiction line, because both are results rather than
+  commentary on results.
+- Bugs found by rendering the cards and looking at them: long unhyphenatable words ran off
+  the card because the fit loop counted lines but never measured them; the bar template
+  painted its band over full-height bars and left stubs at the top edge; the starved bars
+  read as unfinished rather than chosen until the empty remainder was hatched.
 
-1. Moses fills in / confirms `/docs/PHASE-1.md`: visual style (+ reference sites), launch page set, one-liner, how-people-find-tools, content, and the real tools list with honest status.
-2. Moses adds wireframe sketches to `/docs/wireframes/` and links them in the doc.
-3. Once design decisions + content + wireframes are confirmed (checkboxes in PHASE-1), move to Phase 2: scaffold a fresh Astro app and rebuild from the doc, pulling proven pieces back from `legacy2` as useful (the A/C card system, button rule, passion registry, and shared blocks are all good reference).
+**Not done**
 
-The earlier `## Decisions log` below records what was settled during the first build. Treat it as strong input to Phase 1, not as locked: this discovery pass can revisit any of it.
+- Signature interactions for the sports and games lanes (anime is done; the other four
+  lanes are honestly stubbed and say so on the page). See `docs/PLANNED.md`.
+- The share-card takeaway. The card engine it needs now exists; the questions do not.
+- The authored content for all three cards. Hooper needs its sport roster and ~60 strings
+  per pack, the character sheet needs 16 Reads, 16 Stings and the 60-trope pool, and both
+  specs gate code on those being written first.
+- `/analysis`, which waits until the first analysis piece exists.
+- The isekai title list needs Moses to curate it. Placeholder titles are mine, and on
+  that interaction the curation IS the product.
+- Old superseded components are still present and unreferenced. See below.
 
-## Open questions
+## Bugs found by looking, not by reasoning
 
-- Icon direction: DECIDED (hybrid). Lucide for general UI, custom motifs (`src/icons/passion-<id>.svg`) for the seven passions. Open sub-question: are the placeholder motifs good enough for launch, or do we commission/redraw final passion art? (Decide before/at QA.)
-- Whether any roadmap/quest view appears, and how prominently.
-- Exact launch engagement piece (quiz vs poll vs sharable).
-- 21st.dev MCP + ui-ux-pro Max + shadcn MCP: now connected and working in Claude Code. shadcn wired into the project (components.json, cn util, themed tokens). 21st.dev available for component flair.
+Both were invisible to typecheck and to the token doc's own contrast table. Recorded
+because they make the same point: this design system cannot be verified on paper.
 
-## Decisions log
+1. **Stat chips inside the featured slab were invisible.** `.card` set a background but
+   no colour, so inside `.slab` (which sets `color: paper`) they inherited paper text
+   onto a paper fill, about 1.05:1. Fixed at the root: any component that sets a
+   background now sets its colour too.
+2. **The hero collapsed to one column on a normal laptop.** Breakpoint was 900px and a
+   real window is 877px, so the entire right-hand column was being wasted. Moved to 780.
+3. **Line length was 93 characters, not the 74 the token said.** `--measure` was set in
+   `ch`, and the `ch` unit is the width of the "0" glyph, which resolves to about 11.7px
+   in Inter at this size. So "74ch" rendered half again longer than intended, past the
+   point where the eye reliably finds the next line. Token is now `38rem`, measured at
+   69 characters in the browser.
+4. **A max-width rule that did nothing.** `.reading` and `.post-body` sat on the same
+   element with equal specificity, so the winner depended on stylesheet injection order
+   and `.post-body` silently lost. Now `.reading.post-body`, which is deterministic.
 
-- Stack: Astro 7 + React islands, Tailwind 4 (CSS `@theme`), shadcn (themed to Noxus), GitHub Pages via Actions.
-- Framing: selected work + writing + engagement layer. No live quest scoreboard.
-- Athlee: featured case study, not the center.
-- Visual: direction B (Bold Arcade) with editorial discipline. Dark mode yes.
-- Brand: Noxus brand, Moses the person. Drop the "49" count.
-- Tooling: light agents (VoltAgent + gstack ideas); ruflo shelved. shadcn in use; 21st.dev + ui-ux-pro pending.
-- Hard content/UI rules: no AI em-dash; no emoji as icons; components designed intentionally, not copied from legacy; motion is core; each passion page feels personal.
-- Icon system: HYBRID (decided from `/components` A/B). Lucide line set for general UI (nav, buttons, status, affordances); bespoke per-passion motifs (`src/icons/passion-<id>.svg`) for the seven passions. Current motifs are placeholders; final art TBD.
-- Button system: solid green primary everywhere; brand gradient reserved for the Home hero CTA only (never a reusable button variant). Documented on `/components/buttons`.
-- Component docs: a per-type library (`/components/<slug>`) driven by `src/lib/componentLibrary.ts`, each page with usage terms + live examples, updated as the site grows. Replaces the single living-style-guide page.
-- General card: A/C hybrid (editorial bones + accent polish), APPROVED. No gradient top accent. Theme-aware (light/dark tone), accent-driven, accent border + glow on hover (`.card-ac*` in `global.css`). The composed blocks are built on it. Per-passion pages may override (Games = Neubrutalism).
-- Per-passion accents in `src/lib/passions.ts`: confirmed OK by Moses (anime violet, music pink, sports orange, games blue, tech cyan, fitness green, sneakers gold).
-- Working model: Claude Code builds, Cowork plans/designs/reviews, PROGRESS.md is the shared log.
+## Still unverified
+
+**Nothing has been opened on a phone.** `window.resizeTo` is blocked and the sandbox
+cannot render, so mobile remains reasoned-from-CSS. The known hazards have been removed
+(slab and card padding reduced below 520px, every multi-column grid collapses, no
+horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
+
+## Needs Moses
+
+1. **Read the two `CONTEXT.md` drafts** in `/Users/noxus/Builds/Sporelo` and
+   `/Users/noxus/Builds/Shift Planner`. They were drafted from the repos and need a
+   human pass before any line reaches the site.
+2. **Decide on the 5.6k figure and the @_athlee handle.** Both are currently held out of
+   published copy (see `ME.md`, "unverified"). The footer deliberately omits @_athlee.
+3. **Delete the superseded components** once happy. The sandbox does not remove files:
+   `src/components/{Header,IdentityHero,BuildLog,ProjectEntry,StatusPill,NowBlock,CTAFooter}.tsx`
+   and the matching `.css` files. All are unreferenced by `App.tsx`; their CSS targets
+   token names that no longer exist.
+4. **Run it:** `cd noxus-website && npm install && npm run dev`. The sandbox cannot build
+   (its `node_modules` lacks the Linux rollup binary), so nothing here has been seen in a
+   browser. First look is yours.
+5. **Create the new folders:** `mkdir -p /Users/noxus/Analysis /Users/noxus/Brand`.
+
+## Standing rules this rebuild runs on
+
+- Never publish a number that will not be kept true.
+- No live scoreboard, counter, or progress bar, anywhere on the site.
+- Published project copy comes from that project's `CONTEXT.md`, never from memory.
+- Three status words: shipped, building, stalled.
+- No AI em-dash character. No emoji as icons.

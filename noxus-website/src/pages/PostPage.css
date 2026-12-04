@@ -1,0 +1,90 @@
+/* Loud header, quiet article. The border below is the seam between the two modes and
+   is deliberately visible: it tells the reader the shouting has stopped. */
+.post-head {
+  background: var(--lane);
+  color: var(--on-lane);
+  border-bottom: var(--border);
+  padding: 44px 0 40px;
+}
+
+.post-head h1 {
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  margin-top: 16px;
+  max-width: 18ch;
+}
+
+.post-head__dek {
+  font-size: 1.09rem;
+  font-weight: 500;
+  margin-top: 16px;
+  max-width: 52ch;
+}
+
+.post-head__meta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* Stamp sets its own opacity for the paper background; on a lane fill it needs to be
+   readable rather than subtle. */
+.post-head__meta time,
+.post-head__meta .mono {
+  opacity: 0.8;
+}
+
+/* ---- the quiet part ---- */
+
+/* .reading.post-body, not .post-body: the two classes are on the same element with
+   equal specificity, so which max-width won depended on stylesheet injection order,
+   and in practice .reading's was winning and this rule did nothing. Doubling the class
+   makes it deterministic rather than relying on bundle order. */
+.reading.post-body {
+  padding: 44px 0 20px;
+  /* Slightly tighter than the global cap: this is the one page doing sustained reading,
+     and a shorter line is easier to come back to after a break. ~66 characters. */
+  max-width: 36rem;
+}
+
+.post-body p {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  margin-bottom: 1.15rem;
+  max-width: none;
+}
+
+.post-body h2 {
+  font-size: 1.6rem;
+  margin: 2.4rem 0 1rem;
+  letter-spacing: -0.025em;
+}
+
+/* Pull quote: the second and last place colour is allowed. It takes the lane colour on
+   the LEFT BORDER only, never as a fill, so the text stays ink on paper and the quote
+   cannot inherit a contrast problem from whichever lane the post belongs to. */
+.post-body blockquote {
+  margin: 2rem 0;
+  padding: 4px 0 4px 22px;
+  border-left: 6px solid var(--lane);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+@media (max-width: 520px) {
+  .post-head {
+    padding: 32px 0 28px;
+  }
+  .post-body {
+    padding-top: 32px;
+  }
+  .post-body blockquote {
+    font-size: 1.2rem;
+    padding-left: 16px;
+  }
+}

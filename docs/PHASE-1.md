@@ -13,7 +13,7 @@ The drafts are not decisions until you say so.
 
 ## DESIGN DECISIONS
 
-**Visual style:** _(minimalist? bold? a site you like as reference?)_
+**Visual style:**
 - DRAFT: Bold but disciplined. Green-to-blue brand gradient (`#008753` to
   `#012169`), dark "night" stage for hero moments, lots of whitespace and clean
   type (Barlow headings, Inter body) so it never feels noisy. Personality up
@@ -21,7 +21,7 @@ The drafts are not decisions until you say so.
 - Reference site(s) you like the feel of: **?** (drop 1-3 links or names)
 - Dark mode: lean yes. Confirm: **?**
 
-**Pages needed:** _(home, projects/tools, about, contact, ...)_
+**Pages needed:**
 - DRAFT (full): Home, About, Passions, Builds/Tools, Athlee, Play (engagement),
   Writing, Contact, plus Legal.
 - DRAFT (lean MVP to launch first): **Home, Tools, About, Contact** + one Play
