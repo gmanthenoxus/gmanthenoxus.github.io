@@ -16,6 +16,12 @@ const routes = [
     note: 'Best for anything real. I read everything.',
   },
   {
+    label: 'LinkedIn',
+    value: 'mosesgana01',
+    href: 'https://www.linkedin.com/in/mosesgana01/',
+    note: 'The professional side. Roles, freelance work, and what I am building.',
+  },
+  {
     label: 'GitHub',
     value: 'gmanthenoxus',
     href: 'https://github.com/gmanthenoxus',

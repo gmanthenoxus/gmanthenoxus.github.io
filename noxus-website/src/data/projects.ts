@@ -190,6 +190,78 @@ export const projects: Project[] = [
       'I built the whole first version before finding out the problem was the order of the questions rather than any of the things I spent my time on. Five sessions in, it still had not been opened on a real phone, which for a tool aimed at people checking their rota on a break is the one device that actually matters.',
   },
   {
+    // Sourced from /Users/noxus/Builds/DOI-Remake/CONTEXT.md (draft 2026-12-08, needs
+    // Moses' read). 'differently' is left out on purpose: it must be his real regret,
+    // not one written for him.
+    slug: 'dead-or-injured',
+    name: 'Dead or Injured',
+    status: 'shipped',
+    lane: 'games',
+    liveUrl: 'https://dead-or-injured.dead-or-injured.workers.dev/',
+    problem:
+      'I built a code-breaking game for my undergrad in 2023. In 2026 I wanted to find out how far I could take it.',
+    body: [
+      'You crack a hidden code. Every guess comes back marked Dead (right number, right spot) or Injured (right number, wrong spot), and the twist is that the marks tell you how many, not which.',
+      'Play solo, take on the Daily Case (same code for everyone that day, with a ranked leaderboard), or duel seven computer opponents. Each one is a real algorithm, from randomised guessing to branch and bound minimax, and their strength is measured by a benchmark rather than claimed.',
+      'Friends can duel by link or live, with no sign-up. It works offline and installs like an app. A paid Supporter tier is built and tested, and switched off.',
+    ],
+    lastUpdated: '2026-12-08',
+    summary: 'A code-breaking deduction game. Seven algorithm opponents, daily case, live duels.',
+    facts: [
+      { label: 'status', value: 'Live' },
+      { label: 'automated checks', value: '473' },
+      { label: 'opponents', value: '7' },
+      { label: 'payments', value: 'Off' },
+    ],
+    timeline: [
+      {
+        when: '2023',
+        title: 'Undergrad project',
+        detail: 'The original, built in Godot.',
+        done: true,
+      },
+      {
+        when: '26 Nov 2026',
+        title: 'v1.0, one HTML file',
+        detail: 'Rebuilt as a single file that runs by double-clicking it. No install, no build step.',
+        done: true,
+      },
+      {
+        when: '2 Dec 2026',
+        title: 'Online, and the line-up',
+        detail:
+          'A Cloudflare Worker and D1 database for no-sign-up players, a ranked Daily Case and friend duels. Seven opponents, each a different algorithm, benchmarked.',
+        done: true,
+      },
+      {
+        when: '5 Dec 2026',
+        title: 'v2.2.3, live duels and passkeys',
+        detail: 'Live duels over WebSockets, passkey sign-in, cloud save, Detective ID avatars.',
+        done: true,
+      },
+      {
+        when: 'Next',
+        title: 'Real players',
+        detail: 'It is live. Now it needs people playing it, and nothing is measured yet.',
+        done: false,
+      },
+    ],
+    decisions: [
+      {
+        title: 'The computer never contradicts a clue',
+        why: 'Opponents only guess from codes that could still be right. Minimax is limited to that set and sampled, so it stays under 100 ms even at five digits.',
+      },
+      {
+        title: 'Measure the opponents, do not label them',
+        why: 'The benchmark showed every full-memory algorithm lands within half a guess of optimal. So the strength pips say that honestly: the top five differ in style more than strength.',
+      },
+      {
+        title: 'Payments built, then switched off',
+        why: 'The Supporter tier is written and tested, and nothing can be bought until I switch it on. Joining a duel is always free either way.',
+      },
+    ],
+  },
+  {
     slug: '49-project-quest',
     name: 'The 49 Project Quest',
     status: 'stalled',
@@ -215,15 +287,15 @@ export const buildsInLane = (lane: string) =>
 // job, and the honest fix is to update it or pull the section.
 export const now = {
   body: [
-    'Rebuilding this site properly. New visual direction, real component system, and honest copy sourced from each project rather than written from memory.',
-    'Sporelo R2 is in planning: venue records are the next layer on top of the match record.',
+    'Building passion projects, and starting something new alongside them: analysis. I pick apart things I find fun with real data and write up what falls out.',
+    'Dead or Injured, a code-breaking game rebuilt from my 2023 undergrad project, just went live. Come and beat my opponents.',
   ],
-  lastUpdated: '2026-08-29',
+  lastUpdated: '2026-12-08',
 }
 
 // Ticker strings. Short, factual, and true for months rather than weeks.
 export const tickerItems = [
-  'Two things shipped',
+  'Three things live',
   'Sporelo R2 in planning',
   'Seven passions',
   'Based in the UK',

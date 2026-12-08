@@ -9,6 +9,7 @@ import './Footer.css'
 
 const links = [
   { href: 'mailto:thisisnoxus@gmail.com', label: 'thisisnoxus@gmail.com' },
+  { href: 'https://www.linkedin.com/in/mosesgana01/', label: 'LinkedIn / mosesgana01' },
   { href: 'https://github.com/gmanthenoxus', label: 'GitHub / gmanthenoxus' },
   { href: 'https://instagram.com/just.callme_noxus', label: '@just.callme_noxus' },
 ]

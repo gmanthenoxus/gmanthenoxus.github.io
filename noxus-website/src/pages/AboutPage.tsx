@@ -49,6 +49,28 @@ const process = [
   },
 ]
 
+// What I work with. The recruiter scan: stack in ten seconds. Every item here is used in
+// a real build (Sporelo, Evenweek, Dead or Injured, this site). Nothing aspirational:
+// a tool goes on this list when it is in a repo, not when it is on a course list.
+const stack = [
+  {
+    area: 'Front end',
+    items: 'React, TypeScript, JavaScript, HTML and CSS, Vite, canvas rendering',
+  },
+  {
+    area: 'Offline first',
+    items: 'Installable PWAs, service workers, local-first storage, no account needed',
+  },
+  {
+    area: 'Back end',
+    items: 'Cloudflare Workers, D1 (SQL), Durable Objects, WebSockets, passkeys (WebAuthn)',
+  },
+  {
+    area: 'Testing',
+    items: 'Automated test suites, headless browser playthroughs in Python, a QA pass before every deploy',
+  },
+]
+
 export function AboutPage() {
   const shipped = projects.filter((p) => p.status === 'shipped')
 
@@ -91,6 +113,26 @@ export function AboutPage() {
               </Card>
             ))}
           </div>
+        </section>
+
+        <section className="section" aria-labelledby="stack-h">
+          <div className="section-head">
+            <h2 id="stack-h">What I work with</h2>
+            <Tagline>all of it used in something live or built</Tagline>
+          </div>
+          <div className="process">
+            {stack.map((s) => (
+              <Card key={s.area}>
+                <span className="mono process__artifact">{s.area}</span>
+                <p style={{ marginTop: 8 }}>{s.items}</p>
+              </Card>
+            ))}
+          </div>
+          <p style={{ marginTop: 18 }}>
+            <a className="btn btn--primary" href="https://www.linkedin.com/in/mosesgana01/">
+              LinkedIn
+            </a>
+          </p>
         </section>
 
         <section className="section" aria-labelledby="built-h">
