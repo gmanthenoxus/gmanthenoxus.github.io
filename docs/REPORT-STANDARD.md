@@ -9,13 +9,14 @@ Things that affect me: my own work and life, business lessons from what I'm buil
 ## Shape
 
 1. Header: tagline, title, one-line dek, date, data source.
-2. Guess first (the hook), then the short answer in one line.
+2. Guess first (the hook). The reveal IS the answer: never state the answer anywhere above or beside the guess, or the guess means nothing.
 3. A short origin paragraph: why I looked at this.
 4. Three to five findings. Each has a heading, a plain paragraph with the numbers, at most one chart, and a "So what" box.
 5. What about you: the reader's own numbers.
 6. Play with it: a sandbox where the reader changes the rules.
 7. A closing line that invites a reply, plus links to LinkedIn and the code.
-8. "How I worked this out", folded away. Method, sources, caveats, link to the repo.
+8. Sources, always visible, never folded: a link to every source dataset or page, plus the GitHub repo with the replication steps.
+9. "How I worked this out", folded away. Method and caveats in plain words.
 
 ## Writing
 
@@ -42,6 +43,16 @@ Titan tokens only. Report takes one lane colour for the header and the highlight
 ## Numbers
 
 Every figure comes from the analysis repo's own output, copied into `src/data/analyses.ts`. If the repo changes, that file follows. No figure typed from memory.
+
+## The repo behind every report
+
+Every analysis has a public GitHub repo, prepared as we go, not after. Minimum:
+
+- `README.md`: the question, what I found (a short table), a link to the live report, sources with links and licences, a `## Reproduce it` section with every command in order and what each one outputs, limits, and the file layout.
+- `docs/DATA-NOTES.md`: quirks in the source data and every judgement call, including mistakes found and fixed.
+- Raw data gitignored, fetched by a script. Clean data and query outputs committed.
+
+Where the source can't be redistributed or replicated (a private export, a paid dataset), the README says so and links to where to get it.
 
 ## LinkedIn
 
