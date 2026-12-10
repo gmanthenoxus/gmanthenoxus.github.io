@@ -137,3 +137,14 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
 - Published project copy comes from that project's `CONTEXT.md`, never from memory.
 - Three status words: shipped, building, stalled.
 - No AI em-dash character. No emoji as icons.
+
+## 10 December 2026: first analysis report
+
+- New route `#/analysis` (index) and `#/analysis/shift-pay` (first report, "What an extra hour is really worth"). Not in the nav yet: SITE-PLAN keeps Analysis out of the nav until three pieces exist.
+- New report blocks in `src/components/report/`: Charts (RangeChart, BarChart, drawn at real container width so labels stay readable on phones), GuessFirst, YourNumbers, Sandbox, Report.css.
+- Shared take-home maths in `src/lib/takehome.ts` (2026/27 tax, NI, UC 55% clawback).
+- Figures in `src/data/analyses.ts`, copied from github.com/gmanthenoxus/shift-pay-analysis query output.
+- `docs/REPORT-STANDARD.md` holds the agreed report shape, voice and interaction rules.
+- Report lane colour is tech amber: there's no lane for money/work. Open question for Moses whether that's right.
+- Verified: tsc and vite build pass; screenshotted at 1280px and 390px, no console errors.
+- Next: link the report from Writing (not done: WritingIndex has uncommitted edits from another session), LinkedIn carousel.

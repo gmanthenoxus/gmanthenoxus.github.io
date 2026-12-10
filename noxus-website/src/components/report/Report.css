@@ -1,0 +1,354 @@
+/* Analysis report. Loud header, quiet reading column, and the interactive blocks are
+   the one place the page gets loud again: they are raised Titan cards so they read as
+   "touch this". Charts stay ink-on-paper with one lane colour for the highlighted row. */
+
+.report-body {
+  padding: 40px 0 20px;
+  max-width: 46rem;
+}
+
+.report-body > p,
+.finding p {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  margin-bottom: 1.1rem;
+  max-width: var(--measure);
+}
+
+.report-answer {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+  border-left: 6px solid var(--lane);
+  padding: 4px 0 4px 18px;
+  margin: 0 0 1.6rem;
+}
+
+.finding {
+  margin: 3rem 0 1rem;
+}
+
+.finding h2 {
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  margin-bottom: 1rem;
+}
+
+.finding__num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+  font-weight: 700;
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  background: var(--lane);
+  color: var(--on-lane);
+  border: var(--border-badge);
+  border-radius: var(--radius-badge);
+  padding: 3px 8px;
+  margin-bottom: 12px;
+}
+
+.sowhat {
+  background: var(--paper-2);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  padding: 14px 18px;
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.sowhat b {
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ---- charts ---- */
+
+.rchart {
+  margin: 1.4rem 0 0;
+}
+
+.rchart svg {
+  max-width: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.rchart__grid { stroke: var(--ink); stroke-opacity: 0.12; stroke-width: 1; }
+.rchart__zero { stroke: var(--ink); stroke-width: 2; }
+.rchart__tick { font: 500 12px var(--font-mono); fill: var(--ink); fill-opacity: 0.65; }
+.rchart__ref { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 4; }
+.rchart__reflabel { font: 700 11px var(--font-mono); fill: var(--ink); text-transform: uppercase; letter-spacing: 0.06em; }
+.rchart__label { font: 500 14px var(--font-body); fill: var(--ink); }
+.rchart__value { font: 700 13px var(--font-mono); fill: var(--ink); }
+.rchart__hit { fill: transparent; }
+
+.rchart__stem { stroke: #b9b2a8; stroke-width: 4; stroke-linecap: round; }
+.rchart__from { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.rchart__to,
+.rchart__bar { fill: var(--status-stalled); stroke: var(--ink); stroke-width: 2.5; }
+
+.rchart__row.is-hi .rchart__stem { stroke: var(--ink); }
+.rchart__row.is-hi .rchart__to,
+.rchart__row.is-hi .rchart__bar { fill: var(--lane); }
+.rchart__row.is-hi .rchart__label { font-weight: 700; }
+
+.rchart__row { cursor: default; outline: none; }
+.rchart__row.is-hover .rchart__hit,
+.rchart__row:focus-visible .rchart__hit { fill: var(--ink); fill-opacity: 0.05; }
+
+.rchart__tip rect { fill: var(--ink); }
+.rchart__tip text { font: 700 12px var(--font-mono); fill: var(--paper); }
+
+.rchart__table summary {
+  cursor: pointer;
+  margin-top: 8px;
+  font-size: var(--size-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--track-mono);
+  font-weight: 700;
+}
+
+.rchart__table table {
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.rchart__table th,
+.rchart__table td {
+  border-bottom: 1px solid rgba(10, 10, 10, 0.15);
+  padding: 6px 14px 6px 0;
+  text-align: left;
+}
+
+/* ---- interactive blocks ---- */
+
+.play {
+  background: var(--paper-2);
+  padding: 24px;
+  margin: 2.2rem 0;
+}
+
+/* The lift is for things you click. These are things you use, so no hover nudge. */
+.play.raised:hover { transform: none; box-shadow: var(--lift); }
+
+.play__tag {
+  display: inline-block;
+  background: var(--anime);
+  color: var(--on-anime);
+  border: var(--border-badge);
+  border-radius: var(--radius-badge);
+  padding: 3px 8px;
+  font-weight: 700;
+  font-size: var(--size-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--track-mono);
+}
+
+.play__q,
+.play__title {
+  display: block;
+  margin: 14px 0 6px;
+}
+
+.play__q {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.play__title { font-size: 1.6rem; }
+.play__lede { margin: 0 0 12px; max-width: var(--measure); }
+.play__fine { font-size: 0.85rem; opacity: 0.7; margin-top: 12px; max-width: var(--measure); }
+
+.play input[type='range'] {
+  width: 100%;
+  accent-color: var(--ink);
+  margin: 8px 0 14px;
+}
+
+.guess__readout,
+.sandbox__big {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: var(--track-display);
+  margin-top: 10px;
+}
+
+.guess__track {
+  position: relative;
+  height: 64px;
+  border-bottom: var(--border);
+  margin: 8px 8px 18px;
+}
+
+.guess__pin {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 700 12px var(--font-mono);
+  text-transform: uppercase;
+  border: var(--border-badge);
+  border-radius: var(--radius-badge);
+  padding: 3px 7px;
+}
+
+.guess__pin--you { top: 0; background: var(--paper); }
+.guess__pin--real { top: 32px; background: var(--lane); color: var(--on-lane); }
+
+.guess__verdict { font-weight: 700; font-size: 1.05rem; margin-bottom: 14px; }
+
+.steps {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 18px;
+}
+
+.steps__row {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.steps__bar {
+  height: 30px;
+  border: var(--border);
+  border-radius: 6px;
+  background: var(--lane);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font: 700 13px var(--font-mono);
+  color: var(--on-lane);
+  min-width: 4.5rem;
+  transition: width var(--dur-mid) var(--ease);
+}
+
+.steps__bar--gross { background: var(--paper); color: var(--ink); }
+
+.you__inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 14px 20px;
+  margin: 12px 0 18px;
+}
+
+.you__inputs label { display: grid; gap: 6px; }
+
+.you__inputs input[type='number'] {
+  font: 700 1.2rem var(--font-body);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  padding: 8px 10px;
+  background: var(--paper);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.you__money { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 1.2rem; }
+
+.you__toggle { display: flex !important; grid-auto-flow: column; align-items: center; gap: 10px; font-weight: 700; }
+.you__toggle input { width: 22px; height: 22px; accent-color: var(--ink); }
+
+.you__out {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--gap);
+}
+
+.you__out > div {
+  background: var(--lane);
+  color: var(--on-lane);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+}
+
+.you__out b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.you__out .mono { font-size: var(--size-mono); font-weight: 700; text-transform: uppercase; letter-spacing: var(--track-mono); }
+
+.sandbox__grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .sandbox__grid { grid-template-columns: 1fr; }
+  .steps__row { grid-template-columns: 1fr; gap: 4px; }
+}
+
+.sandbox__controls label { display: block; }
+.sandbox__row { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; }
+
+.sandbox__result {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-card);
+  padding: 20px;
+}
+
+.sandbox__result .mono { display: block; font-size: var(--size-mono); text-transform: uppercase; letter-spacing: var(--track-mono); opacity: 0.8; }
+.sandbox__result p { margin-top: 10px; font-weight: 700; }
+.sandbox__result .play__fine { font-weight: 400; opacity: 0.8; }
+
+.sandbox__meter {
+  height: 14px;
+  border: 2px solid var(--paper);
+  border-radius: 7px;
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+.sandbox__meter span {
+  display: block;
+  height: 100%;
+  background: var(--lane);
+  transition: width var(--dur-mid) var(--ease);
+}
+
+/* ---- method ---- */
+
+.method {
+  border-top: var(--border);
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+}
+
+.method summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: var(--track-display);
+  font-size: 1.4rem;
+}
+
+.method ul { margin: 1rem 0 0 1.1rem; line-height: 1.6; max-width: var(--measure); }
+.method li { margin-bottom: 0.6rem; }
+
+.report-cta { margin: 2.6rem 0 1rem; display: flex; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 480px) {
+  .rchart__label { font-size: 12px; }
+  .rchart__value { font-size: 11.5px; }
+}
