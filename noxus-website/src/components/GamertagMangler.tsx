@@ -30,8 +30,7 @@ export function GamertagMangler() {
       <div className="mangler__head">
         <h3>Make a handle</h3>
         <p>
-          Noxus came from "noxious". Too long, and it means something bad, so I cut it
-          down. Put a word in and see what falls out.
+          Noxus came from "noxious". Put a word in and get handles made from it.
         </p>
       </div>
 
@@ -50,7 +49,7 @@ export function GamertagMangler() {
       </label>
 
       <p id="mangler-hint" className="mono mangler__hint">
-        Letters only. Nothing is saved or sent.
+        Letters only.
       </p>
 
       {tooShort && <p className="mangler__empty">Give it at least two letters.</p>}
@@ -76,12 +75,6 @@ export function GamertagMangler() {
         </ul>
       )}
 
-      {results.length > 0 && (
-        <p className="mono mangler__foot">
-          Not checked against any platform. That would need a server, and this site does
-          not have one.
-        </p>
-      )}
     </div>
   )
 }

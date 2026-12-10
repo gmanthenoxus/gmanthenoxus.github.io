@@ -15,6 +15,19 @@
   max-width: var(--measure);
 }
 
+.sources {
+  margin-top: 3rem;
+  border-top: var(--border);
+  padding-top: 1.4rem;
+}
+
+.sources h2 { font-size: 1.4rem; margin-bottom: 0.8rem; }
+.sources ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 10px; max-width: var(--measure); }
+.sources li { display: grid; gap: 2px; line-height: 1.45; }
+.sources li a { font-weight: 700; }
+.sources li span { font-size: 0.9rem; opacity: 0.7; }
+.sources p { max-width: var(--measure); }
+
 .report-answer {
   font-size: 1.3rem;
   font-weight: 700;

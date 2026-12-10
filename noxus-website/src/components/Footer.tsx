@@ -8,10 +8,11 @@ import './Footer.css'
 // whether it is renamed, retired, or left off.
 
 const links = [
-  { href: 'mailto:thisisnoxus@gmail.com', label: 'thisisnoxus@gmail.com' },
-  { href: 'https://www.linkedin.com/in/mosesgana01/', label: 'LinkedIn / mosesgana01' },
-  { href: 'https://github.com/gmanthenoxus', label: 'GitHub / gmanthenoxus' },
-  { href: 'https://instagram.com/just.callme_noxus', label: '@just.callme_noxus' },
+  { href: './moses-gana-cv.pdf', label: 'CV (PDF)' },
+  { href: 'mailto:thisisnoxus@gmail.com', label: 'Email' },
+  { href: 'https://www.linkedin.com/in/mosesgana01/', label: 'LinkedIn' },
+  { href: 'https://github.com/gmanthenoxus', label: 'GitHub' },
+  { href: 'https://instagram.com/just.callme_noxus', label: 'Instagram' },
 ]
 
 export function Footer() {
@@ -19,9 +20,9 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap">
         <h2>
-          Got something
+          Let's work
           <br />
-          worth building?
+          together
         </h2>
         <ul className="footer__links">
           {links.map((l) => (
@@ -30,6 +31,7 @@ export function Footer() {
             </li>
           ))}
         </ul>
+        <p className="footer__mail">thisisnoxus@gmail.com</p>
       </div>
     </footer>
   )

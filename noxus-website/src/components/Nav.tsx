@@ -5,8 +5,8 @@ import './Nav.css'
 // advertises an empty room.
 
 const links = [
-  { href: '#/lanes', label: 'Lanes' },
-  { href: '#/builds', label: 'Builds' },
+  { href: '#/lanes', label: 'Passions' },
+  { href: '#/builds', label: 'Work' },
   { href: '#/writing', label: 'Writing' },
   { href: '#/about', label: 'About' },
   { href: '#/contact', label: 'Contact' },

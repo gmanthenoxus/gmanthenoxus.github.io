@@ -67,7 +67,7 @@ export function IsekaiCheck() {
       <div className="isekai__head">
         <h3>How much isekai have you actually seen?</h3>
         <p>
-          Tick the ones you have watched. Nothing is saved and nothing is sent anywhere.
+          Tick the ones you have watched.
         </p>
       </div>
 

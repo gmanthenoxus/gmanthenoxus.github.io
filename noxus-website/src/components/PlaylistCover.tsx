@@ -84,7 +84,7 @@ export function PlaylistCover() {
       <div className="cover__head">
         <h3>Make a playlist cover</h3>
         <p>
-          Name it, say the vibe, download the square and put it on your own playlist.
+          Name it, pick a vibe, and download the cover.
         </p>
       </div>
 
@@ -140,8 +140,7 @@ export function PlaylistCover() {
           {error && <p className="cover__error">{error}</p>}
 
           <p className="mono cover__note">
-            {COVER} by {COVER}, JPEG. Nothing is uploaded anywhere: the file is made in
-            your browser and saved to your device.
+            {COVER} by {COVER}, JPEG.
           </p>
         </div>
 

@@ -37,15 +37,14 @@ export function Home() {
       <div className="wrap">
         <section className="section" aria-labelledby="lanes-h">
           <div className="section-head">
-            <h2 id="lanes-h">Seven lanes</h2>
-            <Tagline>pick one, it has its own world</Tagline>
+            <h2 id="lanes-h">Seven passions</h2>
           </div>
           <LaneWall />
         </section>
 
         <section className="section" aria-labelledby="now-h">
           <div className="section-head">
-            <h2 id="now-h">Now</h2>
+            <h2 id="now-h">Right now</h2>
             <Stamp date={now.lastUpdated} />
           </div>
           {now.body.map((para, i) => (
@@ -57,10 +56,9 @@ export function Home() {
 
         <section className="section" aria-labelledby="log-h">
           <div className="section-head">
-            <h2 id="log-h">Build log</h2>
-            <Tagline>real status, no scoreboard</Tagline>
+            <h2 id="log-h">What I've built</h2>
           </div>
-          {projects.map((p, i) => (
+          {projects.filter((p) => p.status !== 'stalled').map((p, i) => (
             <LogRow key={p.slug} project={p} defaultOpen={i === 0} />
           ))}
         </section>
@@ -71,7 +69,6 @@ export function Home() {
           <section className="section" aria-labelledby="writing-h">
             <div className="section-head">
               <h2 id="writing-h">Writing</h2>
-              <Tagline>mostly about what went wrong</Tagline>
             </div>
             <div className="grid-2">
               {posts.slice(0, 2).map((p) => (

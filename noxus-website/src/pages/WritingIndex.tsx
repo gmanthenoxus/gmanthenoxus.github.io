@@ -13,13 +13,8 @@ export function WritingIndex() {
         <section className="section" style={{ borderTop: 0 }}>
           <Tagline>Writing</Tagline>
           <h1 style={{ fontSize: 'clamp(2.6rem,7vw,5rem)', marginTop: 16 }}>
-            What I got
-            <br />
-            wrong, mostly
+            Build notes
           </h1>
-          <p className="lede" style={{ marginTop: 22 }}>
-            Build notes and post-mortems. Mostly the things that did not work.
-          </p>
         </section>
 
         <section className="section" aria-label="All posts">

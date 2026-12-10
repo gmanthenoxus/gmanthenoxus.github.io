@@ -42,9 +42,9 @@ export const lanes: Lane[] = [
   {
     slug: 'sports',
     name: 'Sports',
-    status: '1 build, 1 brand',
+    status: 'where Sporelo came from',
     statement:
-      "Not just basketball. I've played a wide range over my life and competed across several athletics events: football, badminton, table tennis, basketball, track and field, and more. This is the passion that grew into Sporelo.",
+      "I've played a bit of everything: football, badminton, table tennis, basketball, track and field. Basketball is the one that stuck, and it's where Sporelo came from.",
     builds: ['sporelo'],
     interaction: 'Multi-sport player builder',
     featured: true,
@@ -62,7 +62,7 @@ export const lanes: Lane[] = [
     name: 'Anime',
     status: 'daily habit',
     statement:
-      "Deep and long-running, since high school. I watch daily. Isekai is my lane, I've seen something like 85% of the genre. This is not a casual interest, it's a daily habit.",
+      "I've watched anime every day since high school. Isekai is my genre, and I've seen most of it.",
     builds: [],
     interaction: 'Anime character sheet',
     now: {
@@ -79,7 +79,7 @@ export const lanes: Lane[] = [
     name: 'Games',
     status: 'where the name came from',
     statement:
-      'Lifelong. It is where the Noxus name came from. Mondays are for basketball and gaming. I care about play, competition, and the social side of games.',
+      "Noxus started as my gamertag. Mondays are basketball, then games. I play for the competition and the people.",
     builds: [],
     interaction: 'Gamertag mangler',
     now: {
@@ -96,7 +96,7 @@ export const lanes: Lane[] = [
     name: 'Music',
     status: 'how I learn',
     statement:
-      "Big part of my life. I'm always seeking out new sounds. I think it's tied to how I learn, I take things in well through audio.",
+      "I'm always hunting for new sounds. I learn best by listening, so there's music or a podcast on most of the day.",
     builds: [],
     interaction: 'Playlist cover generator',
     now: {
@@ -111,9 +111,9 @@ export const lanes: Lane[] = [
   {
     slug: 'tech',
     name: 'Tech',
-    status: 'the engine',
+    status: 'the craft',
     statement:
-      'The craft I am actively leveling up. Building with AI, learning each part as I go. This is the engine under everything else.',
+      'The craft under everything else. I build web apps and tools, and I make a point of understanding every part of what I build.',
     builds: ['evenweek'],
     interaction: 'Scope freezer',
     // No `now` block: Moses left tech blank. It renders nothing rather than filler.
@@ -121,9 +121,9 @@ export const lanes: Lane[] = [
   {
     slug: 'fitness',
     name: 'Fitness',
-    status: 'twice a week, honestly',
+    status: 'twice a week',
     statement:
-      'Real and ongoing. I train at the gym a couple of times a week. Ties into the performance and tracking project ideas.',
+      'I train at the gym a couple of times a week.',
     builds: [],
     interaction: 'Olympic bodies data essay',
     now: {
@@ -137,9 +137,9 @@ export const lanes: Lane[] = [
   {
     slug: 'sneakers',
     name: 'Sneakers',
-    status: 'functional, not hype',
+    status: 'function first',
     statement:
-      "A genuine like rather than an obsession. I love shoes that are functional, look good, and pair with an outfit. I'm not a hypebeast and I'm honest that money sets the limit on what I buy.",
+      "I like shoes that work, look good and go with an outfit. Not a hypebeast, and my budget has the final say.",
     builds: [],
     // Moses parked the sneakers interaction. Null renders the honest empty state.
     interaction: null,

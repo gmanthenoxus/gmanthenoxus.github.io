@@ -12,6 +12,8 @@ import { WritingIndex } from './pages/WritingIndex'
 import { PostPage } from './pages/PostPage'
 import { AboutPage } from './pages/AboutPage'
 import { ContactPage } from './pages/ContactPage'
+import { AnalysisIndex } from './pages/AnalysisIndex'
+import { AnalysisPage } from './pages/AnalysisPage'
 
 // Hash routing rather than a router library. GitHub Pages serves static files with no
 // rewrite rules, so a path-based router 404s on refresh unless every route has its own
@@ -50,25 +52,24 @@ function Page({ route }: { route: string }) {
   if (post) return <PostPage slug={post[1]} />
   if (route.startsWith('#/writing')) return <WritingIndex />
 
+  const analysis = route.match(/^#\/analysis\/(.+)$/)
+  if (analysis) return <AnalysisPage slug={analysis[1]} />
+  if (route.startsWith('#/analysis')) return <AnalysisIndex />
+
   if (route.startsWith('#/about')) return <AboutPage />
   if (route.startsWith('#/contact')) return <ContactPage />
 
-  return <NotBuilt route={route} />
+  return <NotBuilt />
 }
 
-function NotBuilt({ route }: { route: string }) {
-  const name = route.replace('#/', '').split('/')[0] || 'that'
+function NotBuilt() {
   return (
     <div className="wrap">
       <section className="section" style={{ borderTop: 0 }}>
-        <h2>Not built yet</h2>
-        <p className="lede" style={{ marginTop: 14 }}>
-          The <strong>{name}</strong> section is on the plan and is not finished. Rather
-          than show you a placeholder pretending otherwise, here is the honest state.
-        </p>
+        <h2>Page not found</h2>
         <p style={{ marginTop: 18 }}>
           <a className="btn btn--primary" href="#/">
-            Back to the start
+            Home
           </a>
         </p>
       </section>

@@ -92,10 +92,6 @@ export function AnalysisPage({ slug }: { slug: string }) {
             </div>
           </GuessFirst>
 
-          <p className="report-answer">
-            Short answer: {gbp(g.afterTaxNI)} out of {gbp(g.hourly)}. On Universal Credit, {gbp(g.afterUC)}.
-          </p>
-
           <section className="finding">
             <span className="finding__num">Finding 1</span>
             <h2>The floor is right there</h2>
@@ -215,6 +211,27 @@ export function AnalysisPage({ slug }: { slug: string }) {
               See the code
             </a>
           </div>
+
+          <section className="sources">
+            <h2>Sources</h2>
+            <ul>
+              {d.sources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noreferrer">
+                    {s.name}
+                  </a>
+                  <span>{s.note}</span>
+                </li>
+              ))}
+            </ul>
+            <p>
+              Want to check my working or run it yourself? Every step is on{' '}
+              <a href={`${meta.repo}#reproduce-it`} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+              , from download to chart.
+            </p>
+          </section>
 
           <details className="method">
             <summary>How I worked this out</summary>

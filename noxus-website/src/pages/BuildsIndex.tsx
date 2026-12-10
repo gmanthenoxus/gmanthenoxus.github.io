@@ -8,17 +8,17 @@ import { Ticker } from '../ui/Ticker'
 export function BuildsIndex() {
   return (
     <>
-      <Ticker items={['Two shipped', 'One stalled, and it stays listed', 'Real status only']} />
+      <Ticker items={['Sporelo', 'Evenweek', 'Dead or Injured']} />
       <div className="wrap">
         <section className="section" style={{ borderTop: 0 }}>
-          <Tagline>Builds</Tagline>
+          <Tagline>Work</Tagline>
           <h1 style={{ fontSize: 'clamp(2.6rem,7vw,5rem)', marginTop: 16 }}>
-            What I have
+            Things I've
             <br />
-            actually shipped
+            built
           </h1>
           <p className="lede" style={{ marginTop: 22 }}>
-            Two live, one stalled. The stalled one stays up with what it taught me.
+            Three live projects, and one that didn't make it.
           </p>
         </section>
 

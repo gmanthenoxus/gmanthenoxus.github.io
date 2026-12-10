@@ -1,6 +1,6 @@
 import './BuildPage.css'
 import { projectBySlug } from '../data/projects'
-import { Badge, Card, MetaChip, Stamp, Tagline } from '../ui/primitives'
+import { Badge, Card, MetaChip, Stamp } from '../ui/primitives'
 import { Ticker } from '../ui/Ticker'
 import { ExternalLink } from '../ui/Icon'
 
@@ -21,7 +21,7 @@ export function BuildPage({ slug }: { slug: string }) {
           </p>
           <p style={{ marginTop: 18 }}>
             <a className="btn btn--primary" href="#/builds">
-              All builds
+              All work
             </a>
           </p>
         </section>
@@ -87,8 +87,7 @@ export function BuildPage({ slug }: { slug: string }) {
         {p.timeline && (
           <section className="section" aria-labelledby="where-h">
             <div className="section-head">
-              <h2 id="where-h">Where it actually is</h2>
-              <Tagline>updated by hand, on purpose</Tagline>
+              <h2 id="where-h">Where it is now</h2>
             </div>
             <ol className="timeline">
               {p.timeline.map((step) => (
@@ -109,7 +108,7 @@ export function BuildPage({ slug }: { slug: string }) {
         {p.decisions && (
           <section className="section" aria-labelledby="decisions-h">
             <div className="section-head">
-              <h2 id="decisions-h">Decisions, and why</h2>
+              <h2 id="decisions-h">Key decisions</h2>
             </div>
             <div className="grid-2">
               {p.decisions.map((d) => (
@@ -144,7 +143,7 @@ export function BuildPage({ slug }: { slug: string }) {
 
         <section className="section">
           <a className="btn" href="#/builds">
-            All builds
+            All work
           </a>
         </section>
       </div>

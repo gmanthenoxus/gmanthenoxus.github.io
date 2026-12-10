@@ -64,7 +64,7 @@ export function PostPage({ slug }: { slug: string }) {
             More writing
           </a>{' '}
           <a className="btn" href={`#/lanes/${post.lane}`}>
-            The {post.lane} lane
+            More on {post.lane}
           </a>
         </section>
       </div>

@@ -61,15 +61,15 @@ export const projects: Project[] = [
     problem:
       'A game gets played, and thirty seconds later the only record of it is memory and argument.',
     body: [
-      'Nobody wrote down who scored, who was there, or that it happened at all. Scorekeepers use paper, WhatsApp, or nothing, and there is no artefact at the end that anyone wants to share, so nothing ever accumulates. Sporelo calls that enemy the vanishing game.',
-      'One person scores a match on one phone. It keeps the score, the players and what happened, then hands back a match report and a box score that survive the walk home. No signal, no account, no server, because a court is the worst place to assume you have any of the three.',
-      'I tried this same idea five times before it worked. Every attempt independently decided the match record was the first thing to build, and every attempt then died from what I bolted on after it. Sporelo is the version that builds only that first thing and then stops.',
+      "At grassroots level, nobody writes down who scored or who played. It's paper, a WhatsApp message, or nothing.",
+      'With Sporelo, one person keeps score on one phone, and at the end everyone gets a match report and a box score. It works with no signal and no sign-up.',
+      "It's my sixth go at this idea. The first five died because I kept adding features before the basics were finished. This one does the basics and stops.",
     ],
-    lastUpdated: '2026-08-29',
-    summary: 'The permanent record for grassroots sport. Offline, no account, no server.',
+    lastUpdated: '2026-12-08',
+    summary: 'Score a grassroots game on one phone and get a match report everyone can keep.',
     facts: [
       { label: 'status', value: 'Live' },
-      { label: 'tests', value: '194' },
+      { label: 'automated tests', value: '194' },
       { label: 'works offline', value: 'Fully' },
       { label: 'sports', value: 'Basketball' },
     ],
@@ -78,51 +78,49 @@ export const projects: Project[] = [
         when: '2024 to 2025',
         title: 'Five attempts',
         detail:
-          'V0 through Athlehub_ag. Every one of them independently decided the match record was the first thing to build, and every one then died from what I bolted on after it.',
+          'Five versions. Each one got the core right, then died under the features I piled on after it.',
         done: true,
       },
       {
         when: 'July 2026',
-        title: 'Forced rename',
+        title: 'A forced rename',
         detail:
-          'Athlee collided with two live businesses and AthleHub collided with a shipping iOS app of near-identical concept. Renamed to Sporelo after trademark, Companies House and app store checks came back clean.',
+          'The old names, Athlee and AthleHub, clashed with existing businesses. I checked trademarks and company records and renamed it Sporelo.',
         done: true,
       },
       {
-        when: '2026',
-        title: 'R1, the record tool',
-        detail:
-          'Clean restart that builds only the first thing and then stops. Live, 194 tests, offline, event-sourced.',
+        when: 'August 2026',
+        title: 'Version 1, live',
+        detail: 'A clean restart that does one job: the match record. Live, offline, 194 automated tests.',
         done: true,
       },
       {
         when: 'Next',
-        title: 'R2, venue records',
-        detail:
-          'The next layer on top of the match record. In planning, not built.',
+        title: 'Venues',
+        detail: 'Records for the places people play. Planned, not built.',
         done: false,
       },
     ],
     decisions: [
       {
-        title: 'No server, no account, no sync',
-        why: 'A court is the worst place to assume you have signal. The cost is real and I am not hiding it: records live on the one phone that scored the match.',
+        title: 'No server, no account',
+        why: "It works with no signal. The trade-off: a game's record stays on the phone that scored it.",
       },
       {
-        title: 'Event log, not counters',
-        why: 'Score and box score are derived from an append-only log of what happened, never stored as independent numbers. Counters drift and cannot be audited. A log can be replayed.',
+        title: 'Record every play, work out the score',
+        why: 'It stores each play and adds them up, so every point can be checked and corrected.',
       },
       {
-        title: 'Basketball only, on purpose',
-        why: 'The engine knows nothing about basketball. A second sport is one module file and zero engine changes, so the constraint costs nothing later.',
+        title: 'Basketball first',
+        why: 'The core knows nothing about basketball. Adding a second sport is one new file.',
       },
       {
-        title: 'Restart rather than salvage',
-        why: 'Five previous attempts had working code I could have reused. Reusing it would have reimported the exact bolt-ons that killed each one.',
+        title: 'Start again instead of reusing old code',
+        why: 'The old code would have brought back the extra features that sank the first five versions.',
       },
     ],
     differently:
-      'I shipped it with no version stamp anywhere in the app. When a deploy looked stale, answering "is this actually the current build?" turned into a forensic investigation across the bundle, the service worker and the cache, and the real answer was that installed PWAs only take a new worker once every instance is closed. The build was fine the whole time. A version string would have cost ten minutes and saved a day.',
+      "I shipped it with no version number on screen. When an update seemed not to arrive, I lost a day working out whether people had the latest build. They did: installed web apps only update once every copy is closed. A version number would have taken ten minutes and answered it straight away.",
   },
   {
     slug: 'evenweek',
@@ -131,63 +129,60 @@ export const projects: Project[] = [
     lane: 'tech',
     liveUrl: 'https://gmanthenoxus.github.io/shift-planner',
     problem:
-      'When you work shifts, the question that matters is not what you earn. It is how many hours you actually need this week.',
+      "When you work shifts, the question isn't what you earn. It's how many hours you actually need this week.",
     body: [
-      'Tell it what you earn an hour and what your month costs. It works out the hours, after tax. Two questions, about a minute, and every refinement after that is optional rather than a prerequisite.',
-      'Version one worked and was hard to use. It asked nine questions before it answered one, and a first-time user landed on a confident 0.0 hours a week with a green tick, which read as success and actually meant "I have nothing to work with". Version two answers first and refines later. That inversion is the whole design.',
-      'Nine countries of tax models. Nothing leaves your browser: no account, no server, no analytics, not a single network request.',
+      'Enter your hourly pay and monthly costs, and it works out the hours you need, after tax.',
+      "The first version asked nine questions before giving an answer, and new users often landed on a confident '0.0 hours' that really meant 'not enough information'. Version 2 answers first and lets you add detail after.",
+      'It covers tax in nine countries, and nothing you type leaves your browser.',
     ],
-    lastUpdated: '2026-08-29',
-    summary: 'How many hours a week you actually need, after tax. Two questions, about a minute.',
+    lastUpdated: '2026-12-08',
+    summary: 'Works out how many hours a week you need to work, after tax.',
     facts: [
       { label: 'status', value: 'Live' },
-      { label: 'questions to a number', value: '2' },
-      { label: 'tax models', value: '9' },
+      { label: 'questions to an answer', value: '2' },
+      { label: 'countries covered', value: '9' },
       { label: 'data sent anywhere', value: 'None' },
     ],
     timeline: [
       {
-        when: 'v1',
-        title: 'It worked and it was hard to use',
-        detail:
-          'Nine questions before it answered one. A first-time user landed on a confident 0.0 hours a week with a green tick, which read as success and actually meant "I have nothing to work with".',
+        when: 'Version 1',
+        title: 'It worked, but it was hard to use',
+        detail: 'Nine questions before any answer.',
         done: true,
       },
       {
         when: 'August 2026',
-        title: '2.0, answer first',
-        detail:
-          'Two questions produce the number. Everything else became a refinement you add when you have a reason to, rather than a prerequisite.',
+        title: 'Version 2, answer first',
+        detail: 'Two questions give you the number. The rest is optional.',
         done: true,
       },
       {
-        when: 'Now',
-        title: 'Live, and unmeasured on a phone',
-        detail:
-          'Shipped and working. The mobile layout is still reasoned from CSS and screenshots rather than observed on a real device.',
+        when: 'Next',
+        title: 'Proper phone testing',
+        detail: 'Testing on real phones.',
         done: false,
       },
     ],
     decisions: [
       {
-        title: 'Answer first, refine later',
-        why: 'The v1 failure was order, not looks. Every competitor gives you value in one action. Asking for nine inputs before producing anything is asking someone to do homework for a tool they have not decided to trust yet.',
+        title: 'Answer first, detail later',
+        why: 'Version 1 asked nine questions before giving any answer.',
       },
       {
-        title: 'Country inferred, never asked',
-        why: 'Timezone maps to a country more reliably than a language tag does. But inference can be wrong and a wrong country means a wrong tax model, so it shows as a changeable line on the first screen where money appears, not buried in settings.',
+        title: 'Guess the country, make it easy to change',
+        why: 'It picks a tax model from your timezone and shows it on the first screen, where it can be changed.',
       },
       {
-        title: 'No account, no server, no analytics',
-        why: 'Not a feature, the whole trust proposition. It makes no network requests at all, which is also why it can never claim a user number.',
+        title: 'No account, no tracking',
+        why: 'Nothing you enter leaves your device.',
       },
       {
-        title: 'It never ranks what you owe',
-        why: 'The app does not reorder, rank or evaluate one obligation against another. That is a regulatory boundary, not a style choice, and it binds the colours as much as the words.',
+        title: 'It never tells you which bill to pay first',
+        why: 'That would count as financial advice.',
       },
     ],
     differently:
-      'I built the whole first version before finding out the problem was the order of the questions rather than any of the things I spent my time on. Five sessions in, it still had not been opened on a real phone, which for a tool aimed at people checking their rota on a break is the one device that actually matters.',
+      "I spent a whole version polishing the wrong things before realising the real problem was the order of the questions. I also haven't tested it properly on a phone yet.",
   },
   {
     // Sourced from /Users/noxus/Builds/DOI-Remake/CONTEXT.md (draft 2026-12-08, needs
@@ -199,17 +194,17 @@ export const projects: Project[] = [
     lane: 'games',
     liveUrl: 'https://dead-or-injured.dead-or-injured.workers.dev/',
     problem:
-      'I built a code-breaking game for my undergrad in 2023. In 2026 I wanted to find out how far I could take it.',
+      'A code-breaking game I first made for my undergrad degree in 2023, rebuilt and taken online.',
     body: [
       'You crack a hidden code. Every guess comes back marked Dead (right number, right spot) or Injured (right number, wrong spot), and the twist is that the marks tell you how many, not which.',
-      'Play solo, take on the Daily Case (same code for everyone that day, with a ranked leaderboard), or duel seven computer opponents. Each one is a real algorithm, from randomised guessing to branch and bound minimax, and their strength is measured by a benchmark rather than claimed.',
-      'Friends can duel by link or live, with no sign-up. It works offline and installs like an app. A paid Supporter tier is built and tested, and switched off.',
+      'Play solo, take on the Daily Case (same code for everyone, with a leaderboard), or duel seven computer opponents. Each one plays with a different strategy.',
+      'Challenge a friend by link or play live, no sign-up needed. It works offline and installs like an app.',
     ],
     lastUpdated: '2026-12-08',
-    summary: 'A code-breaking deduction game. Seven algorithm opponents, daily case, live duels.',
+    summary: 'A code-breaking game with a daily puzzle, seven computer opponents and live duels.',
     facts: [
       { label: 'status', value: 'Live' },
-      { label: 'automated checks', value: '473' },
+      { label: 'automated tests', value: '473' },
       { label: 'opponents', value: '7' },
       { label: 'payments', value: 'Off' },
     ],
@@ -223,41 +218,41 @@ export const projects: Project[] = [
       {
         when: '26 Nov 2026',
         title: 'v1.0, one HTML file',
-        detail: 'Rebuilt as a single file that runs by double-clicking it. No install, no build step.',
+        detail: 'Rebuilt as a single file you can open and play. Nothing to install.',
         done: true,
       },
       {
         when: '2 Dec 2026',
         title: 'Online, and the line-up',
         detail:
-          'A Cloudflare Worker and D1 database for no-sign-up players, a ranked Daily Case and friend duels. Seven opponents, each a different algorithm, benchmarked.',
+          'A server and database for leaderboards and friend duels, plus seven computer opponents with their own strategies.',
         done: true,
       },
       {
         when: '5 Dec 2026',
-        title: 'v2.2.3, live duels and passkeys',
-        detail: 'Live duels over WebSockets, passkey sign-in, cloud save, Detective ID avatars.',
+        title: 'Version 2.2, live duels',
+        detail: 'Real-time duels, sign-in with passkeys, cloud saves and custom avatars.',
         done: true,
       },
       {
         when: 'Next',
         title: 'Real players',
-        detail: 'It is live. Now it needs people playing it, and nothing is measured yet.',
+        detail: 'Getting people playing.',
         done: false,
       },
     ],
     decisions: [
       {
-        title: 'The computer never contradicts a clue',
-        why: 'Opponents only guess from codes that could still be right. Minimax is limited to that set and sampled, so it stays under 100 ms even at five digits.',
+        title: 'The computer never cheats',
+        why: 'Opponents only guess codes that fit the clues so far, and answer in under a tenth of a second.',
       },
       {
-        title: 'Measure the opponents, do not label them',
-        why: 'The benchmark showed every full-memory algorithm lands within half a guess of optimal. So the strength pips say that honestly: the top five differ in style more than strength.',
+        title: 'Test the opponents, then label them',
+        why: 'Testing showed the top five are almost equally strong, so their difficulty ratings show that.',
       },
       {
         title: 'Payments built, then switched off',
-        why: 'The Supporter tier is written and tested, and nothing can be bought until I switch it on. Joining a duel is always free either way.',
+        why: 'A paid tier is built and tested, but switched off for now. Everything is free to play.',
       },
     ],
   },
@@ -266,13 +261,12 @@ export const projects: Project[] = [
     name: 'The 49 Project Quest',
     status: 'stalled',
     lane: 'tech',
-    problem:
-      'A public quest to ship 49 projects across seven passions, with phase bars and target dates published before any of the work existed.',
+    problem: 'A public challenge to build 49 projects across my seven passions.',
     body: [
-      'This was the old version of this site: a scoreboard promising dozens of projects, with progress bars and target dates for work that had not started.',
+      "The old version of this site: a public promise of 49 projects, with progress bars for work that hadn't started.",
     ],
     learned:
-      'The scoreboard collapsed under its own weight. The counts contradicted each other from page to page, the phases never left zero, and the target dates went stale in public while the page kept calling them current. The first thing it counted as a completed project was the portfolio itself, which told me I was building meta-work about building instead of building. The rule I took away is the one this site runs on: never publish a number you will not keep true.',
+      "It fell apart. The numbers contradicted each other, nothing moved past zero, and the dates went stale in public. The first thing it counted as finished was the website itself. What I took from it: never publish a number I won't keep up to date.",
     lastUpdated: '2026-08-29',
   },
 ]
@@ -287,17 +281,17 @@ export const buildsInLane = (lane: string) =>
 // job, and the honest fix is to update it or pull the section.
 export const now = {
   body: [
-    'Building passion projects, and starting something new alongside them: analysis. I pick apart things I find fun with real data and write up what falls out.',
-    'Dead or Injured, a code-breaking game rebuilt from my 2023 undergrad project, just went live. Come and beat my opponents.',
+    'Building passion projects, and starting on data analysis: digging into things I find fun and writing up what I find.',
+    'Dead or Injured, my code-breaking game, just went live. Come and try to beat it.',
   ],
   lastUpdated: '2026-12-08',
 }
 
 // Ticker strings. Short, factual, and true for months rather than weeks.
 export const tickerItems = [
-  'Three things live',
-  'Sporelo R2 in planning',
-  'Seven passions',
+  'Sporelo',
+  'Evenweek',
+  'Dead or Injured',
   'Based in the UK',
-  'Building in the open',
+  'Open to work',
 ]

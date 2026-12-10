@@ -18,34 +18,34 @@ import { LaneMark } from '../ui/Icon'
 
 const process = [
   {
-    artifact: 'SCOPE.md',
-    title: 'I freeze what I am building',
-    body: 'Before any code, I write down exactly what the thing is, and then I am not allowed to edit it mid-build. Every project I abandoned died the same way: it worked, I decided it was not enough yet, and I added until the rewrite never finished.',
+    artifact: 'Scope',
+    title: 'I decide what I am building, then lock it',
+    body: 'Written down before any code and not changed mid-build.',
   },
   {
-    artifact: 'ARCHITECTURE.md',
-    title: 'I decide the shape before the first file',
-    body: 'Data model, folder structure, and a log of the decisions with the reason attached. The reason matters more than the decision. Six weeks later I cannot remember why I did something, and a note that says why is the difference between changing it safely and being scared of it.',
+    artifact: 'Plan',
+    title: 'I plan the structure first',
+    body: 'Data, file structure and the reason for each decision, written before the first file.',
   },
   {
-    artifact: 'PARKING.md',
-    title: 'Good ideas go in a file, not in the app',
-    body: 'Mid-build ideas are not rejected, they are parked with a date. It sounds like admin. It is the single thing that stopped version six going the way of versions one through five.',
+    artifact: 'Parking lot',
+    title: 'New ideas wait their turn',
+    body: 'Ideas that come up mid-build are saved for later, not added.',
   },
   {
-    artifact: 'QA-REPORT.md',
-    title: 'Something adversarial tries to break it',
-    body: 'Before anything deploys, the build gets tested against the frozen scope by something whose only job is to find what is wrong with it. It never fixes anything, so it has no reason to go easy.',
+    artifact: 'Testing',
+    title: 'Something tries to break it before launch',
+    body: 'Each build is checked against the scope by a review that only looks for problems.',
   },
   {
-    artifact: 'HANDOVER.md',
-    title: 'Every session ends written down',
-    body: 'What got done, what I assumed, what is risky, what is still open. I work in short bursts around shifts, so the notes are the only memory the work has.',
+    artifact: 'Handover',
+    title: 'Every session ends with notes',
+    body: 'Every session ends with notes on what changed, what I assumed and what is still open.',
   },
   {
-    artifact: 'CONTEXT.md',
-    title: 'Published facts come from one file',
-    body: 'Each project carries one file that says what is true about it right now and what must not be said. If a fact is not in there, it does not go on this site. It is why this page has no traction numbers on it.',
+    artifact: 'Facts file',
+    title: 'One file holds the facts',
+    body: 'Each project has one file of checked facts, and only those go on this site.',
   },
 ]
 
@@ -76,7 +76,7 @@ export function AboutPage() {
 
   return (
     <>
-      <Ticker items={['Moses Gana', 'Noxus', 'UK', 'Building in the open']} lane="tech" />
+      <Ticker items={['Moses Gana', 'Noxus', 'UK', 'Open to work']} lane="tech" />
       <div className="wrap">
         <section className="section" style={{ borderTop: 0 }}>
           <Tagline>About</Tagline>
@@ -86,10 +86,9 @@ export function AboutPage() {
             the things I already love
           </h1>
           <p className="lede" style={{ marginTop: 22, maxWidth: '54ch' }}>
-            I am Moses Gana. Online I go by Noxus, which started as a gamertag over ten
-            years ago and stuck. Bachelor's and master's in IT, years of building
-            websites and solving problems, and now I build small tools that fix things I
-            actually run into.
+            I'm Moses Gana. Online I go by Noxus. I have a
+            bachelor's and a master's in IT, years of building websites, and now I build
+            tools that fix things I run into.
           </p>
         </section>
 
@@ -97,13 +96,7 @@ export function AboutPage() {
         <section className="section" aria-labelledby="how-h">
           <div className="section-head">
             <h2 id="how-h">How I work</h2>
-            <Tagline>the part that is actually unusual</Tagline>
           </div>
-          <p className="lede" style={{ marginBottom: 26 }}>
-            I came up building websites and solving problems, and AI is the newest tool
-            on that bench, not the reason any of it works. What makes it work is the
-            process. Six files, each one there because something went wrong without it.
-          </p>
           <div className="process">
             {process.map((step) => (
               <Card key={step.artifact}>
@@ -118,7 +111,6 @@ export function AboutPage() {
         <section className="section" aria-labelledby="stack-h">
           <div className="section-head">
             <h2 id="stack-h">What I work with</h2>
-            <Tagline>all of it used in something live or built</Tagline>
           </div>
           <div className="process">
             {stack.map((s) => (
@@ -131,13 +123,16 @@ export function AboutPage() {
           <p style={{ marginTop: 18 }}>
             <a className="btn btn--primary" href="https://www.linkedin.com/in/mosesgana01/">
               LinkedIn
+            </a>{' '}
+            <a className="btn" href="./moses-gana-cv.pdf">
+              CV (PDF)
             </a>
           </p>
         </section>
 
         <section className="section" aria-labelledby="built-h">
           <div className="section-head">
-            <h2 id="built-h">What that has produced</h2>
+            <h2 id="built-h">What I have built</h2>
           </div>
           <div className="grid-2">
             {shipped.map((p) => (
@@ -155,7 +150,7 @@ export function AboutPage() {
           </div>
           <p style={{ marginTop: 18 }}>
             <a className="btn btn--primary" href="#/builds">
-              Everything, including what stalled
+              See all my work
             </a>
           </p>
         </section>
@@ -164,10 +159,6 @@ export function AboutPage() {
           <div className="section-head">
             <h2 id="lanes-h">Where the ideas come from</h2>
           </div>
-          <p style={{ marginBottom: 20 }}>
-            Seven things I actually do. They are not a list I picked to look well
-            rounded, they are what I spend my time on, and the tools come out of them.
-          </p>
           <ul className="about-lanes">
             {lanes.map((l) => (
               <li key={l.slug}>
@@ -183,11 +174,8 @@ export function AboutPage() {
         {posts.length > 0 && (
           <section className="section" aria-labelledby="story-h">
             <div className="section-head">
-              <h2 id="story-h">The honest version</h2>
+              <h2 id="story-h">Read this one</h2>
             </div>
-            <p style={{ marginBottom: 18 }}>
-              If you want the part that is not a highlight reel, start here.
-            </p>
             <a
               href={`#/writing/${posts[0].slug}`}
               className="raised card"
@@ -200,9 +188,9 @@ export function AboutPage() {
         )}
 
         <section className="section">
-          <h2>Want to build something?</h2>
+          <h2>Want to work together?</h2>
           <p className="lede" style={{ marginTop: 14 }}>
-            If you have a problem that looks like one of mine, I am easy to reach.
+            Jobs, freelance work, or an idea you want built.
           </p>
           <p style={{ marginTop: 20 }}>
             <a className="btn btn--primary" href="#/contact">

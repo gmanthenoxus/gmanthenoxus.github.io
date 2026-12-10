@@ -26,6 +26,12 @@ export interface GapRow extends JobRow {
   extraHoursToMedian: number
 }
 
+export interface Source {
+  name: string
+  url: string
+  note: string
+}
+
 export interface Analysis {
   slug: string
   lane: LaneSlug
@@ -44,6 +50,29 @@ export const shiftPay = {
     date: '2026-12-10',
     repo: 'https://github.com/gmanthenoxus/shift-pay-analysis',
   } satisfies Analysis,
+
+  sources: [
+    {
+      name: 'ONS: Earnings and hours worked, occupation by four-digit SOC (ASHE Table 14), 2026 provisional',
+      url: 'https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14/2026provisional',
+      note: 'Pay and hours for every job. Open Government Licence.',
+    },
+    {
+      name: 'HMRC: Rates and thresholds for employers 2026 to 2027',
+      url: 'https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027',
+      note: 'Tax, NI and minimum wage.',
+    },
+    {
+      name: 'GOV.UK: Universal Credit, how your wages affect your payments',
+      url: 'https://www.gov.uk/universal-credit/how-your-wages-affect-your-payments',
+      note: 'The 55p clawback.',
+    },
+    {
+      name: 'My code and data steps: shift-pay-analysis on GitHub',
+      url: 'https://github.com/gmanthenoxus/shift-pay-analysis',
+      note: 'Download, clean, query, chart.',
+    },
+  ] satisfies Source[],
 
   ukMedianWeek: 811.2, // GBP gross, full-time, April 2026
 

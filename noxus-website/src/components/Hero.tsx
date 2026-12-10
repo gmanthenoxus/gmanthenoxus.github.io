@@ -19,15 +19,15 @@ export function Hero() {
             my hobbies
           </h1>
           <p className="lede">
-            Moses Gana, UK. Seven things I am into, and a habit of turning the annoying
-            parts of them into software.
+            I'm Moses Gana, a UK developer with a master's in IT. I take the things I'm
+            into, like sport, games and anime, and build tools for the annoying parts.
           </p>
           <div className="hero__cta">
             <a className="btn btn--play" href="#/lanes">
-              Pick a lane
+              My passions
             </a>
             <a className="btn btn--primary" href="#/builds">
-              See what I have shipped
+              See my work
             </a>
           </div>
         </div>

@@ -2,7 +2,7 @@ import './LanePage.css'
 import { laneBySlug, lanes, type LaneSlug } from '../data/lanes'
 import { buildsInLane } from '../data/projects'
 import { postsInLane } from '../data/posts'
-import { Badge, Card, EmptyState, Tagline } from '../ui/primitives'
+import { Badge, Card, Tagline } from '../ui/primitives'
 import { Ticker } from '../ui/Ticker'
 import { LaneMark } from '../ui/Icon'
 import { IsekaiCheck } from '../components/IsekaiCheck'
@@ -33,10 +33,10 @@ export function LanePage({ slug }: { slug: string }) {
     return (
       <div className="wrap">
         <section className="section" style={{ borderTop: 0 }}>
-          <h2>No lane called "{slug}"</h2>
+          <h2>Nothing called "{slug}" here</h2>
           <p style={{ marginTop: 18 }}>
             <a className="btn btn--primary" href="#/lanes">
-              All seven lanes
+              All passions
             </a>
           </p>
         </section>
@@ -52,7 +52,7 @@ export function LanePage({ slug }: { slug: string }) {
 
   return (
     <>
-      <Ticker items={[lane.name, lane.status, 'Lane ' + String(index + 1) + ' of 7']} lane={lane.slug} />
+      <Ticker items={[lane.name, lane.status, String(index + 1) + ' of 7']} lane={lane.slug} />
       <div className="wrap">
         {/* Two columns at width: statement left, "Right now" right. Stacked, the block
             trailed under a half-empty page and the personal content read as a footnote.
@@ -74,11 +74,12 @@ export function LanePage({ slug }: { slug: string }) {
           {lane.now && <LaneNowBlock now={lane.now} lane={lane.slug} />}
         </section>
 
+        {builds.length > 0 && (
         <section className="section" aria-labelledby="built-h">
           <div className="section-head">
-            <h2 id="built-h">Built here</h2>
+            <h2 id="built-h">What I've built for it</h2>
           </div>
-          {builds.length > 0 ? (
+          {(
             <div className="grid-2">
               {builds.map((b) => (
                 <a
@@ -94,32 +95,25 @@ export function LanePage({ slug }: { slug: string }) {
                 </a>
               ))}
             </div>
-          ) : (
-            <EmptyState>Nothing built here yet.</EmptyState>
           )}
         </section>
+        )}
 
+        {Interaction && (
         <section className="section" aria-labelledby="play-h">
           <div className="section-head">
             <h2 id="play-h">Have a go</h2>
-            {Interaction && <Tagline>this lane has its own</Tagline>}
           </div>
-          {Interaction ? (
-            <Interaction />
-          ) : (
-            <EmptyState>
-              {lane.interaction
-                ? `${lane.interaction}. Planned, not built yet.`
-                : 'Nothing here yet.'}
-            </EmptyState>
-          )}
+          <Interaction />
         </section>
+        )}
 
+        {writing.length > 0 && (
         <section className="section" aria-labelledby="writing-h">
           <div className="section-head">
-            <h2 id="writing-h">Writing from this lane</h2>
+            <h2 id="writing-h">Writing</h2>
           </div>
-          {writing.length > 0 ? (
+          {(
             <div className="grid-2">
               {writing.map((post) => (
                 <a
@@ -134,17 +128,16 @@ export function LanePage({ slug }: { slug: string }) {
                 </a>
               ))}
             </div>
-          ) : (
-            <EmptyState>Nothing written here yet.</EmptyState>
           )}
         </section>
+        )}
 
         <section className="section">
           <a className="btn btn--primary" href={`#/lanes/${next.slug}`}>
-            Next lane: {next.name}
+            Next: {next.name}
           </a>{' '}
           <a className="btn" href="#/lanes">
-            All seven
+            All passions
           </a>
         </section>
       </div>
