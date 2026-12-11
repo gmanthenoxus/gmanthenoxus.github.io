@@ -148,3 +148,4 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
 - Report lane colour is tech amber: there's no lane for money/work. Open question for Moses whether that's right.
 - Verified: tsc and vite build pass; screenshotted at 1280px and 390px, no console errors.
 - Next: link the report from Writing (not done: WritingIndex has uncommitted edits from another session), LinkedIn carousel.
+- 10 Dec: Writing page now lists Analysis first (card in the report's lane colour), then Build notes. Page heading is "Notes and numbers". Analysis still not in the nav (SITE-PLAN: three pieces first).
