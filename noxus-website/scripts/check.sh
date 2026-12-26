@@ -61,13 +61,13 @@ else
   pass "no unescaped DOM injection"
 fi
 
-# The privacy claim on /contact says the site sends no data anywhere. If that stops
-# being true the copy becomes a lie, so the check guards the claim, not just the code.
+# The only data the site sends is the GoatCounter visit count (src/lib/visits.ts), which
+# is what /contact says. Any other network call would make that copy incomplete.
 if grep -rnE '\bfetch\(|XMLHttpRequest|navigator\.sendBeacon' src 2>/dev/null | grep -q .; then
-  fail "network call found, but /contact claims the site sends no data:"
+  fail "network call found, but /contact only mentions the visit count:"
   grep -rnE '\bfetch\(|XMLHttpRequest|navigator\.sendBeacon' src | sed 's/^/        /'
 else
-  pass "no network calls (privacy claim holds)"
+  pass "no network calls besides the visit count"
 fi
 
 if grep -rniE '(api[_-]?key|client[_-]?secret|auth[_-]?token|password)\s*[:=]\s*["'"'"'][^"'"'"']{8,}' src 2>/dev/null | grep -q .; then

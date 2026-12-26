@@ -150,6 +150,15 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
 - Next: link the report from Writing (not done: WritingIndex has uncommitted edits from another session), LinkedIn carousel.
 - 10 Dec: Writing page now lists Analysis first (card in the report's lane colour), then Build notes. Page heading is "Notes and numbers". Analysis still not in the nav (SITE-PLAN: three pieces first).
 
+## 26 December 2026: visit counter
+
+- GoatCounter counts every page, including hash routes and the `?from=` part of a link.
+  Code: `noxus-website/src/lib/visits.ts`.
+- The site code is `thisisnoxus`, in `GOATCOUNTER_CODE` in that file. Emptying it turns
+  counting off and hides the line on `/contact`.
+- Next: after it is live, open `/?from=test#/analysis/shift-pay` on a phone and check it
+  has its own row.
+
 ## 26 December 2026: GTA 6 report (draft PR 2, not merged)
 
 - New route `#/analysis/gta-6`, games lane: "How long do you work to play GTA 6?". Figures copied from the gta-6-analysis repo's `output/`.
