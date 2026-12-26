@@ -142,7 +142,7 @@ export function BlackTaxReport() {
 
       <ReportCta repo={meta.repo} />
 
-      <Sources sources={d.sources} repo={meta.repo} />
+      <Sources sources={d.sources} repo={meta.repo} steps="from download to the final check" />
 
       <Method>
         <li>

@@ -187,6 +187,121 @@ export const blackTax = {
   ] satisfies Source[],
 }
 
-export const analyses: Analysis[] = [blackTax.meta, shiftPay.meta]
+export const gta6 = {
+  meta: {
+    slug: 'gta-6',
+    lane: 'games',
+    title: 'How long do you work to play GTA 6?',
+    dek: 'Same console, same game, two minimum wages. I worked out what a PS5 and GTA 6 cost in hours of work in the UK and in Nigeria.',
+    date: '2026-12-26',
+    repo: 'https://github.com/gmanthenoxus/gta-6-analysis',
+  } satisfies Analysis,
+
+  sources: [
+    {
+      name: 'GOV.UK: National Living Wage, April 2026',
+      url: 'https://www.gov.uk/government/news/national-living-wage-increases-to-1271-per-hour',
+      note: 'UK minimum wage now, £12.71 an hour.',
+    },
+    {
+      name: 'GOV.UK: Minimum wage rates for previous years',
+      url: 'https://www.gov.uk/national-minimum-wage-rates/previous-rates',
+      note: 'UK minimum wage in 2020.',
+    },
+    {
+      name: 'The Will: Nigeria keeps the ₦70,000 minimum wage until June 2027',
+      url: 'https://thewillnews.com/minimum-wage-fg-rejects-nlcs-fresh-review-demand-insists-%E2%82%A670000-stays-until-june-2027/',
+      note: 'Nigeria minimum wage now.',
+    },
+    {
+      name: 'Intelpoint: Nigerian minimum wage over time',
+      url: 'https://intelpoint.co/blogs/nigerian-minimum-wage-trend',
+      note: 'Nigeria minimum wage in 2020.',
+    },
+    {
+      name: 'Sony: PS5 prices from April 2026',
+      url: 'https://blog.playstation.com/2026/03/27/new-price-changes-for-ps5-ps5-pro-and-playstation-portal-remote-player/',
+      note: 'UK and US console prices now.',
+    },
+    {
+      name: 'Sony: PS5 launch prices, September 2020',
+      url: 'https://www.sie.com/corporate/release/2020/200917.html',
+      note: 'US console price at launch.',
+    },
+    {
+      name: 'TheSixthAxis: PS5 UK launch price',
+      url: 'https://www.thesixthaxis.com/2020/09/16/ps5-price-playstation-5-cost-preorder-games-4k-digital/',
+      note: 'UK console price at launch.',
+    },
+    {
+      name: 'PlayStation UK: Grand Theft Auto VI',
+      url: 'https://www.playstation.com/en-gb/games/grand-theft-auto-vi/',
+      note: 'Game price, £69.99.',
+    },
+    {
+      name: 'PlayStation US: Grand Theft Auto VI',
+      url: 'https://www.playstation.com/en-us/games/grand-theft-auto-vi/',
+      note: 'Game price, $79.99.',
+    },
+    {
+      name: 'Jumia Nigeria: PS5 Slim listings',
+      url: 'https://www.jumia.com.ng/playstation-5-slim-ps5-slim-console-sony-mpg10463906.html',
+      note: 'Shop price in Nigeria.',
+    },
+    {
+      name: 'Kara: setting up a gaming station in Nigeria, July 2026',
+      url: 'https://blog.kara.com.ng/how-to-set-up-a-gaming-station-in-nigeria-in-2026-equipment-list-costs-and-where-to-buy/',
+      note: 'Grey-market console prices and game centre prices.',
+    },
+    {
+      name: 'Nairametrics: naira closes at ₦1,396.50, 24 December 2026',
+      url: 'https://nairametrics.com/2026/12/25/naira-records-strongest-christmas-eve-appreciation-in-three-years-closes-at-n1396-50/',
+      note: 'Exchange rate now.',
+    },
+    {
+      name: 'World Bank: official exchange rate, Nigeria',
+      url: 'https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=NG',
+      note: 'Exchange rate in 2020.',
+    },
+    {
+      name: 'My sums and data notes: gta-6-analysis on GitHub',
+      url: 'https://github.com/gmanthenoxus/gta-6-analysis',
+      note: 'Every input, both scripts, every output.',
+    },
+  ] satisfies Source[],
+
+  // data/inputs.csv
+  inputs: {
+    ukWageHour: 12.71, // GBP
+    ngWageMonth: 70000, // NGN
+    ps5Ng: 1099000, // NGN
+    gameUs: 79.99, // USD
+    fx: 1396.5, // NGN per USD
+    centreHigh: 600, // NGN an hour
+  },
+
+  // output/film-facts.csv and output/report-facts.csv
+  uk: { total: 639.98, hours: 50.35, days: 6.29, gameHours: 5.51, console2020Hours: 51.6, console2026Hours: 44.85 },
+  ng: {
+    total: 1210706.03,
+    gameNaira: 111706.03,
+    months: 17.3,
+    hours: 2997.94,
+    gameMonths: 1.6,
+    consoleMonths: 15.7,
+    monthsGreyMarket: 12.31,
+    monthsUsPrice: 14.56,
+    console2020Months: 5.98,
+    console2026Months: 12.97,
+    wageUsd2020: 83.61,
+    wageUsd2026: 50.13,
+    centreHours: 2017.84,
+    centreYears: 19.4,
+  },
+  us: { total: 729.98 },
+}
+
+// Newest first: Writing and the analysis index list them in this order.
+export const analyses: Analysis[] = [blackTax.meta, gta6.meta, shiftPay.meta]
 
 export const analysisBySlug = (slug: string) => analyses.find((a) => a.slug === slug)

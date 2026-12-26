@@ -155,3 +155,12 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
 - Verified: tsc and vite build pass; screenshotted at 1280px and 390px, no console errors.
 - Next: link the report from Writing (not done: WritingIndex has uncommitted edits from another session), LinkedIn carousel.
 - 10 Dec: Writing page now lists Analysis first (card in the report's lane colour), then Build notes. Page heading is "Notes and numbers". Analysis still not in the nav (SITE-PLAN: three pieces first).
+
+## 26 December 2026: GTA 6 report (draft PR 2, not merged)
+
+- New route `#/analysis/gta-6`, games lane: "How long do you work to play GTA 6?". Figures copied from the gta-6-analysis repo's `output/`.
+- `AnalysisPage.tsx` now picks a report by slug. Each report is a file in `src/pages/reports/`, built from shared parts in `components/report/ReportParts.tsx`. The shift-pay page is unchanged for readers.
+- New blocks: `YourWorkTime` (reader's pay to hours, UK, US or Nigeria) and `WageSandbox` (wage, shop price, naira rate). Maths in `src/lib/worktime.ts`. Charts take a `rowLabel`.
+- Before merge: Moses's line on why he looked at this, the public gta-6-analysis repo, a last price check, and the date in `analyses.ts`.
+- After 9 January: embed the film once it is public. A YouTube player contacts YouTube, so check the Contact page's privacy line first.
+- `docs/REPORT-STANDARD.md` block table doesn't list the new blocks yet: needs Moses's sign-off.
