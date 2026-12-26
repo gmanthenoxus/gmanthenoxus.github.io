@@ -118,6 +118,7 @@ export function RangeChart({
   fromLabel,
   toLabel,
   valueFormat,
+  rowLabel = 'Job',
 }: {
   rows: RangeRow[]
   axis: Axis
@@ -126,6 +127,8 @@ export function RangeChart({
   fromLabel: string
   toLabel: string
   valueFormat: (n: number) => string
+  /** Heading for the first column of the numbers table: what each row is. */
+  rowLabel?: string
 }) {
   const [hover, setHover] = useState<number | null>(null)
   const [ref, dims] = useDims()
@@ -142,7 +145,7 @@ export function RangeChart({
         <table>
           <thead>
             <tr>
-              <th>Job</th>
+              <th>{rowLabel}</th>
               <th>{fromLabel}</th>
               <th>{toLabel}</th>
             </tr>
@@ -220,12 +223,15 @@ export function BarChart({
   caption,
   valueLabel,
   valueFormat,
+  rowLabel = 'Job',
 }: {
   rows: BarRow[]
   axis: Axis
   caption: string
   valueLabel: string
   valueFormat: (n: number) => string
+  /** Heading for the first column of the numbers table: what each row is. */
+  rowLabel?: string
 }) {
   const [hover, setHover] = useState<number | null>(null)
   const [ref, dims] = useDims()
@@ -241,7 +247,7 @@ export function BarChart({
         <table>
           <thead>
             <tr>
-              <th>Job</th>
+              <th>{rowLabel}</th>
               <th>{valueLabel}</th>
             </tr>
           </thead>
