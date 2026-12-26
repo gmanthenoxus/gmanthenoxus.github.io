@@ -1,10 +1,10 @@
 import { Card, Tagline } from '../ui/primitives'
 import { Ticker } from '../ui/Ticker'
+import { countsVisits } from '../lib/visits'
 
-// No contact FORM, deliberately. The site has no server and makes no network requests,
-// so a form would either need a third-party endpoint (which breaks the no-data-leaves-
-// here property the other builds are built on) or it would be a box that silently does
-// nothing. A mailto is honest and works.
+// No contact FORM, deliberately. The site has no server, so a form would either
+// need a third-party endpoint to send people's messages to, or it would be a box that
+// silently does nothing. A mailto is honest and works.
 //
 // @_athlee is absent: retired name, decision pending. See ME.md.
 
@@ -70,6 +70,9 @@ export function ContactPage() {
               </a>
             ))}
           </div>
+          {countsVisits && (
+            <p style={{ marginTop: 28 }}>This site counts visits without cookies.</p>
+          )}
         </section>
 
       </div>
