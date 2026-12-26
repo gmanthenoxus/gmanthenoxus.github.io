@@ -1,7 +1,7 @@
 // Visit counting through GoatCounter. The code is the first part of the GoatCounter
 // address (https://<code>.goatcounter.com). It is public, not a secret.
 // Empty means counting is off: no script loads and /contact does not mention it.
-const GOATCOUNTER_CODE: string = ''
+const GOATCOUNTER_CODE: string = 'thisisnoxus'
 
 export const countsVisits = GOATCOUNTER_CODE !== ''
 

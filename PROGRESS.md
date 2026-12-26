@@ -154,7 +154,7 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
 
 - GoatCounter counts every page, including hash routes and the `?from=` part of a link.
   Code: `noxus-website/src/lib/visits.ts`.
-- Counting is off until `GOATCOUNTER_CODE` in that file is filled in. The line on
-  `/contact` appears at the same time.
-- Next: Moses makes the GoatCounter account and sends the site code. After it is live,
-  open `/?from=test#/analysis/shift-pay` on a phone and check it has its own row.
+- The site code is `thisisnoxus`, in `GOATCOUNTER_CODE` in that file. Emptying it turns
+  counting off and hides the line on `/contact`.
+- Next: after it is live, open `/?from=test#/analysis/shift-pay` on a phone and check it
+  has its own row.
