@@ -63,7 +63,8 @@ export function ReportCta({ repo }: { repo: string }) {
   )
 }
 
-export function Sources({ sources, repo }: { sources: Source[]; repo: string }) {
+/** `steps` finishes "Every step is on GitHub, from ...": what the repo actually covers. */
+export function Sources({ sources, repo, steps }: { sources: Source[]; repo: string; steps: string }) {
   return (
     <section className="sources">
       <h2>Sources</h2>
@@ -82,7 +83,7 @@ export function Sources({ sources, repo }: { sources: Source[]; repo: string }) 
         <a href={`${repo}#reproduce-it`} target="_blank" rel="noreferrer">
           GitHub
         </a>
-        , from download to chart.
+        , {steps}.
       </p>
     </section>
   )
