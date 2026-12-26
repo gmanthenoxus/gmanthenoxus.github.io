@@ -103,6 +103,90 @@ export const shiftPay = {
   ] satisfies GapRow[],
 }
 
-export const analyses: Analysis[] = [shiftPay.meta]
+// Figures from black-tax-analysis: output/link.csv, sent-by-pension-band.csv and
+// countries.csv. The survey figures are quoted from each survey's own page or coverage.
+export const blackTax = {
+  meta: {
+    slug: 'black-tax',
+    lane: 'tech',
+    title: 'Black tax: who looks after your parents?',
+    dek: 'Some people pay for older people through a payslip. Others pay when the phone rings. I checked whether pensions explain who sends money to family.',
+    date: '2026-12-26',
+    repo: 'https://github.com/gmanthenoxus/black-tax-analysis',
+  } satisfies Analysis,
+
+  countries: 104,
+
+  nigeria: { pension: 19.6, sent: 42.0 },
+  namibia: { pension: 100, sent: 40.1 },
+
+  // Typical (median) share of adults who sent money, by how many older people get a pension
+  bands: [
+    { label: 'Under 25%', countries: 36, sent: 29.5, low: 3.3, high: 55.2 },
+    { label: '25 to 49%', countries: 12, sent: 18.9, low: 10.5, high: 54.4 },
+    { label: '50 to 74%', countries: 12, sent: 16.4, low: 5.0, high: 26.2 },
+    { label: '75% or more', countries: 44, sent: 21.7, low: 7.3, high: 41.3 },
+  ],
+
+  places: [
+    { label: 'Sub-Saharan Africa', sub: 'few pensions', countries: 23, sent: 35.7, highlight: true },
+    { label: 'Sub-Saharan Africa', sub: 'most get one', countries: 6, sent: 34.9, highlight: true },
+    { label: 'Everywhere else', sub: 'few pensions', countries: 13, sent: 15.9 },
+    { label: 'Everywhere else', sub: 'most get one', countries: 38, sent: 20.0 },
+  ],
+
+  surveys: [
+    { place: 'Nigeria', share: 63, asked: 'of people with an income pay black tax, always or sometimes', by: 'PiggyVest, August 2025' },
+    { place: 'Kenya', share: 46, asked: 'of workers support both children and adults, mostly parents', by: 'Old Mutual, late 2025' },
+    { place: 'South Africa', share: 43, asked: 'of workers support children plus parents or other older relatives', by: 'Old Mutual, April 2026' },
+    { place: 'UK', share: 16, asked: 'of adults help older relatives with money', by: 'Canada Life, November 2026' },
+  ],
+
+  sources: [
+    {
+      name: 'ILO: share of people over pension age who receive a pension (SDG indicator 1.3.1)',
+      url: 'https://ilostat.ilo.org/topics/social-protection/',
+      note: 'Pensions, newest year for each country. CC BY 4.0.',
+    },
+    {
+      name: 'World Bank: Global Findex Database 2025',
+      url: 'https://www.worldbank.org/en/publication/globalfindex',
+      note: 'Who sent money to family or friends. CC BY 4.0.',
+    },
+    {
+      name: 'World Bank: GDP per person, adjusted for prices',
+      url: 'https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD',
+      note: 'How rich each country is. CC BY 4.0.',
+    },
+    { name: 'PiggyVest Savings Report 2025', url: 'https://piggyvest.com/reports/2025', note: 'The Nigeria figure.' },
+    {
+      name: 'The Star: Old Mutual Financial Wellness Monitor, Kenya',
+      url: 'https://www.the-star.co.ke/business/kenya/2026-03-26-high-dependency-ratio-eroding-employed-kenyans-income-study',
+      note: 'The Kenya figure.',
+    },
+    {
+      name: 'Old Mutual Savings and Investment Monitor 2026 (PDF, page 12)',
+      url: 'https://www.oldmutual.co.za/v3/assets/blt0554f48052bb4620/bltaec7c27a25e6eb8e/6a6b4e01a6d3fae50e267d3e/OMSIM_2026_Report.pdf',
+      note: 'The South Africa figure.',
+    },
+    {
+      name: 'The Intermediary: Canada Life on supporting older relatives',
+      url: 'https://theintermediary.co.uk/2026/11/nine-million-uk-adults-financially-support-older-relatives-canada-life-finds/',
+      note: 'The UK figure.',
+    },
+    {
+      name: 'GOV.UK: National Insurance',
+      url: 'https://www.gov.uk/national-insurance',
+      note: 'What it counts towards, and the rates.',
+    },
+    {
+      name: 'My code and data steps: black-tax-analysis on GitHub',
+      url: 'https://github.com/gmanthenoxus/black-tax-analysis',
+      note: 'Download, compare, check.',
+    },
+  ] satisfies Source[],
+}
+
+export const analyses: Analysis[] = [blackTax.meta, shiftPay.meta]
 
 export const analysisBySlug = (slug: string) => analyses.find((a) => a.slug === slug)

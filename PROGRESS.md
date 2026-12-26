@@ -20,6 +20,12 @@ formally superseded in `AGENTS.md` on 29 Aug 2026.
 
 ## Where things actually are
 
+**Waiting on Moses (26 Dec 2026)**
+
+- Black tax report, `#/analysis/black-tax`, built on a branch and not live. Needs his line on
+  why he looked at this, the public `black-tax-analysis` repo, and his OK to merge. Analysis
+  joins the nav once he picks which link it replaces or whether the cap of five moves.
+
 **Done**
 
 - Legacy audit of the 49 projects, with verdicts. `docs/PROJECT-AUDIT.md`

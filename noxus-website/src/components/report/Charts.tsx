@@ -25,7 +25,7 @@ interface Dims {
   plotR: number
 }
 
-function useDims(): [React.RefObject<HTMLElement>, Dims] {
+export function useDims(): [React.RefObject<HTMLElement>, Dims] {
   const ref = useRef<HTMLElement>(null)
   const [w, setW] = useState(720)
   useEffect(() => {
@@ -215,6 +215,8 @@ export interface BarRow {
   highlight?: boolean
   tip: string
   note?: string
+  /** Second line under the label, for rows that need two facts to tell apart. */
+  sub?: string
 }
 
 export function BarChart({
@@ -253,8 +255,8 @@ export function BarChart({
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.label}>
-                <td>{r.label}</td>
+              <tr key={`${r.label}${r.sub ?? ''}`}>
+                <td>{r.sub ? `${r.label}, ${r.sub}` : r.label}</td>
                 <td>{valueFormat(r.value)}</td>
               </tr>
             ))}
@@ -269,7 +271,7 @@ export function BarChart({
         const w = Math.abs(x(r.value) - x(0))
         return (
           <g
-            key={r.label}
+            key={`${r.label}${r.sub ?? ''}`}
             className={`rchart__row ${r.highlight ? 'is-hi' : ''} ${hover === i ? 'is-hover' : ''}`}
             tabIndex={0}
             onMouseEnter={() => setHover(i)}
@@ -278,9 +280,14 @@ export function BarChart({
             onBlur={() => setHover(null)}
           >
             <rect x={0} y={y - ROW_H / 2} width={dims.w} height={ROW_H} className="rchart__hit" />
-            <text x={dims.labelW - 12} y={y + 5} textAnchor="end" className="rchart__label">
+            <text x={dims.labelW - 12} y={r.sub ? y - 3 : y + 5} textAnchor="end" className="rchart__label">
               {r.label}
             </text>
+            {r.sub && (
+              <text x={dims.labelW - 12} y={y + 13} textAnchor="end" className="rchart__sub">
+                {r.sub}
+              </text>
+            )}
             <rect x={x0} y={y - 13} width={w} height={26} rx={4} className="rchart__bar" />
             <text x={Math.max(x(r.value), x(0)) + 10} y={y + 5} className="rchart__value">
               {r.note ?? valueFormat(r.value)}
