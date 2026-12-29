@@ -167,3 +167,14 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
 - Before merge: Moses's line on why he looked at this, the public gta-6-analysis repo, a last price check, and the date in `analyses.ts`.
 - After 9 January: embed the film once it is public. A YouTube player contacts YouTube, so check the Contact page's privacy line first.
 - `docs/REPORT-STANDARD.md` block table doesn't list the new blocks yet: needs Moses's sign-off.
+
+## 29 December 2026: the clock on the shift-pay report
+
+- Moses picked "one picture per report" from three mockups. First one: the extra hour as a
+  clock (`src/components/report/HourClock.tsx`). It replaces the Guess first slider there.
+- Finding 4 is now one square per hour (`HoursWall.tsx`) in place of grey bars.
+- `ReportLayout` takes `wide`. Only shift pay uses it, so the GTA 6 report is unchanged.
+- Rules updated: `docs/REPORT-STANDARD.md` (visuals), `docs/DESIGN-TOKENS.md` (motion).
+- Not tested on a real phone.
+- Next: once it is live, share it once and count visits for two weeks before drawing
+  pictures for the other reports.

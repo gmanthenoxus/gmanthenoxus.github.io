@@ -28,6 +28,28 @@
 .sources li span { font-size: 0.9rem; opacity: 0.7; }
 .sources p { max-width: var(--measure); }
 
+/* A report with its own picture: the picture and the charts get the full page, and the
+   words keep their readable line length beside them. */
+.report-body--wide { max-width: none; }
+.report-body--wide > .play { max-width: 60rem; }
+
+@media (min-width: 1000px) {
+  .report-body--wide .finding {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: repeat(4, auto) 1fr;
+    column-gap: 56px;
+    align-content: start;
+    justify-items: start;
+    margin-top: 4.5rem;
+  }
+  .report-body--wide .finding > * { grid-column: 1; }
+  .report-body--wide .finding > .rchart,
+  .report-body--wide .finding > .hours { grid-column: 2; grid-row: 1 / span 5; width: 100%; }
+  /* No picture to sit beside: the takeaway moves across instead of leaving a hole. */
+  .report-body--wide .finding:not(:has(.rchart, .hours)) > .sowhat { grid-column: 2; grid-row: 2 / span 2; align-self: start; }
+}
+
 .report-answer {
   font-size: 1.3rem;
   font-weight: 700;

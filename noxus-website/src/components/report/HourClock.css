@@ -1,0 +1,77 @@
+/* The clock picture and the hours wall, both from the shift-pay report. */
+
+.clock {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+  background: var(--lane);
+  color: var(--on-lane);
+  border: var(--border);
+  border-radius: var(--radius-slab);
+  padding: clamp(18px, 4vw, 48px);
+  margin: 2rem 0;
+}
+
+.clock__dial { width: 100%; max-width: 560px; margin: 0 auto; display: block; overflow: visible; }
+.clock__shadow, .clock__hub { fill: var(--ink); }
+.clock__face { fill: var(--paper); stroke: var(--ink); stroke-width: 7; }
+.clock__slice { stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.clock__slice--mine { fill: var(--sports); background: var(--sports); }
+.clock__slice--tax { fill: var(--fitness); background: var(--fitness); }
+.clock__slice--uc { fill: var(--music); background: var(--music); }
+.clock__tick { stroke: var(--ink); }
+.clock__hand { stroke: var(--ink); stroke-width: 11; stroke-linecap: round; }
+.clock__grip { fill: var(--anime); stroke: var(--ink); stroke-width: 5; }
+.clock__grip.is-live { cursor: grab; touch-action: none; }
+.clock__money { font: 900 33px var(--font-display); fill: var(--paper); }
+
+.clock__q { display: block; font-size: 1.3rem; font-weight: 700; line-height: 1.35; }
+.clock input[type='range'] { width: 100%; height: 44px; accent-color: var(--ink); margin: 4px 0 12px; }
+.clock h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+.clock__answer { min-height: 9.5rem; display: flex; flex-direction: column; justify-content: flex-end; }
+.clock__answer p { margin-top: 10px; font-weight: 500; }
+
+.clock__list { list-style: none; margin: 18px 0; padding: 0; }
+.clock__list li {
+  display: grid;
+  grid-template-columns: 18px 5.6rem 1fr;
+  gap: 12px;
+  align-items: center;
+  border-top: var(--border);
+  padding: 10px 0;
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity var(--dur-mid) var(--ease), transform var(--dur-mid) var(--ease);
+}
+.clock__list li.is-in { opacity: 1; transform: none; }
+.clock__list i { width: 18px; height: 18px; border: var(--border-badge); border-radius: 4px; }
+.clock__list b { font: 900 1.3rem var(--font-display); white-space: nowrap; }
+.clock__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.hours__jobs { display: flex; flex-wrap: wrap; gap: 8px; }
+.hours__jobs button {
+  font: 700 0.95rem var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  padding: 9px 13px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.hours__jobs button[aria-pressed='true'] { background: var(--lane); color: var(--on-lane); }
+.hours__total { font: 900 clamp(1.4rem, 3vw, 2rem) / 1 var(--font-display); text-transform: uppercase; letter-spacing: var(--track-display); margin: 18px 0 12px; }
+.hours__wall { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
+.hours__wall i { aspect-ratio: 1; border: var(--border-badge); border-radius: 5px; background: var(--status-stalled); }
+.hours__wall i.is-extra { background: var(--anime); animation: hour-land var(--dur-mid) var(--ease) both; }
+@keyframes hour-land { from { opacity: 0; transform: translateY(-18px) scale(0.6); } }
+
+@media (max-width: 760px) {
+  .clock { grid-template-columns: minmax(0, 1fr); }
+  .clock__answer { min-height: 8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hours__wall i.is-extra { animation: none; }
+  .clock__list li { transition: none; }
+}

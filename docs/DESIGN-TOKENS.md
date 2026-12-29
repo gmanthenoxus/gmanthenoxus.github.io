@@ -148,6 +148,8 @@ Energetic, but only three moves, reused everywhere. More than three is how this 
 | **Row expand** | Height reveal on click, dashed rule appears | Build log entries |
 | **Ticker slide** | 26s continuous horizontal loop | Ticker bar |
 
+**Reports get one more: the reveal** (29 December 2026). One signature moment per report, on its own picture, when the reader locks in a guess. Under 2 seconds, a tap skips to the end, and under reduced motion it goes straight to the result. Nothing else on that page moves in a new way.
+
 All three no-op under `prefers-reduced-motion: reduce`. The ticker becomes static text, expand becomes instant, lift becomes a border-colour change.
 
 ---
