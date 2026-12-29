@@ -178,3 +178,14 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
 - Not tested on a real phone.
 - Next: once it is live, share it once and count visits for two weeks before drawing
   pictures for the other reports.
+
+## 29 December 2026: the overhaul (draft PR 4, not merged)
+
+- Approved by Moses the same day. Scope, map and parked ideas: `docs/OVERHAUL.md`.
+- Built: links between everything (`src/data/links.ts`), playable demos, the wall that opens
+  in place, Real life, new chart look and motion, app screenshots.
+- First automated tests: `npm test`, and `.github/workflows/check.yml` runs them on every
+  pull request.
+- `noxus-website/SCOPE.md` still describes the July build. It is frozen and only Moses changes it.
+- Waiting on Moses: new "Right now" lines for six passions (they say September), a try on a
+  real phone, and the word to ship. PR 2 merges first.

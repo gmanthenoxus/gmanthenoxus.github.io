@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.2.0 (29 December 2026)
+
+- The home wall opens in place. Tap a passion and everything that belongs to it is inside.
+- New: Real life, for work and money.
+- Dead or Injured, Evenweek and Sporelo each start with a small version you can play.
+- Real screenshots of all three apps.
+- Every app, report and post now links to what it goes with, and ends with a way to get in touch.
+- The extra hour report has a clock you drag, and its charts are redrawn and animated. The GTA 6 charts match.
+- "Right now" turns into the month it was true once it is six weeks old.
+- The menu shows which page you're on.
+- Removed: the featured build block, the separate passions page (same address, now the home wall), repeats on About, the moving strip on inner pages.
