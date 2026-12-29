@@ -37,7 +37,7 @@ export function ShiftPayReport() {
             tip: `Lowest 1 in 10 ${gbp(r.p10)}, typical ${gbp(r.median)}`,
           }))}
           axis={{ min: 12, max: 17.5, ticks: [12, 13, 14, 15, 16, 17], format: (n) => `£${n}` }}
-          reference={{ value: NLW_2026, label: `Minimum wage ${gbp(NLW_2026)}` }}
+          reference={{ value: NLW_2026, label: `Minimum wage ${gbp(NLW_2026)}`, floor: true }}
           fromLabel="Lowest-paid 1 in 10"
           toLabel="Typical"
           valueFormat={gbp}

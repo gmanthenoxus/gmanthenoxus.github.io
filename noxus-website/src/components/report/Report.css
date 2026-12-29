@@ -108,41 +108,85 @@
   margin: 1.4rem 0 0;
 }
 
+/* The chart is a poster in the report's colour. --pop is the one accent, picked per lane so
+   it stands out from the fill, and only the row the report is about gets it. */
+.rchart__poster {
+  --pop: var(--music);
+  background: var(--lane);
+  color: var(--on-lane);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--lift-tile);
+  padding: 18px 16px 12px;
+}
+[data-lane='games'] .rchart__poster { --pop: var(--anime); }
+[data-lane='music'] .rchart__poster,
+[data-lane='sneakers'] .rchart__poster { --pop: var(--tech); }
+
 .rchart svg {
   max-width: 100%;
   display: block;
   overflow: visible;
 }
 
-.rchart__grid { stroke: var(--ink); stroke-opacity: 0.12; stroke-width: 1; }
-.rchart__zero { stroke: var(--ink); stroke-width: 2; }
-.rchart__tick { font: 500 12px var(--font-mono); fill: var(--ink); fill-opacity: 0.65; }
-.rchart__ref { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 4; }
-.rchart__reflabel { font: 700 11px var(--font-mono); fill: var(--ink); text-transform: uppercase; letter-spacing: 0.06em; }
-.rchart__label { font: 500 14px var(--font-body); fill: var(--ink); }
-.rchart__value { font: 700 13px var(--font-mono); fill: var(--ink); }
+.rchart__grid { stroke: currentColor; stroke-opacity: 0.22; stroke-width: 1.5; }
+.rchart__zero { stroke: currentColor; stroke-width: 3; }
+.rchart__tick { font: 700 12px var(--font-mono); fill: currentColor; }
+.rchart__ref { stroke: currentColor; stroke-width: 3; }
+.rchart__reflabel { font: 700 12px var(--font-mono); fill: currentColor; text-transform: uppercase; letter-spacing: 0.04em; }
+.rchart__hatch { stroke: currentColor; stroke-width: 2.5; stroke-opacity: 0.4; }
+.rchart__label {
+  font: 700 14px var(--font-body);
+  fill: currentColor;
+  /* An outline in the poster's own colour, so a line behind the words never crosses them. */
+  stroke: var(--lane);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.rchart__value { font: 900 18px var(--font-display); fill: currentColor; }
 .rchart__hit { fill: transparent; }
 
-.rchart__stem { stroke: #b9b2a8; stroke-width: 4; stroke-linecap: round; }
-.rchart__from { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
-.rchart__to,
-.rchart__bar { fill: var(--status-stalled); stroke: var(--ink); stroke-width: 2.5; }
+.rchart__bar { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.rchart__row.is-hi .rchart__bar { fill: var(--pop); }
+.rchart__row.is-hi .rchart__value { font-size: 22px; }
 
-.rchart__row.is-hi .rchart__stem { stroke: var(--ink); }
-.rchart__row.is-hi .rchart__to,
-.rchart__row.is-hi .rchart__bar { fill: var(--lane); }
-.rchart__row.is-hi .rchart__label { font-weight: 700; }
+/* First time on screen: each bar grows from where it starts, then its number lands. */
+.rchart__bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform var(--dur-mid) var(--ease) var(--turn, 0ms);
+}
+.rchart__bar.is-below { transform-origin: right center; }
+.rchart__value {
+  opacity: 0;
+  transition: opacity var(--dur-fast) linear calc(var(--turn, 0ms) + 200ms);
+}
+.rchart.is-seen .rchart__bar { transform: none; }
+.rchart.is-seen .rchart__value { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rchart__bar { transform: none; transition: none; }
+  .rchart__value { opacity: 1; transition: none; }
+}
+@media print {
+  .rchart__bar { transform: none; }
+  .rchart__value { opacity: 1; }
+}
+
+.rchart__note { font-size: 0.9rem; font-weight: 500; margin: 10px 0 4px; }
 
 .rchart__row { cursor: default; outline: none; }
-.rchart__row.is-hover .rchart__hit,
-.rchart__row:focus-visible .rchart__hit { fill: var(--ink); fill-opacity: 0.05; }
+.rchart__row.is-hover .rchart__hit { fill: currentColor; fill-opacity: 0.12; }
+.rchart__row:focus-visible .rchart__hit { stroke: currentColor; stroke-width: 3; }
 
-.rchart__tip rect { fill: var(--ink); }
+.rchart__tip rect { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
 .rchart__tip text { font: 700 12px var(--font-mono); fill: var(--paper); }
 
 .rchart__table summary {
   cursor: pointer;
-  margin-top: 8px;
+  margin-top: 16px;
   font-size: var(--size-mono);
   text-transform: uppercase;
   letter-spacing: var(--track-mono);
@@ -384,8 +428,9 @@
 .report-cta { margin: 2.6rem 0 1rem; display: flex; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 480px) {
-  .rchart__label { font-size: 12px; }
-  .rchart__value { font-size: 11.5px; }
+  .rchart__value { font-size: 14px; }
+  .rchart__row.is-hi .rchart__value { font-size: 16px; }
+  .rchart__poster { padding: 14px 10px 8px; }
 }
 
 /* Place picker in the GTA 6 report: three choices, the chosen one filled. */

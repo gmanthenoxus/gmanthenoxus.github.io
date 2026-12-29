@@ -33,7 +33,7 @@ Things that affect me: my own work and life, business lessons from what I'm buil
 | Hours wall | One square per hour, pick a job | `HoursWall.tsx` |
 | What about you | Personal: reader's own numbers | `YourNumbers.tsx` (shift-pay specific for now) |
 | Play with it | Toy: change the rules, watch the result | `Sandbox.tsx` (shift-pay specific for now) |
-| Charts | RangeChart and BarChart, hover tips, "See the numbers" table | `Charts.tsx` |
+| Charts | RangeChart and BarChart, drawn on first view, hover tips, "See the numbers" table | `Charts.tsx` |
 
 If a topic has no natural sandbox, ship two good interactions rather than a forced third.
 
@@ -41,7 +41,7 @@ If a topic has no natural sandbox, ship two good interactions rather than a forc
 
 **One picture per report, drawn from its subject** (picked by Moses, 29 December 2026). The extra hour is a clock. The Guess first question is asked on the picture itself, so the reader's guess moves it and the reveal happens to it. It uses the full page width. Its covers and previews show the question, never the answer.
 
-Titan tokens only. The picture may use several passion colours when each one stands for something and is labelled. Every other chart keeps the old rule: one lane colour for the header and the highlighted row, stalled grey with an ink outline for the rest. On a wide screen, findings sit beside their charts. Interactive blocks are raised cards with an anime-pink tag so they read as "touch this".
+Titan tokens only. The picture may use several passion colours when each one stands for something and is labelled. Every other chart is a poster filled with the report's colour: paper bars with an ink outline, and one accent for the highlighted row only. Bars draw once, when they first come on screen. On a wide screen, findings sit beside their charts. Interactive blocks are raised cards with an anime-pink tag so they read as "touch this".
 
 ## Numbers
 

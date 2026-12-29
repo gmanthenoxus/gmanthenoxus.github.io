@@ -90,10 +90,13 @@
   /* No blurred shadow exists in this system. If you need depth, use the offset. */
 
   /* ---- motion -------------------------------------------------------- */
-  /* Only three moves, reused everywhere: shadow lift, row expand, ticker slide. */
+  /* Three everyday moves (shadow lift, row expand, ticker slide), plus one bigger moment
+     per page. DESIGN-TOKENS.md lists which page has which. No other durations. */
   --ease: cubic-bezier(0.2, 0, 0, 1);
-  --dur-fast: 0.16s;
+  --dur-tap: 0.1s;
+  --dur-fast: 0.18s;
   --dur-mid: 0.3s;
+  --dur-scene: 0.5s;
   --dur-ticker: 26s;
 
   /* ---- icons --------------------------------------------------------- */
@@ -104,6 +107,8 @@
    border change. The system still reads because it never depended on movement. */
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --dur-tap: 0.01ms;
+    --dur-scene: 0.01ms;
     --dur-fast: 0.01ms;
     --dur-mid: 0.01ms;
     --dur-ticker: 0s;
@@ -121,6 +126,9 @@
 [data-lane="music"]    { --lane: var(--music);    --on-lane: var(--on-music); }
 [data-lane="tech"]     { --lane: var(--tech);     --on-lane: var(--on-tech); }
 [data-lane="fitness"]  { --lane: var(--fitness);  --on-lane: var(--on-fitness); }
+/* Real life (work and money) isn't one of the seven, so it takes the base pair instead of
+   an eighth colour. */
+[data-lane="life"]     { --lane: var(--ink);      --on-lane: var(--paper); }
 [data-lane="sneakers"] { --lane: var(--sneakers); --on-lane: var(--on-sneakers); }
 
 /* Reading layout. Titan is loud; long prose in a loud frame does not get finished.
