@@ -4,6 +4,8 @@
 //
 // Copy drafted through the noxus-copywriter seat, not written ad hoc mid-build.
 
+import type { LaneSlug } from './lanes'
+
 export type Block =
   | { type: 'p'; text: string }
   | { type: 'h2'; text: string }
@@ -15,7 +17,7 @@ export interface Post {
   /** standfirst, one line, sets up the piece without giving away the turn */
   dek: string
   date: string
-  lane: string
+  lane: LaneSlug
   blocks: Block[]
 }
 
@@ -100,7 +102,6 @@ export const posts: Post[] = [
 ]
 
 export const postBySlug = (slug: string) => posts.find((p) => p.slug === slug)
-export const postsInLane = (lane: string) => posts.filter((p) => p.lane === lane)
 
 /** Real word count, computed. Not an invented "5 min read". */
 export const wordCount = (post: Post) =>

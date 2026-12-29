@@ -29,7 +29,7 @@ export function Stamp({ date }: { date: string }) {
     ? date
     : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   return (
-    <time className="mono" dateTime={date} style={{ opacity: 0.6 }}>
+    <time className="mono" dateTime={date} style={{ opacity: 0.82 }}>
       {text}
     </time>
   )
@@ -67,7 +67,7 @@ export function MetaChip({ value, label }: { value: string; label: string }) {
       >
         {value}
       </b>
-      <span className="mono" style={{ opacity: 0.65, fontSize: '9.5px' }}>
+      <span className="mono" style={{ opacity: 0.82, fontSize: '9.5px' }}>
         {label}
       </span>
     </div>

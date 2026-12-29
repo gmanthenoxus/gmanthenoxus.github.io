@@ -1,7 +1,6 @@
 import { posts, wordCount } from '../data/posts'
 import { analyses } from '../data/analyses'
 import { EmptyState, Stamp, Tagline } from '../ui/primitives'
-import { Ticker } from '../ui/Ticker'
 
 // Analysis pieces live under Writing until three exist (SITE-PLAN): then they get their
 // own nav item. Until then this is the way in, so they sit first: they're the newest
@@ -10,7 +9,6 @@ import { Ticker } from '../ui/Ticker'
 export function WritingIndex() {
   return (
     <>
-      <Ticker items={['Writing', 'Analysis', 'Build notes', 'Post-mortems']} lane="tech" />
       <div className="wrap">
         <section className="section" style={{ borderTop: 0 }}>
           <Tagline>Writing</Tagline>
@@ -23,7 +21,7 @@ export function WritingIndex() {
           <section className="section" aria-label="Analysis">
             <div className="section-head">
               <h2 style={{ fontSize: '2rem' }}>Analysis</h2>
-              <span className="mono" style={{ opacity: 0.6 }}>
+              <span className="mono" style={{ opacity: 0.82 }}>
                 Guess, play, run your own numbers
               </span>
             </div>
@@ -75,7 +73,7 @@ export function WritingIndex() {
                       }}
                     >
                       <Stamp date={p.date} />
-                      <span className="mono" style={{ opacity: 0.6 }}>
+                      <span className="mono" style={{ opacity: 0.82 }}>
                         {wordCount(p)} words
                       </span>
                     </div>

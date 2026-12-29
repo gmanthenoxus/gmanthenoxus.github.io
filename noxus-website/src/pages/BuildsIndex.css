@@ -1,0 +1,20 @@
+.work {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.work > div { flex: 1; min-width: 0; }
+
+/* The top of each app, enough to tell them apart. */
+.work__shot {
+  flex: none;
+  width: clamp(92px, 16vw, 170px);
+  height: clamp(110px, 17vw, 190px);
+  object-fit: cover;
+  object-position: top;
+  border: var(--border);
+  border-radius: 10px;
+}

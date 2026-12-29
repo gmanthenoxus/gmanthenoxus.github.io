@@ -34,7 +34,10 @@ export interface Source {
 
 export interface Analysis {
   slug: string
+  /** the colour the report wears */
   lane: LaneSlug
+  /** the passion it is listed under, when that isn't the one it takes its colour from */
+  home?: LaneSlug
   title: string
   dek: string
   date: string // ISO
@@ -45,6 +48,7 @@ export const shiftPay = {
   meta: {
     slug: 'shift-pay',
     lane: 'tech',
+    home: 'life',
     title: 'What an extra hour is really worth',
     dek: 'Everyone says pick up more shifts. I work security, so I checked what an extra hour actually puts in your pocket.',
     date: '2026-12-10',

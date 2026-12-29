@@ -209,6 +209,45 @@ a {
   color: var(--on-lane);
 }
 
+/* ---- things: a link to an app, report, post or toy ------------------ */
+
+.things {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.thing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  height: 100%;
+  background: var(--paper-2);
+  color: var(--ink);
+  padding: 18px 20px;
+  text-decoration: none;
+}
+
+.thing__kind {
+  background: var(--lane);
+  color: var(--on-lane);
+  border: var(--border-badge);
+  border-radius: var(--radius-badge);
+  padding: 4px 9px;
+}
+
+.thing b {
+  font: 900 1.3rem/1.05 var(--font-display);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.thing__line { font-weight: 500; }
+
 /* ---- slab ----------------------------------------------------------- */
 /* Maximum one per screen. */
 
