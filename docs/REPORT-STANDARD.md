@@ -29,7 +29,7 @@ Things that affect me: my own work and life, business lessons from what I'm buil
 
 | Block | Job | File |
 | --- | --- | --- |
-| Guess first | Hook: reader commits to a number, then sees the real one | The report's own picture (`HourClock.tsx` for shift pay). `GuessFirst.tsx` for reports that don't have one yet |
+| Guess first | Hook: reader commits to a number, then sees the real one | The report's own picture (`HourClock.tsx` for shift pay, `SaveUp.tsx` for GTA 6). They share `Picture.css` for the frame and `lib/reveal.ts` for the timing. `GuessFirst.tsx` for reports that don't have one yet |
 | Hours wall | One square per hour, pick a job | `HoursWall.tsx` |
 | What about you | Personal: reader's own numbers | `YourNumbers.tsx` (shift-pay specific for now) |
 | Play with it | Toy: change the rules, watch the result | `Sandbox.tsx` (shift-pay specific for now) |
@@ -39,7 +39,7 @@ If a topic has no natural sandbox, ship two good interactions rather than a forc
 
 ## Visuals
 
-**One picture per report, drawn from its subject** (picked by Moses, 29 December 2026). The extra hour is a clock. The Guess first question is asked on the picture itself, so the reader's guess moves it and the reveal happens to it. It uses the full page width. Its covers and previews show the question, never the answer.
+**One picture per report, drawn from its subject** (picked by Moses, 29 December 2026). The extra hour is a clock. GTA 6 is a console and a game that colour in as the months of pay arrive. Never reuse one report's picture for another. The picture keeps its shape through the reveal: things fill or change colour, they don't fly apart. The Guess first question is asked on the picture itself, so the reader's guess moves it and the reveal happens to it. It uses the full page width. Its covers and previews show the question, never the answer.
 
 Titan tokens only. The picture may use several passion colours when each one stands for something and is labelled. Every other chart is a poster filled with the report's colour: paper bars with an ink outline, and one accent for the highlighted row only. Bars draw once, when they first come on screen. On a wide screen, findings sit beside their charts. Interactive blocks are raised cards with an anime-pink tag so they read as "touch this".
 

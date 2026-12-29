@@ -19,12 +19,13 @@ test('every link on the site lands somewhere, and no page scrolls sideways', asy
     // The query forces a fresh load: a hash change alone could be checked too early.
     await page.goto(`/?n=${seen.size}${href}`)
     await page.locator('main h1, main h2').first().waitFor()
-    await expect(page.getByText(/Page not found|does not exist|^No (post|build|analysis) called|^Nothing called/), href).toHaveCount(0)
+    await expect(
+      page.getByText(/Page not found|does not exist|^No (post|build|analysis) called|^Nothing called/),
+      href,
+    ).toHaveCount(0)
     await noSideScroll(page)
     // Closed tiles still hold their links, so textContent rather than what is visible.
-    queue.push(
-      ...(await page.locator('a[href^="#/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))),
-    )
+    queue.push(...(await page.locator('a[href^="#/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))))
   }
   expect(seen.size).toBeGreaterThan(18)
 })
@@ -92,10 +93,41 @@ test('Sporelo scores a game and writes the report', async ({ page }) => {
 
 test('the clock hides the answer until you guess', async ({ page }) => {
   await page.goto('/#/analysis/shift-pay')
-  const clock = page.locator('.clock')
+  const clock = page.locator('.picture')
   await expect(clock).not.toContainText('19 min')
   await clock.getByRole('button', { name: /Lock it in/ }).click()
   await expect(clock).toContainText('19 min', { timeout: 6000 })
+})
+
+test('the clock stays one round face when the answer comes', async ({ page }) => {
+  await page.goto('/#/analysis/shift-pay')
+  await page
+    .locator('.picture')
+    .getByRole('button', { name: /Lock it in/ })
+    .click()
+  await expect(page.locator('.picture h2')).toBeVisible({ timeout: 6000 })
+  // Every slice still meets at the centre of the dial.
+  const paths = await page
+    .locator('path.clock__slice')
+    .evaluateAll((els) => els.map((e) => [e.getAttribute('d'), e.closest('[transform]')]))
+  expect(paths.length).toBe(3)
+  for (const [d, moved] of paths) {
+    expect(d).toMatch(/^M220 220L/)
+    expect(moved).toBeNull()
+  }
+})
+
+test('the console hides its answer until you guess', async ({ page }) => {
+  await page.goto('/#/analysis/gta-6')
+  const picture = page.locator('.picture')
+  const said = await picture.evaluate((el) => el.outerHTML)
+  expect(said).not.toMatch(/17\.3|15\.7|1,?210,?706/)
+  await picture.getByRole('slider').fill('10')
+  await picture.getByRole('button', { name: /Lock it in/ }).click()
+  await expect(picture).toContainText('17.3 months', { timeout: 6000 })
+  await expect(picture).toContainText('You were 7.3 months short.')
+  await picture.getByRole('button', { name: 'Now in the UK' }).click()
+  await expect(picture).toContainText('6.3 days', { timeout: 6000 })
 })
 
 test('charts draw their bars once they are on screen, and say their numbers', async ({ page }) => {

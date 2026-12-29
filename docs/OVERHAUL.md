@@ -41,4 +41,4 @@ To connect two pages, add one line to `pairs`. To add a report, add its data and
 - Player card and anime character sheet: the drawing code works, the words in them are placeholders and have to be Moses' own.
 - Links back from inside Evenweek and Dead or Injured: they live in other repos. Sporelo stays unlinked on purpose, it is its own brand.
 - GTA 6 film next to its report: once the film is out.
-- A picture of its own for GTA 6 and black tax.
+- Black tax picture: a phone, asking how many people in 100 sent money home. Goes on top of PR 3 once this is in. If this isn't merged by Monday 11 January, black tax ships as it is and the phone comes after.

@@ -29,7 +29,12 @@ test('hours needed agrees with the live Evenweek app', () => {
 })
 
 test('hours needed covers the month and no more', () => {
-  for (const [rate, cost] of [[12.71, 900], [15.32, 1600], [30, 4000], [80, 9000]]) {
+  for (const [rate, cost] of [
+    [12.71, 900],
+    [15.32, 1600],
+    [30, 4000],
+    [80, 9000],
+  ]) {
     const hours = hoursNeeded(rate, cost, RULES_2026)!
     const month = (h: number) => netAnnual(rate * h * 52, RULES_2026) / 12
     expect(month(hours + 0.06)).toBeGreaterThanOrEqual(cost)
@@ -60,7 +65,15 @@ test('Sporelo is first to 7, win by 2', () => {
   expect(winner(game(7, 5))).toBe(0)
   expect(winner(game(7, 6))).toBeNull()
   expect(winner(game(6, 8))).toBe(1)
-  expect(total([{ team: 1, points: 2 }, { team: 0, points: 1 }], 1)).toBe(2)
+  expect(
+    total(
+      [
+        { team: 1, points: 2 },
+        { team: 0, points: 1 },
+      ],
+      1,
+    ),
+  ).toBe(2)
 })
 
 test('"Right now" stops being now after six weeks', () => {

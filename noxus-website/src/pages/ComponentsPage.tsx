@@ -3,6 +3,8 @@ import { projects } from '../data/projects'
 import { LaneMark } from '../ui/Icon'
 import { Badge, Card, EmptyState, MetaChip, Slab, Stamp, Tagline } from '../ui/primitives'
 import { LogRow } from '../components/LogRow'
+import '../components/report/Report.css'
+import { GuessFirst } from '../components/report/GuessFirst'
 import { Ticker } from '../ui/Ticker'
 
 // The living style guide. It imports what the site actually ships, so it cannot drift
@@ -195,6 +197,23 @@ export function ComponentsPage() {
             The stalled variant throws at render if its lesson block is missing. A stalled
             thing without a lesson is just a gap.
           </p>
+        </section>
+
+        <section className="section" data-lane="tech">
+          <div className="section-head">
+            <h2>Guess first</h2>
+            <Tagline>until a report has its own picture</Tagline>
+          </div>
+          <GuessFirst
+            question="How many passions are on the home wall?"
+            min={1}
+            max={12}
+            step={1}
+            start={4}
+            answer={7}
+            format={String}
+            verdict={(guess) => (guess === 7 ? 'Spot on.' : 'Seven, plus Real life.')}
+          />
         </section>
 
         <section className="section">
