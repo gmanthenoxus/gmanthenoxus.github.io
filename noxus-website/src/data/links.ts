@@ -41,7 +41,7 @@ const reads: Thing[] = posts.map((p) => ({
 }))
 
 const toys: Thing[] = lanes.flatMap((l) =>
-  l.toy ? [{ href: `#/lanes/${l.slug}/play`, kind: 'Make' as const, title: l.toy.title, line: l.toy.line, lane: l.slug }] : [],
+  (l.toys ?? []).map((t) => ({ href: `#/lanes/${l.slug}/${t.id}`, kind: 'Make' as const, title: t.title, line: t.line, lane: l.slug })),
 )
 
 const pages: Thing[] = [
@@ -54,7 +54,8 @@ export const things: Thing[] = [...apps, ...reports, ...toys, ...reads, ...pages
 export const pairs: [string, string][] = [
   ['#/builds/evenweek', '#/analysis/shift-pay'],
   ['#/builds/sporelo', '#/writing/built-it-five-times'],
-  ['#/builds/dead-or-injured', '#/lanes/games/play'],
+  ['#/builds/dead-or-injured', '#/lanes/games/handle'],
+  ['#/writing/built-it-five-times', '#/lanes/tech/freeze'],
 ]
 
 export const thingsIn = (lane: LaneSlug) => things.filter((t) => t.lane === lane)

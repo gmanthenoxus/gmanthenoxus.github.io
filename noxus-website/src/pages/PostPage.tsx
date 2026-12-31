@@ -56,6 +56,14 @@ export function PostPage({ slug }: { slug: string }) {
                   {b.text}
                 </blockquote>
               )
+            if (b.type === 'link')
+              return (
+                <p key={i}>
+                  <a className="btn" href={b.href}>
+                    {b.text}
+                  </a>
+                </p>
+              )
             return <p key={i}>{b.text}</p>
           })}
         </article>

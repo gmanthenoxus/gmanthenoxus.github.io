@@ -63,7 +63,7 @@ export function ContactPage() {
                   <span className="mono" style={{ opacity: 0.82 }}>
                     {r.label}
                   </span>
-                  <h3 style={{ marginTop: 6, textTransform: 'none' }}>{r.value}</h3>
+                  <h2 style={{ marginTop: 6, textTransform: 'none', fontSize: 'var(--size-h3)' }}>{r.value}</h2>
                 </Card>
               </a>
             ))}

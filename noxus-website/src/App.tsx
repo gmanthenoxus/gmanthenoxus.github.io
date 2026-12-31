@@ -3,7 +3,6 @@ import { Nav } from './components/Nav'
 import { Footer } from './components/Footer'
 import { Home } from './pages/Home'
 import { ComponentsPage } from './pages/ComponentsPage'
-import { CardsPage } from './pages/CardsPage'
 import { BuildsIndex } from './pages/BuildsIndex'
 import { BuildPage } from './pages/BuildPage'
 import { LanePage } from './pages/LanePage'
@@ -36,15 +35,14 @@ function useHashRoute() {
 function Page({ route }: { route: string }) {
   if (route === '#/' || route === '') return <Home />
   if (route.startsWith('#/components')) return <ComponentsPage />
-  if (route.startsWith('#/cards')) return <CardsPage />
 
   // #/builds/<slug> before #/builds, so the index does not swallow the case studies.
   const build = route.match(/^#\/builds\/(.+)$/)
   if (build) return <BuildPage slug={build[1]} />
   if (route.startsWith('#/builds')) return <BuildsIndex />
 
-  const lane = route.match(/^#\/lanes\/([^/]+)(\/play)?$/)
-  if (lane) return <LanePage slug={lane[1]} play={Boolean(lane[2])} />
+  const lane = route.match(/^#\/lanes\/([^/]+)(?:\/([^/]+))?$/)
+  if (lane) return <LanePage slug={lane[1]} toy={lane[2]} />
   if (route.startsWith('#/lanes')) return <Home atWall />
 
   const post = route.match(/^#\/writing\/(.+)$/)

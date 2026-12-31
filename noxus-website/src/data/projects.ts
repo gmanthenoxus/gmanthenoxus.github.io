@@ -283,7 +283,7 @@ export const projectBySlug = (slug: string) => projects.find((p) => p.slug === s
 export const now = {
   body: [
     'Building passion projects, and starting on data analysis: digging into things I find fun and writing up what I find.',
-    'Dead or Injured, my code-breaking game, just went live. Come and try to beat it.',
+    'Dead or Injured, my code-breaking game, is live. Come and try to beat it.',
   ],
   lastUpdated: '2026-12-08',
 }

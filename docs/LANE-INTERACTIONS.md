@@ -12,6 +12,8 @@ something that comes back out.
 
 ## Status
 
+**31 December 2026: every passion has one.** Player card, character sheet, isekai check (60 titles), gamertag maker, playlist cover, scope freezer, ten by ten, cost per wear. Code in `noxus-website/src/components/toys/`, rules in `src/lib/`, what was decided in `FINISH.md`. The list below is the history.
+
 - **Games, gamertag mangler: BUILT** (8 Sep 2026). Live on `#/lanes/games`.
 - **Anime, isekai coverage check: BUILT**, still needs Moses' curated title list. Stays
   up until the character sheet replaces it.
