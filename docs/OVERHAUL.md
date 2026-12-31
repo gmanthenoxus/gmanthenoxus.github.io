@@ -41,4 +41,3 @@ To connect two pages, add one line to `pairs`. To add a report, add its data and
 - Player card and anime character sheet: built on 31 December, see `FINISH.md`.
 - Links back from inside Evenweek and Dead or Injured: they live in other repos. Sporelo stays unlinked on purpose, it is its own brand.
 - GTA 6 report: parked on 31 December, see `FINISH.md`.
-- Black tax picture: a phone, asking how many people in 100 sent money home. Goes on top of PR 3 once this is in. If this isn't merged by Monday 11 January, black tax ships as it is and the phone comes after.

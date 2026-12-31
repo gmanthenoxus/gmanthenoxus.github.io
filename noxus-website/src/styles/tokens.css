@@ -11,6 +11,9 @@
       makes maximalism read as deliberate instead of noisy. */
 
 :root {
+  /* The site has one look. Without this, a dark device can turn form text white. */
+  color-scheme: light;
+
   /* ---- base pair ---------------------------------------------------- */
   --ink: #0a0a0a;
   --paper: #fff6ec;

@@ -1,3 +1,4 @@
+import { BlackTaxReport } from './reports/BlackTaxReport'
 import { Gta6Report } from './reports/Gta6Report'
 import { IsekaiSeasonsReport } from './reports/IsekaiSeasonsReport'
 import { ShiftPayReport } from './reports/ShiftPayReport'
@@ -8,6 +9,7 @@ import { ShiftPayReport } from './reports/ShiftPayReport'
 
 const reports = new Map<string, () => JSX.Element>([
   ['isekai-seasons', IsekaiSeasonsReport],
+  ['black-tax', BlackTaxReport],
   ['shift-pay', ShiftPayReport],
 ])
 
