@@ -158,3 +158,43 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
   counting off and hides the line on `/contact`.
 - Next: after it is live, open `/?from=test#/analysis/shift-pay` on a phone and check it
   has its own row.
+
+## 26 December 2026: GTA 6 report (draft PR 2, not merged)
+
+- New route `#/analysis/gta-6`, games lane: "How long do you work to play GTA 6?". Figures copied from the gta-6-analysis repo's `output/`.
+- `AnalysisPage.tsx` now picks a report by slug. Each report is a file in `src/pages/reports/`, built from shared parts in `components/report/ReportParts.tsx`. The shift-pay page is unchanged for readers.
+- New blocks: `YourWorkTime` (reader's pay to hours, UK, US or Nigeria) and `WageSandbox` (wage, shop price, naira rate). Maths in `src/lib/worktime.ts`. Charts take a `rowLabel`.
+- Before merge: Moses's line on why he looked at this, the public gta-6-analysis repo, a last price check, and the date in `analyses.ts`.
+- After 9 January: embed the film once it is public. A YouTube player contacts YouTube, so check the Contact page's privacy line first.
+- `docs/REPORT-STANDARD.md` block table doesn't list the new blocks yet: needs Moses's sign-off.
+
+## 29 December 2026: the clock on the shift-pay report
+
+- Moses picked "one picture per report" from three mockups. First one: the extra hour as a
+  clock (`src/components/report/HourClock.tsx`). It replaces the Guess first slider there.
+- Finding 4 is now one square per hour (`HoursWall.tsx`) in place of grey bars.
+- `ReportLayout` takes `wide`. Only shift pay uses it, so the GTA 6 report is unchanged.
+- Rules updated: `docs/REPORT-STANDARD.md` (visuals), `docs/DESIGN-TOKENS.md` (motion).
+- Not tested on a real phone.
+- Next: once it is live, share it once and count visits for two weeks before drawing
+  pictures for the other reports.
+
+## 29 December 2026: the overhaul (draft PR 4, not merged)
+
+- Approved by Moses the same day. Scope, map and parked ideas: `docs/OVERHAUL.md`.
+- Built: links between everything (`src/data/links.ts`), playable demos, the wall that opens
+  in place, Real life, new chart look and motion, app screenshots.
+- First automated tests: `npm test`, and `.github/workflows/check.yml` runs them on every
+  pull request.
+- `noxus-website/SCOPE.md` still describes the July build. It is frozen and only Moses changes it.
+- Waiting on Moses: new "Right now" lines for six passions (they say September), a try on a
+  real phone, and the word to ship. PR 2 merges first.
+
+## 31 December 2026: the site finished (draft PR 4, not merged)
+
+- Noxus asked for the whole site to be complete and usable. Scope, decisions and parked ideas: `docs/FINISH.md`.
+- GTA 6 is parked: it opens in development only and is off the published site. PR 4 no longer waits on PR 2.
+- Every passion has its origin story and something to play with. Card test page deleted.
+- "What I built in 2026" is in `posts.ts`, from the 11 December draft. No MSc notebook link: its README fix isn't confirmed merged.
+- `noxus-website/SCOPE.md` still describes July. Frozen, only Noxus changes it.
+- Waiting on Noxus: new "Right now" lines, what they'd do differently on Dead or Injured, a cut of the isekai list, a try on a real phone, and the word to ship.

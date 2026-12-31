@@ -1,0 +1,53 @@
+/* The console, the game and the calendar in the GTA 6 report. */
+
+.save { width: 100%; max-width: 580px; margin: 0 auto; }
+.save svg { display: block; width: 100%; }
+
+.save__floor { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.save__thing > * { stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+
+/* Not paid for yet: just the outline on the report's own colour. */
+.save__thing.is-empty > * { fill: none; stroke-opacity: 0.55; }
+.save__thing.is-empty .save__title,
+.save__thing.is-empty .save__light { opacity: 0; }
+
+.is-paid .save__shell { fill: var(--paper); }
+.is-paid .save__dark { fill: var(--ink); }
+.is-paid .save__light { fill: none; stroke: var(--games); }
+.is-paid .save__case { fill: var(--sneakers); }
+.is-paid .save__sky { fill: var(--anime); }
+.is-paid .save__sun { fill: var(--tech); }
+.is-paid .save__sea { fill: var(--music); }
+.save__palm { fill: none; }
+.save__thing .save__title { font: 900 25px var(--font-display); letter-spacing: -0.03em; fill: var(--paper); stroke: none; }
+
+.save__key--console { background: var(--paper); }
+.save__key--game { background: var(--anime); }
+
+.save__months {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+.save__months li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(34px, 5vw, 46px);
+  border: var(--border-badge);
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 246, 236, 0.4);
+  cursor: pointer;
+}
+.save__months .is-paid { cursor: default; }
+.save__months i { position: absolute; inset: 0; background: var(--paper); transform-origin: left; }
+.save__months .is-paid i { background: var(--tech); }
+.save__months span { position: relative; font: 900 0.95rem var(--font-display); }
+/* The reader's own guess stays marked while the real months go past it. */
+.save__months .is-guess { outline: 4px solid var(--anime); outline-offset: 1px; overflow: visible; }
+
+.save__money { font: 900 clamp(2rem, 4.4vw, 3.2rem)/1 var(--font-display); font-variant-numeric: tabular-nums; margin: 0; max-width: none; }

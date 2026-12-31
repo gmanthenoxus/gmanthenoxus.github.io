@@ -1,4 +1,4 @@
-// The seven passions. Copy is drawn from ME.md, which is the source of truth for
+// The seven passions, plus Real life for work and money. Copy is drawn from ME.md, which is the source of truth for
 // anything about Moses himself. Project facts never live here: a lane references a
 // build by slug and the build's copy comes from data/projects.ts, which in turn is
 // sourced from each project's CONTEXT.md.
@@ -11,6 +11,7 @@ export type LaneSlug =
   | 'tech'
   | 'fitness'
   | 'sneakers'
+  | 'life'
 
 /** A snapshot of where Moses is in a lane right now. Deliberately NOT goals with
     numbers attached: "watch 50 anime this year" with a bar under it is a scoreboard,
@@ -21,6 +22,12 @@ export interface LaneNow {
   items: { label: string; value: string }[]
 }
 
+export interface Toy {
+  id: string
+  title: string
+  line: string
+}
+
 export interface Lane {
   slug: LaneSlug
   name: string
@@ -28,13 +35,11 @@ export interface Lane {
   status: string
   /** first-person statement of what this passion actually is, from ME.md */
   statement: string
-  /** build slugs shipped in this lane */
-  builds: string[]
-  /** the lane's signature interaction, or null when nothing is built yet.
-      null renders an honest empty state rather than hiding the section. */
-  interaction: string | null
-  /** wide tile on the home wall. Exactly one lane should be featured. */
-  featured?: boolean
+  /** how it started. True stories only, from ME.md or the old site's passion pages. */
+  start?: string
+  /** things to do on the lane's own page: what each is called and what it promises on the
+      wall. The id is its address, #/lanes/<slug>/<id>. */
+  toys?: Toy[]
   now?: LaneNow
 }
 
@@ -45,9 +50,9 @@ export const lanes: Lane[] = [
     status: 'where Sporelo came from',
     statement:
       "I've played a bit of everything: football, badminton, table tennis, basketball, track and field. Basketball is the one that stuck, and it's where Sporelo came from.",
-    builds: ['sporelo'],
-    interaction: 'Multi-sport player builder',
-    featured: true,
+    start:
+      "I was a military kid, so I changed schools a lot, and a game was how I settled in. Then we moved into a house right beside a basketball court. The first shot I ever took went in.",
+    toys: [{ id: 'card', title: 'Player card', line: 'Spend the points. Get named for what you skipped' }],
     now: {
       updated: '2026-09-06',
       items: [
@@ -58,30 +63,14 @@ export const lanes: Lane[] = [
     },
   },
   {
-    slug: 'anime',
-    name: 'Anime',
-    status: 'daily habit',
-    statement:
-      "I've watched anime every day since high school. Isekai is my genre, and I've seen most of it.",
-    builds: [],
-    interaction: 'Anime character sheet',
-    now: {
-      updated: '2026-09-06',
-      items: [
-        { label: 'Now watching', value: 'Iron Wok Jan' },
-        { label: 'Just finished', value: 'Mushoku Tensei: Jobless Reincarnation' },
-        { label: 'Gave up on', value: 'Vinland Saga' },
-      ],
-    },
-  },
-  {
     slug: 'games',
     name: 'Games',
     status: 'where the name came from',
     statement:
       "Noxus started as my gamertag. Mondays are basketball, then games. I play for the competition and the people.",
-    builds: [],
-    interaction: 'Gamertag mangler',
+    start:
+      "Before any console it was Ludo and chess with my family, and tag outside. Then my dad got me a Nintendo 64, and suddenly everything was 3D.",
+    toys: [{ id: 'handle', title: 'Gamertag maker', line: 'Turn a word into a handle' }],
     now: {
       updated: '2026-09-06',
       items: [
@@ -92,13 +81,35 @@ export const lanes: Lane[] = [
     },
   },
   {
+    slug: 'anime',
+    name: 'Anime',
+    status: 'daily habit',
+    statement:
+      "I've watched anime every day since high school. Isekai is my genre, and I've seen most of it.",
+    start:
+      "My roommates in junior secondary school wouldn't stop talking about Bleach, so I gave it a go. Then Ichigo used his Bankai and I got it. Overlord is the one that pulled me into isekai.",
+    toys: [
+      { id: 'sheet', title: 'Your character sheet', line: "Ten questions. You might not be the hero" },
+      { id: 'isekai', title: 'Isekai check', line: 'How much have you seen?' },
+    ],
+    now: {
+      updated: '2026-09-06',
+      items: [
+        { label: 'Now watching', value: 'Iron Wok Jan' },
+        { label: 'Just finished', value: 'Mushoku Tensei: Jobless Reincarnation' },
+        { label: 'Gave up on', value: 'Vinland Saga' },
+      ],
+    },
+  },
+  {
     slug: 'music',
     name: 'Music',
     status: 'how I learn',
     statement:
       "I'm always hunting for new sounds. I learn best by listening, so there's music or a podcast on most of the day.",
-    builds: [],
-    interaction: 'Playlist cover generator',
+    start:
+      "I grew up playing saxophone, piano, guitar and clarinet. At home it was Fela one minute and Westlife the next.",
+    toys: [{ id: 'cover', title: 'Playlist cover maker', line: 'Make one and keep it' }],
     now: {
       updated: '2026-09-06',
       // All three confirmed by Moses, 2026-09-06.
@@ -114,8 +125,9 @@ export const lanes: Lane[] = [
     status: 'the craft',
     statement:
       'The craft under everything else. I build web apps and tools, and I make a point of understanding every part of what I build.',
-    builds: ['evenweek'],
-    interaction: 'Scope freezer',
+    start:
+      "The first computer I ever touched was in a cyber cafe. I started with static web pages, then Python, C and C++.",
+    toys: [{ id: 'freeze', title: 'Scope freezer', line: 'Cut your idea down to one thing' }],
     // No `now` block: Moses left tech blank. It renders nothing rather than filler.
   },
   {
@@ -124,8 +136,9 @@ export const lanes: Lane[] = [
     status: 'twice a week',
     statement:
       'I train at the gym a couple of times a week.',
-    builds: [],
-    interaction: 'Olympic bodies data essay',
+    start:
+      "Seniors at school used to make us work out as punishment. Then I noticed I was faster on the court and stronger on the pitch, and it stopped feeling like punishment.",
+    toys: [{ id: 'gvt', title: 'Ten by ten', line: 'Your weight, your plates, your rest' }],
     now: {
       updated: '2026-09-06',
       items: [
@@ -140,9 +153,9 @@ export const lanes: Lane[] = [
     status: 'function first',
     statement:
       "I like shoes that work, look good and go with an outfit. Not a hypebeast, and my budget has the final say.",
-    builds: [],
-    // Moses parked the sneakers interaction. Null renders the honest empty state.
-    interaction: null,
+    start:
+      "I'm a size 44, and no two brands agree on what that means. I've got good at it though: I can look at your feet and guess your size.",
+    toys: [{ id: 'wear', title: 'Cost per wear', line: 'Is your priciest pair your cheapest?' }],
     now: {
       updated: '2026-09-06',
       items: [
@@ -150,6 +163,12 @@ export const lanes: Lane[] = [
         { label: 'Next purchase', value: 'Adidas AE 2' },
       ],
     },
+  },
+  {
+    slug: 'life',
+    name: 'Real life',
+    status: 'work and money',
+    statement: 'I work security shifts, so I look into what the hours are really worth.',
   },
 ]
 

@@ -3,15 +3,8 @@
 // WHAT IS ON THE CARD AND WHAT IS NOT.
 //
 // The card carries the result: archetype, role, the line where the sheet disagrees with
-// you, and the grid. The sting and the prescription are now results-page content. §11 lists
-// them as card contents, and they are good writing, but stacked under the grid they turned
-// the card into a page. Cutting them bought 300px, which went into the grid: it sits lower,
-// with room around it, and its labels are set larger. Label legibility at story dimensions
-// on a phone is the single biggest risk on this card (§17.3), so that is where the space
-// from the cut went.
-//
-// `CharacterSheetResult` is the shape the results page gets. `CharacterSheetData` is the
-// subset the card draws.
+// you, and the grid. The writing about you stays on the page, and the room it left went into
+// bigger grid labels, which have to be read on a phone.
 //
 // Marked and unmarked cells are separated by TWO signals, fill and a drawn mark, never by
 // colour alone. §10 says the unmarked cells carry as much meaning as the marked ones, so
@@ -59,17 +52,6 @@ export interface CharacterSheetData {
   /** Exactly 25, in draw order, index 12 is the free square. */
   tropes: TropeCell[]
   url: string
-}
-
-/** What the results page gets. The Read, the Sting and the prescription are the reward for
- *  taking the quiz and they are read once, sitting down. The card is the thing that travels. */
-export interface CharacterSheetResult extends CharacterSheetData {
-  /** Two sentences describing the shape of this person. Page. */
-  read?: string
-  /** One sentence naming the flaw. Page, and it is the sting. */
-  sting: string
-  /** One real title chosen to break the pattern rather than confirm it. Page. */
-  prescription: { title: string; line: string }
 }
 
 export const SHEET_W = 1080
@@ -204,12 +186,6 @@ export function drawCharacterSheet(data: CharacterSheetData): Surface {
     font: mono(21),
     color: INK,
     tracking: 21 * TRACK_MONO,
-  })
-  drawText(c, 'NOXUS', SHEET_W - M, footY + 68, {
-    font: display(34),
-    color: INK,
-    tracking: 34 * TRACK_DISPLAY,
-    align: 'right',
   })
 
   return s

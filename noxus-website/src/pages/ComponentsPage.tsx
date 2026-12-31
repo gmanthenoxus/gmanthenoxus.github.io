@@ -3,6 +3,8 @@ import { projects } from '../data/projects'
 import { LaneMark } from '../ui/Icon'
 import { Badge, Card, EmptyState, MetaChip, Slab, Stamp, Tagline } from '../ui/primitives'
 import { LogRow } from '../components/LogRow'
+import '../components/report/Report.css'
+import { GuessFirst } from '../components/report/GuessFirst'
 import { Ticker } from '../ui/Ticker'
 
 // The living style guide. It imports what the site actually ships, so it cannot drift
@@ -38,10 +40,10 @@ export function ComponentsPage() {
               <div style={{ height: 66, background: `var(${s.token})` }} />
               <div className="mono" style={{ padding: '9px 11px', background: 'var(--paper-2)' }}>
                 {s.name}
-                <span style={{ display: 'block', opacity: 0.6, fontWeight: 500 }}>
+                <span style={{ display: 'block', opacity: 0.82, fontWeight: 500 }}>
                   {s.hex}
                 </span>
-                <span style={{ display: 'block', opacity: 0.6, fontWeight: 500 }}>
+                <span style={{ display: 'block', opacity: 0.82, fontWeight: 500 }}>
                   {s.on} text, {s.ratio}
                 </span>
               </div>
@@ -72,7 +74,7 @@ export function ComponentsPage() {
           >
             Archivo 900
           </div>
-          <span className="mono" style={{ opacity: 0.6 }}>
+          <span className="mono" style={{ opacity: 0.82 }}>
             display / clamp 3 to 6.6rem / uppercase only
           </span>
         </div>
@@ -81,7 +83,7 @@ export function ComponentsPage() {
             Inter 500 carries the lede and body. It is the quiet one that stops the
             display face from being exhausting.
           </p>
-          <span className="mono" style={{ opacity: 0.6 }}>
+          <span className="mono" style={{ opacity: 0.82 }}>
             body / 15 to 17.5px / max 74ch
           </span>
         </div>
@@ -89,7 +91,7 @@ export function ComponentsPage() {
           <div className="mono" style={{ fontSize: 12 }}>
             JetBrains Mono / badges, stamps, taglines
           </div>
-          <span className="mono" style={{ opacity: 0.6 }}>
+          <span className="mono" style={{ opacity: 0.82 }}>
             mono / 9.5 to 12px / labels only, never a sentence
           </span>
         </div>
@@ -158,7 +160,7 @@ export function ComponentsPage() {
             {lanes.map((l) => (
               <div key={l.slug} style={{ textAlign: 'center' }}>
                 <LaneMark lane={l.slug} size={32} />
-                <div className="mono" style={{ opacity: 0.6, marginTop: 6 }}>
+                <div className="mono" style={{ opacity: 0.82, marginTop: 6 }}>
                   {l.name}
                 </div>
               </div>
@@ -197,6 +199,23 @@ export function ComponentsPage() {
           </p>
         </section>
 
+        <section className="section" data-lane="tech">
+          <div className="section-head">
+            <h2>Guess first</h2>
+            <Tagline>until a report has its own picture</Tagline>
+          </div>
+          <GuessFirst
+            question="How many passions are on the home wall?"
+            min={1}
+            max={12}
+            step={1}
+            start={4}
+            answer={7}
+            format={String}
+            verdict={(guess) => (guess === 7 ? 'Spot on.' : 'Seven, plus Real life.')}
+          />
+        </section>
+
         <section className="section">
           <div className="section-head">
             <h2>Slab</h2>
@@ -205,7 +224,7 @@ export function ComponentsPage() {
           <Slab>
             <h2>The dark feature block</h2>
             <p style={{ color: 'rgba(255,246,236,.75)', marginTop: 12 }}>
-              Used for the featured build and the footer only. If two things on a screen
+              Used for the footer only. If two things on a screen
               are shouting, one of them is wrong.
             </p>
           </Slab>

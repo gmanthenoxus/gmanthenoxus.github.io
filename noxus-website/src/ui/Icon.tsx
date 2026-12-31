@@ -1,10 +1,10 @@
-// Icons. Lucide is the one library for UI affordances; the seven passion marks are the
+// Icons. Lucide is the one library for UI affordances; the passion marks are the
 // only custom icons and they follow Lucide's 24px grid and stroke so they sit correctly
 // beside library icons. Stroke is 2.2 to match the heavy display face (DESIGN-TOKENS.md).
 //
 // No emoji, anywhere, ever. That is inherited from ME.md and the global icon rule.
 
-import { ChevronDown, ExternalLink, type LucideIcon } from 'lucide-react'
+import { ArrowRight, ChevronDown, ExternalLink, type LucideIcon } from 'lucide-react'
 import type { LaneSlug } from '../data/lanes'
 
 const STROKE = 2.2
@@ -30,7 +30,7 @@ const wrap = (children: React.ReactNode, size: number) => (
   </svg>
 )
 
-// The seven passion marks.
+// The seven passion marks, plus the clock for Real life.
 const marks: Record<LaneSlug, (size: number) => React.ReactElement> = {
   sports: (s) =>
     wrap(
@@ -75,6 +75,14 @@ const marks: Record<LaneSlug, (size: number) => React.ReactElement> = {
       </>,
       s,
     ),
+  life: (s) =>
+    wrap(
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3.5 2" />
+      </>,
+      s,
+    ),
 }
 
 export function LaneMark({ lane, size = 26 }: MarkProps & { lane: LaneSlug }) {
@@ -87,4 +95,4 @@ export function UiIcon({ icon: I, size = 18 }: { icon: LucideIcon; size?: number
   return <I size={size} strokeWidth={STROKE} aria-hidden="true" />
 }
 
-export { ChevronDown, ExternalLink }
+export { ArrowRight, ChevronDown, ExternalLink }

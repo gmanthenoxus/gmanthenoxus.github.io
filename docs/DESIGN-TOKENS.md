@@ -48,6 +48,8 @@ Ink on paper is **18.52:1**. Everything else in the system is judged against tha
 
 Music was moved from `#7C4DFF` to `#5B22E0` for exactly this reason: the original only reached 4.5:1 against paper, which is a bare pass with no margin. `#5B22E0` clears 7:1.
 
+**Real life** (work and money) is not one of the seven, so it takes the base pair, paper on ink, instead of an eighth colour.
+
 ### Status colours
 
 Status reuses the passion palette rather than introducing new colours.
@@ -130,23 +132,39 @@ Mono, 10px, weight 700, `.1em` tracking, uppercase, 2.5px ink border, 4px radius
 
 ### Slab
 
-The dark feature block: ink fill, paper text, 18px radius, 40px padding. Used for the featured build and the footer only. Maximum one slab per screen.
+The dark feature block: ink fill, paper text, 18px radius, 40px padding. Used for the footer only. Maximum one slab per screen.
 
 ### Ticker
 
-Ink 3px border top and bottom, passion-colour fill, mono 12px weight 700 uppercase, 26s linear loop. Home uses sports green. A passion page uses its own lane colour. Content is short factual strings only, never marketing lines.
+Ink 3px border top and bottom, passion-colour fill, mono 12px weight 700 uppercase, 26s linear loop. Home only, in sports green. Content is short factual strings only, never marketing lines.
 
 ---
 
 ## Motion
 
-Energetic, but only three moves, reused everywhere. More than three is how this style becomes noise.
+Three everyday moves, reused everywhere, plus one big moment per page (changed 29 December 2026, approved by Moses with the overhaul). Two big moments on a page is how this style becomes noise.
 
 | Move | What it does | Where |
 |---|---|---|
 | **Shadow lift** | 4px to 7px shadow plus 2px translate on hover | Every card, tile, button, log row |
 | **Row expand** | Height reveal on click, dashed rule appears | Build log entries |
 | **Ticker slide** | 26s continuous horizontal loop | Ticker bar |
+
+| Page | Its one big moment |
+|---|---|
+| Home | The wall opens a passion in place |
+| Dead or Injured, Evenweek, Sporelo | The playable piece answers you |
+
+**Reports get one more: the reveal** (29 December 2026). One signature moment per report, on its own picture, when the reader locks in a guess. Under 2 seconds, a tap skips to the end, and under reduced motion it goes straight to the result. Nothing else on that page moves in a new way.
+
+Charts draw their bars once, the first time they are on screen: 300ms each, 40ms apart.
+
+| Token | Value | For |
+|---|---|---|
+| `--dur-tap` | 100ms | Press |
+| `--dur-fast` | 180ms | Hover, small things landing |
+| `--dur-mid` | 300ms | Something opening or changing place |
+| `--dur-scene` | 500ms | A whole block arriving |
 
 All three no-op under `prefers-reduced-motion: reduce`. The ticker becomes static text, expand becomes instant, lift becomes a border-colour change.
 

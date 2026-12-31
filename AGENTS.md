@@ -13,7 +13,7 @@ Read this first, every session. (`CLAUDE.md` symlinks to this file, so both serv
 
 ## What this project is
 
-A full rework of Moses' (Noxus) personal site, rebuilt from scratch on Astro. A personality-forward brand hub built around Moses and seven genuine passions (anime, music, sports, games, tech, fitness, sneakers), with Athlee as the featured proof piece. Not a generic dev portfolio, not a single-product site.
+A full rework of Moses' (Noxus) personal site, rebuilt from scratch on Astro. A personality-forward brand hub built around Moses and seven genuine passions (anime, music, sports, games, tech, fitness, sneakers), plus Real life for work and money, with Athlee as the featured proof piece. Not a generic dev portfolio, not a single-product site.
 
 The old Jekyll site is in `/legacy` (also tag `v1-archive`, branch `jekyll-v1`) as a content source only. Do not copy its UI or components.
 
@@ -30,7 +30,7 @@ Athlee is the featured case study, not the center. One of seven, the one with re
 - Stack: **Vite + React + TypeScript, plain CSS with custom properties**, lucide-react for icons. Builds from `noxus-website/`. Supersedes "Astro 7 + React islands, Tailwind 4, shadcn/ui", 29 Aug 2026: that stack was never actually set up (no root `package.json`, no `astro.config`, `src/` held only `.gitkeep` files) while `noxus-website/` was live and deploying the whole time. Decision is to build on what ships. Revisit only if content collections become genuinely painful.
 - Hosting: GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`).
 - Content framing: selected work + writing + an engagement layer. No live quest scoreboard.
-- Visual direction: **Titan** (maximalist), specified in `/docs/DESIGN-TOKENS.md`. Ink and paper base, seven passion colours, heavy display type, hard offset shadows, three motion moves. Supersedes "B (Bold Arcade) with Editorial discipline", 29 Aug 2026. Mockups in `/docs/mockups`.
+- Visual direction: **Titan** (maximalist), specified in `/docs/DESIGN-TOKENS.md`. Ink and paper base, seven passion colours, heavy display type, hard offset shadows, three motion moves plus one big moment per page (29 Dec 2026). Supersedes "B (Bold Arcade) with Editorial discipline", 29 Aug 2026. Mockups in `/docs/mockups`.
 - Brand: Noxus is the builder brand, Moses Gana is the person. Drop the "49" count framing.
 - Public email: thisisnoxus@gmail.com.
 - Docs depth: lean. No formal PRD/TRD/DB docs (static site, no database).

@@ -1,5 +1,4 @@
 import { Card, Tagline } from '../ui/primitives'
-import { Ticker } from '../ui/Ticker'
 import { countsVisits } from '../lib/visits'
 
 // No contact FORM, deliberately. The site has no server, so a form would either
@@ -39,7 +38,6 @@ const routes = [
 export function ContactPage() {
   return (
     <>
-      <Ticker items={['Jobs', 'Freelance', 'Ideas']} lane="games" />
       <div className="wrap">
         <section className="section" style={{ borderTop: 0 }}>
           <Tagline>Contact</Tagline>
@@ -62,10 +60,10 @@ export function ContactPage() {
                 style={{ textDecoration: 'none', display: 'block' }}
               >
                 <Card>
-                  <span className="mono" style={{ opacity: 0.6 }}>
+                  <span className="mono" style={{ opacity: 0.82 }}>
                     {r.label}
                   </span>
-                  <h3 style={{ marginTop: 6, textTransform: 'none' }}>{r.value}</h3>
+                  <h2 style={{ marginTop: 6, textTransform: 'none', fontSize: 'var(--size-h3)' }}>{r.value}</h2>
                 </Card>
               </a>
             ))}

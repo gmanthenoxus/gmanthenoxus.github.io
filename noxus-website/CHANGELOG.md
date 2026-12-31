@@ -1,0 +1,24 @@
+# Changelog
+
+## 0.3.0 (31 December 2026)
+
+- Every passion says how it started and has something to play with.
+- Sports: build a player and get named after what you skipped. Anime: a character sheet from ten questions. Both give you a card to keep.
+- Tech: cut your idea down to one thing. Sneakers: what each pair costs you per wear. Fitness: a ten sets of ten sheet with a rest timer.
+- The isekai check has 60 titles.
+- New post: What I built in 2026.
+- The GTA 6 report is parked and not on the site.
+- Fixed: a very long word could run off the edge of a playlist cover.
+- Removed: the card test page.
+
+## 0.2.0 (29 December 2026)
+
+- The home wall opens in place. Tap a passion and everything that belongs to it is inside.
+- New: Real life, for work and money.
+- Dead or Injured, Evenweek and Sporelo each start with a small version you can play.
+- Real screenshots of all three apps.
+- Every app, report and post now links to what it goes with, and ends with a way to get in touch.
+- The extra hour report has a clock you drag, and its charts are redrawn and animated. The GTA 6 report has a console and game that colour in as you save up for them.
+- "Right now" turns into the month it was true once it is six weeks old.
+- The menu shows which page you're on.
+- Removed: the featured build block, the separate passions page (same address, now the home wall), repeats on About, the moving strip on inner pages.

@@ -1,33 +1,41 @@
+import { useEffect } from 'react'
 import './LanePage.css'
-import { laneBySlug, lanes, type LaneSlug } from '../data/lanes'
-import { buildsInLane } from '../data/projects'
-import { postsInLane } from '../data/posts'
-import { Badge, Card, Tagline } from '../ui/primitives'
-import { Ticker } from '../ui/Ticker'
+import { laneBySlug, lanes } from '../data/lanes'
+import { thingsIn } from '../data/links'
+import { Tagline } from '../ui/primitives'
 import { LaneMark } from '../ui/Icon'
+import { ThingList } from '../components/ThingList'
 import { IsekaiCheck } from '../components/IsekaiCheck'
 import { LaneNowBlock } from '../components/LaneNowBlock'
 import { GamertagMangler } from '../components/GamertagMangler'
 import { PlaylistCover } from '../components/PlaylistCover'
+import { CharacterSheet } from '../components/toys/CharacterSheet'
+import { CostPerWear } from '../components/toys/CostPerWear'
+import { PlayerCard } from '../components/toys/PlayerCard'
+import { ScopeFreezer } from '../components/toys/ScopeFreezer'
+import { TenByTen } from '../components/toys/TenByTen'
 
-// One skeleton for all seven lanes, each inheriting its own colour. That is what keeps
-// seven personalities inside one system rather than seven bespoke pages.
-//
-// Sections: banner, built here, signature interaction, writing, next lane.
-// Meta chips are deliberately absent: the only per-lane numbers available right now are
-// the unverified ones held back in ME.md, and a chip with an invented number in it would
-// break the site's founding rule.
+// One skeleton for every passion, each in its own colour: banner, how it started, things to
+// do, what belongs to it, next passion. #/lanes/<slug>/<toy id> lands on that toy.
 
-// Partial, not Record: only some lanes have an interaction, and the type has to say so
-// or the "is one defined?" check below is a lie that typechecks.
-const interactions: Partial<Record<LaneSlug, () => JSX.Element>> = {
-  anime: IsekaiCheck,
-  games: GamertagMangler,
-  music: PlaylistCover,
+// Keyed by the toy ids in data/lanes.ts. tests/rules.spec.ts checks neither side is missing one.
+const toys: Record<string, () => JSX.Element> = {
+  card: PlayerCard,
+  handle: GamertagMangler,
+  sheet: CharacterSheet,
+  isekai: IsekaiCheck,
+  cover: PlaylistCover,
+  freeze: ScopeFreezer,
+  gvt: TenByTen,
+  wear: CostPerWear,
 }
 
-export function LanePage({ slug }: { slug: string }) {
+export function LanePage({ slug, toy }: { slug: string; toy?: string }) {
   const lane = laneBySlug(slug)
+
+  useEffect(() => {
+    if (toy) document.getElementById(`toy-${toy}`)?.scrollIntoView()
+  }, [toy, slug])
 
   if (!lane) {
     return (
@@ -46,25 +54,17 @@ export function LanePage({ slug }: { slug: string }) {
 
   const index = lanes.findIndex((l) => l.slug === lane.slug)
   const next = lanes[(index + 1) % lanes.length]
-  const builds = buildsInLane(lane.slug)
-  const writing = postsInLane(lane.slug)
-  const Interaction = interactions[lane.slug]
+  // Toys are already on this page, so only the rest is listed as links.
+  const things = thingsIn(lane.slug).filter((t) => !t.href.startsWith('#/lanes/'))
 
   return (
     <>
-      <Ticker items={[lane.name, lane.status, String(index + 1) + ' of 7']} lane={lane.slug} />
-      <div className="wrap">
-        {/* Two columns at width: statement left, "Right now" right. Stacked, the block
-            trailed under a half-empty page and the personal content read as a footnote.
-            It is the thing people actually came to a passion page for, so it gets the
-            other half of the banner rather than the leftovers. */}
-        <section className="section lane-banner" style={{ borderTop: 0 }} data-lane={lane.slug}>
+      <header className="lane-head" data-lane={lane.slug}>
+        <div className="wrap lane-banner">
           <div>
             <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
               <LaneMark lane={lane.slug} size={34} />
-              <Tagline lane={['music', 'sneakers'].includes(lane.slug) ? undefined : lane.slug}>
-                Lane {index + 1} of 7
-              </Tagline>
+              <Tagline>{lane.status}</Tagline>
             </div>
             <h1 style={{ fontSize: 'clamp(2.6rem,7vw,5rem)', marginTop: 18 }}>{lane.name}</h1>
             <p className="lede" style={{ marginTop: 20, maxWidth: '52ch' }}>
@@ -72,64 +72,43 @@ export function LanePage({ slug }: { slug: string }) {
             </p>
           </div>
           {lane.now && <LaneNowBlock now={lane.now} lane={lane.slug} />}
-        </section>
-
-        {builds.length > 0 && (
-        <section className="section" aria-labelledby="built-h">
-          <div className="section-head">
-            <h2 id="built-h">What I've built for it</h2>
-          </div>
-          {(
-            <div className="grid-2">
-              {builds.map((b) => (
-                <a
-                  key={b.slug}
-                  href={`#/builds/${b.slug}`}
-                  style={{ textDecoration: 'none', display: 'block' }}
-                >
-                  <Card>
-                    <Badge status={b.status} />
-                    <h3 style={{ marginTop: 12 }}>{b.name}</h3>
-                    <p>{b.summary}</p>
-                  </Card>
-                </a>
-              ))}
+        </div>
+      </header>
+      <div className="wrap">
+        {lane.start && (
+          <section className="section" aria-labelledby="start-h">
+            <div className="section-head">
+              <h2 id="start-h">How it started</h2>
             </div>
-          )}
-        </section>
+            <p className="lane-start">{lane.start}</p>
+          </section>
         )}
 
-        {Interaction && (
-        <section className="section" aria-labelledby="play-h">
-          <div className="section-head">
-            <h2 id="play-h">Have a go</h2>
-          </div>
-          <Interaction />
-        </section>
+        {lane.toys && (
+          <section className="section" aria-labelledby="play-h">
+            <div className="section-head">
+              <h2 id="play-h">Have a go</h2>
+            </div>
+            <div className="lane-toys">
+              {lane.toys.map((t) => {
+                const Toy = toys[t.id]
+                return (
+                  <div key={t.id} id={`toy-${t.id}`} className="lane-toy">
+                    <Toy />
+                  </div>
+                )
+              })}
+            </div>
+          </section>
         )}
 
-        {writing.length > 0 && (
-        <section className="section" aria-labelledby="writing-h">
-          <div className="section-head">
-            <h2 id="writing-h">Writing</h2>
-          </div>
-          {(
-            <div className="grid-2">
-              {writing.map((post) => (
-                <a
-                  key={post.slug}
-                  href={`#/writing/${post.slug}`}
-                  style={{ textDecoration: 'none', display: 'block' }}
-                >
-                  <Card>
-                    <h3>{post.title}</h3>
-                    <p>{post.dek}</p>
-                  </Card>
-                </a>
-              ))}
+        {things.length > 0 && (
+          <section className="section" aria-labelledby="things-h">
+            <div className="section-head">
+              <h2 id="things-h">What came out of it</h2>
             </div>
-          )}
-        </section>
+            <ThingList things={things} />
+          </section>
         )}
 
         <section className="section">

@@ -1,0 +1,47 @@
+/* The frame every report's own picture sits in: the drawing on one side, the question and
+   then the answer on the other. */
+
+.picture {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+  background: var(--lane);
+  color: var(--on-lane);
+  border: var(--border);
+  border-radius: var(--radius-slab);
+  padding: clamp(18px, 4vw, 48px);
+  margin: 2rem 0;
+}
+
+.picture__q { display: block; font-size: 1.3rem; font-weight: 700; line-height: 1.35; }
+.picture input[type='range'] { width: 100%; height: 44px; accent-color: var(--ink); margin: 4px 0 12px; }
+.picture h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+.picture__answer { min-height: 9.5rem; display: flex; flex-direction: column; justify-content: flex-end; }
+.picture__answer p { margin-top: 10px; font-weight: 500; }
+
+.picture__list { list-style: none; margin: 18px 0; padding: 0; }
+.picture__list li {
+  display: grid;
+  grid-template-columns: 18px minmax(5.6rem, max-content) 1fr;
+  gap: 12px;
+  align-items: center;
+  border-top: var(--border);
+  padding: 10px 0;
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity var(--dur-mid) var(--ease), transform var(--dur-mid) var(--ease);
+}
+.picture__list li.is-in { opacity: 1; transform: none; }
+.picture__list i { width: 18px; height: 18px; border: var(--border-badge); border-radius: 4px; }
+.picture__list b { font: 900 1.3rem var(--font-display); white-space: nowrap; }
+.picture__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 760px) {
+  .picture { grid-template-columns: minmax(0, 1fr); }
+  .picture__answer { min-height: 8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture__list li { transition: none; }
+}

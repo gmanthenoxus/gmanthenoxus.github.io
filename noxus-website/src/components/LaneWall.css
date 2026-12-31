@@ -2,69 +2,200 @@
   list-style: none;
   margin: 0;
   padding: 0;
+  grid-auto-flow: dense;
+  grid-auto-rows: minmax(168px, auto);
 }
 
 .lane-tile {
   background: var(--lane);
   color: var(--on-lane);
-  min-height: 158px;
-}
-
-.lane-tile--wide {
-  grid-column: span 2;
-}
-
-/* The whole tile is the target, not just the text. */
-.lane-tile__link {
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--lift-tile);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  min-height: 158px;
-  padding: 20px;
-  text-decoration: none;
-  color: inherit;
 }
 
-.lane-tile__foot {
-  display: block;
+.lane-tile.is-open {
+  position: relative;
+  z-index: 1;
+  grid-column: var(--col) / span 2;
+  grid-row: var(--row) / span 2;
+}
+
+.lane-tile--ask {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.lane-tile__h {
+  margin: 0;
+  display: flex;
+  flex: 1;
+}
+
+.lane-tile.is-open .lane-tile__h {
+  flex: none;
+}
+
+/* The whole tile is the target, not just the words. */
+.lane-tile__btn,
+.lane-tile--ask a {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+  padding: 20px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lane-tile.is-open .lane-tile__btn {
+  flex-direction: row-reverse;
+  align-items: center;
+  cursor: default;
 }
 
 .lane-tile__name {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 25px;
+  font: 900 25px/0.95 var(--font-display);
   text-transform: uppercase;
   letter-spacing: -0.03em;
-  line-height: 0.95;
   display: block;
+}
+
+.lane-tile.is-open .lane-tile__name {
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
 }
 
 .lane-tile__status {
-  opacity: 0.8;
-  font-size: 10.5px;
   display: block;
+  font-size: 10.5px;
+  margin-top: 5px;
+}
+
+.lane-tile__in {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px 18px;
+}
+
+.lane-tile__in[hidden] {
+  display: none;
+}
+
+.lane-tile__in p {
+  font-weight: 500;
+}
+
+.lane-tile__things {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.lane-tile__things a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.lane-tile__things a:hover {
+  transform: var(--nudge);
+  box-shadow: var(--lift);
+}
+
+.lane-tile__things b,
+.lane-tile__things span span {
+  display: block;
+}
+
+.lane-tile__things b {
+  font: 800 1.06rem/1.1 var(--font-display);
+}
+
+.lane-tile__things span span {
+  font-size: 0.875rem;
   margin-top: 4px;
 }
 
-/* Focus follows the lane's own text colour so it stays visible on every one of the
-   seven fills, including the two that carry paper text. */
-.lane-tile__link:focus-visible {
+.lane-tile__things svg {
+  flex: none;
+}
+
+/* What's inside lands after the tile has opened: one after another, all done in under
+   400ms. */
+.lane-tile.is-open .lane-tile__things li {
+  animation: land var(--dur-fast) var(--ease) both;
+}
+.lane-tile.is-open .lane-tile__things li:nth-child(1) { animation-delay: 90ms; }
+.lane-tile.is-open .lane-tile__things li:nth-child(2) { animation-delay: 135ms; }
+.lane-tile.is-open .lane-tile__things li:nth-child(n + 3) { animation-delay: 180ms; }
+
+@keyframes land {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+.lane-tile__now {
+  margin: 8px 0 14px;
+}
+
+.lane-tile__now dd {
+  margin: 4px 0 0;
+}
+
+.lane-tile__all {
+  margin-top: auto;
+  padding: 8px 0 2px;
+  align-self: flex-start;
+}
+
+/* Focus takes the tile's own text colour so it shows on every fill. */
+.lane-tile__btn:focus-visible,
+.lane-tile--ask a:focus-visible,
+.lane-tile__all:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: -8px;
 }
 
+.lane-tile__all:focus-visible {
+  outline-offset: 2px;
+}
+
 @media (max-width: 900px) {
-  .lane-tile--wide {
-    grid-column: span 2;
+  .lane-tile.is-open {
+    grid-column: 1 / -1;
+    grid-row: var(--row-small);
   }
 }
 
 @media (max-width: 520px) {
-  .lane-wall {
-    grid-template-columns: 1fr;
-  }
-  .lane-tile--wide {
-    grid-column: span 1;
-  }
+  .lane-wall { grid-auto-rows: minmax(132px, auto); }
+  .lane-tile__btn,
+  .lane-tile--ask a { padding: 16px; }
+  .lane-tile__in { padding: 0 16px 16px; }
+  .lane-tile__name { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lane-tile.is-open .lane-tile__things li { animation: none; }
 }

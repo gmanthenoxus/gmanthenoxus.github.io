@@ -3,7 +3,7 @@
 The single backlog. Site work, the seven "Have a go" interactions, and the project
 pipeline in one place, so there is one list to argue with rather than three.
 
-Updated 30 August 2026.
+Updated 31 December 2026: section 1 is finished, see `FINISH.md`. The rest is as it was on 30 August.
 
 > Rule this list runs on: nothing here is a promise, and nothing here gets a date until
 > it is being worked on. This file is not published to the site. The 49 Project Quest
