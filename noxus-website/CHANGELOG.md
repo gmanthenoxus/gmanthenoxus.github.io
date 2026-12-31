@@ -1,5 +1,10 @@
 # Changelog
 
+## Next
+
+- New report: Will your isekai get a second season? Guess the answer, tick what you've seen, and build a show to check its odds.
+- Report charts can show a likely range, and there is a line chart for running totals.
+
 ## 0.3.0 (31 December 2026)
 
 - Every passion says how it started and has something to play with.

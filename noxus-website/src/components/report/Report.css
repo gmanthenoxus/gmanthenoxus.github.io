@@ -151,6 +151,16 @@
 .rchart__row.is-hi .rchart__bar { fill: var(--pop); }
 .rchart__row.is-hi .rchart__value { font-size: 22px; }
 
+/* Error bar: ink with a paper edge, so it reads on the bar and on the poster. */
+.rchart__range { stroke: var(--ink); stroke-width: 3; fill: none; }
+.rchart__range--edge { stroke: var(--paper); stroke-width: 7; stroke-linecap: square; }
+
+.rchart__line, .rchart__lineedge { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.rchart__lineedge { stroke: var(--ink); stroke-width: 9; }
+.rchart__line { stroke: var(--paper); stroke-width: 4; }
+.rchart__series.is-hi .rchart__line { stroke: var(--pop); }
+.rchart__dot { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+
 /* First time on screen: each bar grows from where it starts, then its number lands. */
 .rchart__bar {
   transform-box: fill-box;

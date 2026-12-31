@@ -1,0 +1,43 @@
+/* Isekai report: the two rows of 100, the tick list and the show builder. */
+
+.hundred { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 20px; margin: 4px 0 20px; }
+.hundred__row b { display: block; margin-bottom: 8px; }
+.hundred__grid { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; }
+.hundred__grid i { aspect-ratio: 1; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--paper); }
+.hundred__grid i.is-on { background: var(--ink); }
+.hundred__row.is-hi .hundred__grid i.is-on { background: var(--lane); }
+
+.shelf__list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 8px;
+  max-height: 26rem;
+  overflow-y: auto;
+}
+.shelf__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.shelf__item input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); grid-row: 1 / span 2; }
+.shelf__name { font-weight: 700; line-height: 1.25; }
+.shelf__fate { font-size: var(--size-mono); }
+.shelf__item.is-on { background: var(--tech); }
+.shelf__item.is-yes { background: var(--lane); color: var(--on-lane); }
+.shelf__result { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin-top: 16px; }
+.shelf__result b { font-family: var(--font-display); font-weight: 900; font-size: 2.4rem; line-height: 1; }
+
+.similar__picks { display: grid; gap: 16px; }
+.similar__picks legend { font-weight: 700; }

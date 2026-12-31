@@ -226,8 +226,43 @@ export const gta6 = {
   us: { total: 729.98 },
 }
 
+export const isekaiSeasons = {
+  meta: {
+    slug: 'isekai-seasons',
+    lane: 'anime',
+    title: 'Will your isekai get a second season?',
+    dek: 'I counted 13 years of TV anime to see if isekai get left hanging more than everything else.',
+    date: '2026-12-31',
+    repo: 'https://github.com/gmanthenoxus/isekai-seasons-analysis',
+  } satisfies Analysis,
+
+  // The figures live in data/isekaiSeasons.ts, which the analysis repo writes.
+  sources: [
+    {
+      name: 'anime-offline-database, final release, July 2026',
+      url: 'https://github.com/manami-project/anime-offline-database',
+      note: 'Every show, its dates, score, tags and related shows. Open Database License.',
+    },
+    {
+      name: 'Wikipedia: Isekai',
+      url: 'https://en.wikipedia.org/wiki/Isekai',
+      note: "What counts as isekai. Each show's own page was the second check on its season dates.",
+    },
+    {
+      name: 'Anime News Network: The state of isekai anime',
+      url: 'https://www.animenewsnetwork.com/feature/2025-01-22/the-state-of-isekai-anime/.219776',
+      note: 'How many isekai get made each year, if you want that side of it.',
+    },
+    {
+      name: 'My list, code and data steps: isekai-seasons-analysis on GitHub',
+      url: 'https://github.com/gmanthenoxus/isekai-seasons-analysis',
+      note: 'Every show, every yes and no, every script.',
+    },
+  ] satisfies Source[],
+}
+
 // Newest first: Writing and the analysis index list them in this order.
-const written: Analysis[] = [gta6.meta, shiftPay.meta]
+const written: Analysis[] = [isekaiSeasons.meta, gta6.meta, shiftPay.meta]
 
 /** What the site lists. Parked reports are left out. */
 export const analyses = written.filter((a) => !a.parked)
