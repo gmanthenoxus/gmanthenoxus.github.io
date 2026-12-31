@@ -5,10 +5,10 @@ import { ShiftPayReport } from './reports/ShiftPayReport'
 // shared parts in components/report. Adding one takes three things: its data in
 // data/analyses.ts, its file in ./reports, and a line here.
 
-const reports = new Map<string, () => JSX.Element>([
-  ['gta-6', Gta6Report],
-  ['shift-pay', ShiftPayReport],
-])
+const reports = new Map<string, () => JSX.Element>([['shift-pay', ShiftPayReport]])
+
+// Parked reports open while developing and are left out of the published site.
+if (import.meta.env.DEV) reports.set('gta-6', Gta6Report)
 
 export function AnalysisPage({ slug }: { slug: string }) {
   const Report = reports.get(slug)
