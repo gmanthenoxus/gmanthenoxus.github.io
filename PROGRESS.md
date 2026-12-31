@@ -225,3 +225,9 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
 
 - Noxus asked for the anime page's touch across the site. Each passion has a scene from its own story, and Writing, Analysis, About, Contact and Work have small drawings. App pages already had something to play with, so they're unchanged.
 - The 49 Project Quest shows this site with its seven passions, the part that stayed. Never a failure picture.
+
+## 31 December 2026: two new reports (0.6.0)
+
+- `#/analysis/isekai-seasons` and `#/analysis/driving-test-centres`, shipped on Moses's OK ("ship both").
+  Code and data: isekai-seasons-analysis and driving-test-centres-analysis on GitHub.
+- Not made yet: LinkedIn carousels for either.
