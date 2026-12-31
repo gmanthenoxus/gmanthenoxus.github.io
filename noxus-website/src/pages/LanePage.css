@@ -21,8 +21,21 @@
   }
 }
 
-#play {
-  scroll-margin-top: 70px;
+.lane-toy {
+  scroll-margin-top: 84px;
+}
+
+.lane-toys {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px;
+}
+
+.lane-start {
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.4;
+  max-width: 44ch;
 }
 
 /* The first section sits straight under the coloured header, which already has a line. */

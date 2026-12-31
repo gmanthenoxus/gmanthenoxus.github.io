@@ -4,6 +4,17 @@
 
 - New report: black tax. A phone with 100 people in it asks how many sent money, then shows any of 104 countries.
 
+## 0.3.0 (31 December 2026)
+
+- Every passion says how it started and has something to play with.
+- Sports: build a player and get named after what you skipped. Anime: a character sheet from ten questions. Both give you a card to keep.
+- Tech: cut your idea down to one thing. Sneakers: what each pair costs you per wear. Fitness: a ten sets of ten sheet with a rest timer.
+- The isekai check has 60 titles.
+- New post: What I built in 2026.
+- The GTA 6 report is parked and not on the site.
+- Fixed: a very long word could run off the edge of a playlist cover.
+- Removed: the card test page.
+
 ## 0.2.0 (29 December 2026)
 
 - The home wall opens in place. Tap a passion and everything that belongs to it is inside.

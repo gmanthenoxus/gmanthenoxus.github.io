@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import './LanePage.css'
-import { laneBySlug, lanes, type LaneSlug } from '../data/lanes'
+import { laneBySlug, lanes } from '../data/lanes'
 import { thingsIn } from '../data/links'
 import { Tagline } from '../ui/primitives'
 import { LaneMark } from '../ui/Icon'
@@ -9,24 +9,33 @@ import { IsekaiCheck } from '../components/IsekaiCheck'
 import { LaneNowBlock } from '../components/LaneNowBlock'
 import { GamertagMangler } from '../components/GamertagMangler'
 import { PlaylistCover } from '../components/PlaylistCover'
+import { CharacterSheet } from '../components/toys/CharacterSheet'
+import { CostPerWear } from '../components/toys/CostPerWear'
+import { PlayerCard } from '../components/toys/PlayerCard'
+import { ScopeFreezer } from '../components/toys/ScopeFreezer'
+import { TenByTen } from '../components/toys/TenByTen'
 
-// One skeleton for every passion, each in its own colour: banner, something to do, what
-// belongs to it, next passion. #/lanes/<slug>/play lands on the something to do.
+// One skeleton for every passion, each in its own colour: banner, how it started, things to
+// do, what belongs to it, next passion. #/lanes/<slug>/<toy id> lands on that toy.
 
-// Partial, not Record: only some lanes have an interaction, and the type has to say so
-// or the "is one defined?" check below is a lie that typechecks.
-const interactions: Partial<Record<LaneSlug, () => JSX.Element>> = {
-  anime: IsekaiCheck,
-  games: GamertagMangler,
-  music: PlaylistCover,
+// Keyed by the toy ids in data/lanes.ts. tests/rules.spec.ts checks neither side is missing one.
+const toys: Record<string, () => JSX.Element> = {
+  card: PlayerCard,
+  handle: GamertagMangler,
+  sheet: CharacterSheet,
+  isekai: IsekaiCheck,
+  cover: PlaylistCover,
+  freeze: ScopeFreezer,
+  gvt: TenByTen,
+  wear: CostPerWear,
 }
 
-export function LanePage({ slug, play = false }: { slug: string; play?: boolean }) {
+export function LanePage({ slug, toy }: { slug: string; toy?: string }) {
   const lane = laneBySlug(slug)
 
   useEffect(() => {
-    if (play) document.getElementById('play')?.scrollIntoView()
-  }, [play, slug])
+    if (toy) document.getElementById(`toy-${toy}`)?.scrollIntoView()
+  }, [toy, slug])
 
   if (!lane) {
     return (
@@ -45,8 +54,8 @@ export function LanePage({ slug, play = false }: { slug: string; play?: boolean 
 
   const index = lanes.findIndex((l) => l.slug === lane.slug)
   const next = lanes[(index + 1) % lanes.length]
-  const Interaction = interactions[lane.slug]
-  const things = thingsIn(lane.slug).filter((t) => t.href !== `#/lanes/${lane.slug}/play`)
+  // Toys are already on this page, so only the rest is listed as links.
+  const things = thingsIn(lane.slug).filter((t) => !t.href.startsWith('#/lanes/'))
 
   return (
     <>
@@ -66,12 +75,30 @@ export function LanePage({ slug, play = false }: { slug: string; play?: boolean 
         </div>
       </header>
       <div className="wrap">
-        {Interaction && (
-          <section className="section" id="play" aria-labelledby="play-h">
+        {lane.start && (
+          <section className="section" aria-labelledby="start-h">
+            <div className="section-head">
+              <h2 id="start-h">How it started</h2>
+            </div>
+            <p className="lane-start">{lane.start}</p>
+          </section>
+        )}
+
+        {lane.toys && (
+          <section className="section" aria-labelledby="play-h">
             <div className="section-head">
               <h2 id="play-h">Have a go</h2>
             </div>
-            <Interaction />
+            <div className="lane-toys">
+              {lane.toys.map((t) => {
+                const Toy = toys[t.id]
+                return (
+                  <div key={t.id} id={`toy-${t.id}`} className="lane-toy">
+                    <Toy />
+                  </div>
+                )
+              })}
+            </div>
           </section>
         )}
 

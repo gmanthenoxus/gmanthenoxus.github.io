@@ -186,15 +186,28 @@ export function drawText(
   return width
 }
 
+function cut(c: CanvasRenderingContext2D, word: string, maxWidth: number, tracking: number): string[] {
+  const parts = ['']
+  for (const ch of word) {
+    const last = parts.length - 1
+    if (parts[last] && measureTracked(c, parts[last] + ch, tracking) > maxWidth) parts.push(ch)
+    else parts[last] += ch
+  }
+  return parts
+}
+
 export function wrap(
   c: CanvasRenderingContext2D,
   text: string,
   maxWidth: number,
   font: string,
   tracking = 0,
+  hard = false,
 ): string[] {
   c.font = font
-  const words = text.split(/\s+/).filter(Boolean)
+  let words = text.split(/\s+/).filter(Boolean)
+  // A word wider than the card has nowhere to break, so with `hard` it is cut to fit.
+  if (hard) words = words.flatMap((w) => cut(c, w, maxWidth, tracking))
   const lines: string[] = []
   let line = ''
   for (const word of words) {
@@ -247,7 +260,7 @@ export function fitBlock(
     if (lines.length <= opts.maxLines && !tall && !wide) return { size, lines }
   }
   const tracking = (opts.trackingEm ?? 0) * opts.min
-  const lines = wrap(c, text, opts.maxWidth, opts.font(opts.min), tracking).slice(
+  const lines = wrap(c, text, opts.maxWidth, opts.font(opts.min), tracking, true).slice(
     0,
     opts.maxLines,
   )

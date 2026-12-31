@@ -38,6 +38,6 @@ To connect two pages, add one line to `pairs`. To add a report, add its data and
 
 ## Parked
 
-- Player card and anime character sheet: the drawing code works, the words in them are placeholders and have to be Moses' own.
+- Player card and anime character sheet: built on 31 December, see `FINISH.md`.
 - Links back from inside Evenweek and Dead or Injured: they live in other repos. Sporelo stays unlinked on purpose, it is its own brand.
-- GTA 6 film next to its report: once the film is out.
+- GTA 6 report: parked on 31 December, see `FINISH.md`.

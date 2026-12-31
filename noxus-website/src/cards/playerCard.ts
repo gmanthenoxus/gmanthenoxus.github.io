@@ -1,21 +1,8 @@
-// Sporelo player card. 1080 x 1350, per SCOPE-hooper.md §13.
+// Player card. 1080 x 1350.
 //
-// WHAT IS ON THE CARD AND WHAT IS NOT.
-//
-// The card carries the artefact: the name, the eight numbers, and the one figure a person
-// cannot work out for themselves. Everything that explains, qualifies or comments on the
-// build lives on the results page instead, where there is room to read it. §13 lists the
-// tell, the bag and the overall explainer as card contents; that list was written before
-// anyone had seen the card at full size, and at full size the prose crowds the thing people
-// actually share. Those three are now page content. `SporeloResult` below is the shape the
-// results page gets; `SporeloCardData` is the subset the card draws.
-//
-// The percentile line stays on the card on purpose. It is one line, it is a fact rather
-// than a comment, and it is the only figure on the card that a reader cannot reconstruct
-// from the bars, which is what makes the card worth posting twice.
-//
-// Layout is identical across every sport. Only labels and the accent change, which is
-// what makes a new sport a JSON file rather than a build.
+// The card carries the name, the eight numbers and one line of comparison. The comments on
+// the build (what the other team will do, what you do well) stay on the page: at full size
+// the prose crowded the thing people actually share.
 
 import {
   drawLines,
@@ -42,48 +29,33 @@ import {
   type LaneName,
 } from './tokens'
 
-export interface SporeloSlot {
-  /** Sport-specific label, e.g. "Finishing". Comes from the sport pack, never hardcoded. */
+export interface PlayerSlot {
   label: string
   /** 25 to 99. The floor is 25 and the card's bars are drawn against that floor, not zero. */
   value: number
 }
 
-/** What the card draws. Nothing here is optional and nothing here is commentary. */
-export interface SporeloCardData {
+export interface PlayerCardData {
   sport: string
   frame: string
   name: string
   overall: number
-  slots: SporeloSlot[]
+  slots: PlayerSlot[]
   percentile: string
-  /** Where the card points. Must be a page that exists before this ships. */
   url: string
   lane?: LaneName
 }
 
-/** What the results page gets. The card takes this too, structurally: the extra fields are
- *  simply not drawn. Keep the writing for these three, they are the best copy in the build.
- *  They just belong under the card rather than on it. */
-export interface SporeloResult extends SporeloCardData {
-  /** Carries the "a 99 is arithmetically impossible" argument. Page, under the overall. */
-  overallNote: string
-  /** What opponents will do to this build. Page, and it is the sting. */
-  tell: string
-  /** Three lines on what the build genuinely does well. Page. */
-  bag: string[]
-}
-
-export const SPORELO_W = 1080
-export const SPORELO_H = 1350
+export const PLAYER_W = 1080
+export const PLAYER_H = 1350
 
 const M = 56 // page margin
-const INNER = SPORELO_W - M * 2 // 968
+const INNER = PLAYER_W - M * 2 // 968
 
 /** Indices of the two lowest and two highest slots. Ties break on order, which matches the
  *  engine's name assembler: both read the same sorted list, so the card can never mark a
  *  different pair than the one the name was built from. */
-function ranked(slots: SporeloSlot[]) {
+function ranked(slots: PlayerSlot[]) {
   const order = slots
     .map((s, i) => ({ i, v: s.value }))
     .sort((a, b) => a.v - b.v || a.i - b.i)
@@ -93,25 +65,25 @@ function ranked(slots: SporeloSlot[]) {
   }
 }
 
-export function drawSporeloCard(data: SporeloCardData): Surface {
-  const s = makeSurface(SPORELO_W, SPORELO_H)
+export function drawPlayerCard(data: PlayerCardData): Surface {
+  const s = makeSurface(PLAYER_W, PLAYER_H)
   const { c } = s
   const lane = LANES[data.lane ?? 'sports']
 
-  rect(c, 0, 0, SPORELO_W, SPORELO_H, PAPER)
+  rect(c, 0, 0, PLAYER_W, PLAYER_H, PAPER)
 
   /* ---- header band ---- */
-  rect(c, 0, 0, SPORELO_W, 120, lane.fill)
-  rect(c, 0, 120 - BORDER, SPORELO_W, BORDER, INK)
-  drawText(c, 'SPORELO', M, 76, {
-    font: mono(34),
+  rect(c, 0, 0, PLAYER_W, 120, lane.fill)
+  rect(c, 0, 120 - BORDER, PLAYER_W, BORDER, INK)
+  drawText(c, 'PLAYER CARD', M, 76, {
+    font: mono(30),
     color: lane.on,
-    tracking: 34 * TRACK_MONO,
+    tracking: 30 * TRACK_MONO,
   })
-  drawText(c, 'PLAYER CARD', SPORELO_W - M, 76, {
-    font: mono(24),
+  drawText(c, 'NOXUS', PLAYER_W - M, 78, {
+    font: display(34),
     color: lane.on,
-    tracking: 24 * TRACK_MONO,
+    tracking: 34 * TRACK_DISPLAY,
     align: 'right',
   })
 
@@ -200,7 +172,7 @@ export function drawSporeloCard(data: SporeloCardData): Surface {
   const trackW = 404
   const barH = 32
   const tagW = 138
-  const tagX = SPORELO_W - M - tagW
+  const tagX = PLAYER_W - M - tagW
 
   data.slots.forEach((slot, i) => {
     const y = barTop + i * rowH
@@ -258,9 +230,9 @@ export function drawSporeloCard(data: SporeloCardData): Surface {
 
   /* ---- footer: percentile, mark, url ---- */
   const footH = 132
-  const footY = SPORELO_H - footH
-  rect(c, 0, footY, SPORELO_W, footH, PAPER_2)
-  rect(c, 0, footY, SPORELO_W, BORDER, INK)
+  const footY = PLAYER_H - footH
+  rect(c, 0, footY, PLAYER_W, footH, PAPER_2)
+  rect(c, 0, footY, PLAYER_W, BORDER, INK)
   const pctLines = fitBlock(c, data.percentile.toUpperCase(), {
     maxWidth: INNER - 200,
     maxLines: 2,
@@ -279,12 +251,6 @@ export function drawSporeloCard(data: SporeloCardData): Surface {
     font: mono(19),
     color: INK_SOFT,
     tracking: 19 * TRACK_MONO,
-  })
-  drawText(c, 'SPORELO', SPORELO_W - M, footY + 106, {
-    font: display(34),
-    color: INK,
-    tracking: 34 * TRACK_DISPLAY,
-    align: 'right',
   })
 
   return s

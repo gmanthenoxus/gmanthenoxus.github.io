@@ -1,4 +1,11 @@
 import { expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { prng } from '../src/cards/engine'
+import { CEILING, describe, FLOOR, FRAMES, left, randomBuild, setSlot, SLOTS, startValues } from '../src/lib/builder'
+import { add, drop, MAX_FEATURES } from '../src/lib/freeze'
+import { QUESTIONS, sheet, TROPES } from '../src/lib/sheet'
+import { clock, load } from '../src/lib/tenbyten'
+import { costPerWear, problem, ranked, unworn, wears } from '../src/lib/wear'
 import { analyses } from '../src/data/analyses'
 import { lanes } from '../src/data/lanes'
 import { goesWith, pairs, things, thingsIn } from '../src/data/links'
@@ -119,4 +126,124 @@ test('the link in the page matches the black tax analysis', () => {
   expect(link('africa')).toBeCloseTo(0.25, 2)
   expect(rankCorrelation([1], [1])).toBeNull()
   expect(rankCorrelation([1, 1], [2, 3])).toBeNull()
+})
+
+/* ---- the toys ---- */
+
+test('player card: the budget holds whatever you try to spend', () => {
+  const rand = prng(7)
+  for (const frame of FRAMES) {
+    for (let i = 0; i < 300; i++) {
+      let values = startValues()
+      for (let n = 0; n < 30; n++) values = setSlot(values, Math.floor(rand() * 8), rand() * 140 - 20, frame)
+      expect(left(values, frame)).toBeGreaterThanOrEqual(0)
+      for (const v of values) expect(v >= FLOOR && v <= CEILING).toBe(true)
+    }
+    for (let i = 0; i < 300; i++) {
+      const values = randomBuild(rand, frame)
+      expect(left(values, frame)).toBe(0)
+      expect(describe(values, frame).overall).toBeLessThanOrEqual(80)
+    }
+  }
+  expect(setSlot(startValues(), 0, NaN, FRAMES[0])[0]).toBe(FLOOR)
+})
+
+test('player card: the name comes from what you skipped', () => {
+  const wing = FRAMES[1]
+  const values = [92, 66, 61, 27, 80, 60, 26, 63]
+  const build = describe(values, wing)
+  expect(build.name).toContain('Cherry-Picking Inside Threat')
+  expect(describe(values, wing)).toEqual(build)
+  expect(describe(values.map(() => 58), wing).name).toBe('Painfully Average All-Rounder')
+  // Every pair of strengths and every pair of gaps has words.
+  for (let a = 0; a < 8; a++)
+    for (let b = a + 1; b < 8; b++) {
+      const high = SLOTS.map((_, i) => (i === a || i === b ? 90 : 40))
+      const low = SLOTS.map((_, i) => (i === a || i === b ? 25 : 70))
+      for (const v of [high, low]) expect(describe(v, wing).name).not.toContain('undefined')
+    }
+})
+
+test('character sheet: every role turns up, none takes over, the hero stays rare', () => {
+  const rand = prng(1)
+  const roles: Record<string, number> = {}
+  const names = new Set<string>()
+  const N = 10_000
+  for (let i = 0; i < N; i++) {
+    const s = sheet(QUESTIONS.map((q) => Math.floor(rand() * q.options.length)))
+    roles[s.role] = (roles[s.role] ?? 0) + 1
+    names.add(s.name)
+    if (i > 500) continue
+    expect(s.cells).toHaveLength(25)
+    expect(new Set(s.cells.map((c) => c.label)).size).toBe(25)
+    expect(s.cells[12].free).toBe(true)
+  }
+  expect(Object.keys(roles)).toHaveLength(6)
+  expect(names.size).toBe(16)
+  for (const n of Object.values(roles)) expect(n / N).toBeLessThan(0.3)
+  expect(roles.Protagonist / N).toBeGreaterThan(0.1)
+  expect(roles.Protagonist / N).toBeLessThan(0.2)
+})
+
+test('character sheet: the last question only changes the disagreement', () => {
+  const start = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  const [a, b] = [sheet([...start, 0]), sheet([...start, 3])]
+  expect(a.cells).toEqual(b.cells)
+  expect(a.role).toBe(b.role)
+  expect(a.contradiction).not.toBe(b.contradiction)
+  for (const [label] of TROPES) expect(label.length).toBeLessThanOrEqual(22)
+})
+
+test('cost per wear: same pair, more use, costs less each time', () => {
+  const pair = { id: 1, name: 'A', price: 100, months: 12, use: 'daily', condition: 'worn' } as const
+  expect(wears(pair)).toBe(208)
+  expect(costPerWear(pair)).toBeLessThan(costPerWear({ ...pair, use: 'out' }))
+  // Never more wears than days, never none.
+  expect(wears({ months: 1, use: 'daily', condition: 'dying' })).toBe(30)
+  expect(wears({ months: 600, use: 'daily', condition: 'new' })).toBe(10)
+  expect(ranked([{ ...pair, id: 2, use: 'out' }, pair]).map((p) => p.id)).toEqual([1, 2])
+  expect(unworn([pair, { ...pair, condition: 'new', price: 60 }])).toBe(60)
+  for (const [price, months] of [[0, 5], [-1, 5], [NaN, 5], [1e9, 5], [50, 0], [50, 1e6], [50, NaN]])
+    expect(problem(price, months)).not.toBeNull()
+  expect(problem(50, 5)).toBeNull()
+})
+
+test('ten by ten: 60% rounded to plates that add up', () => {
+  expect(load(100, 'kg')).toEqual({ weight: 60, bar: 20, side: [20] })
+  expect(load(225, 'lb')!.weight).toBe(135)
+  for (const unit of ['kg', 'lb'] as const)
+    for (let best = 60; best <= 500; best += 7) {
+      const { weight, bar, side } = load(best, unit)!
+      if (weight >= bar) expect(bar + 2 * side.reduce((a, b) => a + b, 0)).toBeCloseTo(weight, 5)
+      expect(Math.abs(weight - best * 0.6)).toBeLessThanOrEqual(2.5)
+    }
+  for (const bad of [0, -5, NaN, 1e9]) expect(load(bad, 'kg')).toBeNull()
+  expect(clock(65)).toBe('1:05')
+})
+
+test('scope freezer: no blanks, no repeats, twelve at most, one always left', () => {
+  let list = add([], '  Map   of courts ')
+  expect(list[0].text).toBe('Map of courts')
+  expect(add(list, 'MAP OF COURTS')).toBe(list)
+  expect(add(list, '  ')).toBe(list)
+  for (let i = 0; i < 20; i++) list = add(list, `Feature ${i} ${'x'.repeat(80)}`)
+  expect(list).toHaveLength(MAX_FEATURES)
+  for (const f of list) expect(f.text.length).toBeLessThanOrEqual(44)
+  for (const f of [...list]) list = drop(list, f.id)
+  expect(list).toHaveLength(1)
+})
+
+test('every toy has a page and a name, and only real toys are listed', () => {
+  const page = readFileSync(new URL('../src/pages/LanePage.tsx', import.meta.url), 'utf8')
+  const built = [...page.split('const toys')[1].split('}\n')[0].matchAll(/^ {2}(\w+): [A-Z]/gm)].map((m) => m[1])
+  const listed = lanes.flatMap((l) => (l.toys ?? []).map((t) => t.id))
+  expect(built.sort()).toEqual(listed.sort())
+})
+
+test('the isekai list has no repeats and real years', () => {
+  const source = readFileSync(new URL('../src/components/IsekaiCheck.tsx', import.meta.url), 'utf8')
+  const found = [...source.matchAll(/name: (['"])(.+?)\1, year: (\d{4})/g)]
+  expect(found).toHaveLength(60)
+  expect(new Set(found.map((m) => m[2])).size).toBe(60)
+  for (const m of found) expect(Number(m[3]) >= 1980 && Number(m[3]) <= 2026).toBe(true)
 })
