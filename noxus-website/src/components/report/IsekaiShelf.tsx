@@ -8,6 +8,7 @@ const fate: Record<string, string> = {
   yes: 'Came back',
   later: 'Took over 3 years',
   split: 'Second half only',
+  waiting: 'Still has time',
   no: 'Not by July 2026',
 }
 

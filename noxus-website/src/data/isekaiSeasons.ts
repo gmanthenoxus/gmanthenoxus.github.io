@@ -3,237 +3,311 @@
 export const headline = [
   {
     "group": "isekai",
-    "shows": 89.0,
-    "returned": 21.0,
-    "pct": 23.6,
-    "low": 16.0,
-    "high": 33.4
+    "shows": 158.0,
+    "returned": 28.0,
+    "pct": 20.2,
+    "low": 14.4,
+    "high": 28.0
   },
   {
     "group": "other",
-    "shows": 1160.0,
-    "returned": 163.0,
-    "pct": 14.1,
-    "low": 12.2,
-    "high": 16.2
+    "shows": 2388.0,
+    "returned": 289.0,
+    "pct": 12.5,
+    "low": 11.2,
+    "high": 13.9
   }
 ]
 
 export const level = [
   {
     "comparison": "as counted",
-    "isekai_used": 89.0,
-    "isekai_pct": 23.6,
-    "other_pct": 14.1,
-    "gap_points": 9.5,
-    "low": 0.6,
-    "high": 18.8
+    "isekai_used": 158.0,
+    "isekai_pct": 20.2,
+    "other_pct": 12.5,
+    "gap_points": 7.7,
+    "low": 0.2,
+    "high": 15.5
   },
   {
     "comparison": "same premiere years",
-    "isekai_used": 89.0,
-    "isekai_pct": 23.6,
-    "other_pct": 13.0,
-    "gap_points": 10.6,
-    "low": 1.8,
-    "high": 19.6
+    "isekai_used": 158.0,
+    "isekai_pct": 20.2,
+    "other_pct": 13.6,
+    "gap_points": 6.6,
+    "low": -0.9,
+    "high": 14.8
   },
   {
     "comparison": "same years and score",
-    "isekai_used": 89.0,
-    "isekai_pct": 23.6,
-    "other_pct": 14.9,
-    "gap_points": 8.7,
-    "low": -0.5,
-    "high": 17.4
+    "isekai_used": 158.0,
+    "isekai_pct": 20.2,
+    "other_pct": 14.0,
+    "gap_points": 6.1,
+    "low": -1.0,
+    "high": 13.8
   },
   {
     "comparison": "same years, score and length",
-    "isekai_used": 89.0,
-    "isekai_pct": 23.6,
-    "other_pct": 15.2,
-    "gap_points": 8.4,
-    "low": -0.6,
-    "high": 17.2
+    "isekai_used": 158.0,
+    "isekai_pct": 20.2,
+    "other_pct": 13.9,
+    "gap_points": 6.3,
+    "low": -0.9,
+    "high": 14.1
   }
 ]
 
 export const byScore = [
   {
     "score": "under 6.5",
-    "isekai_shows": 15.0,
-    "isekai_returned": 1.0,
-    "isekai_pct": 6.7,
-    "other_shows": 296.0,
-    "other_returned": 15.0,
-    "other_pct": 5.1,
-    "all_shows": 311.0,
-    "all_pct": 5.1,
-    "all_low": 3.2,
-    "all_high": 8.2
+    "isekai_shows": 26.0,
+    "isekai_returned": 2.0,
+    "isekai_pct": 8.0,
+    "other_shows": 607.0,
+    "other_returned": 39.0,
+    "other_pct": 6.6,
+    "all_shows": 633.0,
+    "all_pct": 6.6,
+    "all_low": 4.9,
+    "all_high": 8.9
   },
   {
     "score": "6.5 to 7",
-    "isekai_shows": 16.0,
-    "isekai_returned": 1.0,
-    "isekai_pct": 6.2,
-    "other_shows": 260.0,
-    "other_returned": 29.0,
-    "other_pct": 11.2,
-    "all_shows": 276.0,
-    "all_pct": 10.9,
-    "all_low": 7.7,
-    "all_high": 15.1
+    "isekai_shows": 44.0,
+    "isekai_returned": 3.0,
+    "isekai_pct": 7.5,
+    "other_shows": 584.0,
+    "other_returned": 51.0,
+    "other_pct": 9.0,
+    "all_shows": 628.0,
+    "all_pct": 8.9,
+    "all_low": 6.9,
+    "all_high": 11.4
   },
   {
     "score": "7 to 7.5",
-    "isekai_shows": 27.0,
-    "isekai_returned": 7.0,
+    "isekai_shows": 48.0,
+    "isekai_returned": 10.0,
     "isekai_pct": 25.9,
-    "other_shows": 314.0,
-    "other_returned": 47.0,
-    "other_pct": 15.0,
-    "all_shows": 341.0,
-    "all_pct": 15.8,
-    "all_low": 12.3,
-    "all_high": 20.1
+    "other_shows": 658.0,
+    "other_returned": 76.0,
+    "other_pct": 12.1,
+    "all_shows": 706.0,
+    "all_pct": 12.8,
+    "all_low": 10.5,
+    "all_high": 15.6
   },
   {
     "score": "7.5 to 8",
-    "isekai_shows": 20.0,
-    "isekai_returned": 5.0,
-    "isekai_pct": 25.0,
-    "other_shows": 186.0,
-    "other_returned": 42.0,
-    "other_pct": 22.6,
-    "all_shows": 206.0,
-    "all_pct": 22.8,
-    "all_low": 17.6,
-    "all_high": 29.0
+    "isekai_shows": 29.0,
+    "isekai_returned": 6.0,
+    "isekai_pct": 21.9,
+    "other_shows": 359.0,
+    "other_returned": 74.0,
+    "other_pct": 21.3,
+    "all_shows": 388.0,
+    "all_pct": 21.4,
+    "all_low": 17.5,
+    "all_high": 25.9
   },
   {
     "score": "8 or more",
     "isekai_shows": 11.0,
     "isekai_returned": 7.0,
     "isekai_pct": 63.6,
-    "other_shows": 104.0,
-    "other_returned": 30.0,
-    "other_pct": 28.8,
-    "all_shows": 115.0,
-    "all_pct": 32.2,
+    "other_shows": 177.0,
+    "other_returned": 49.0,
+    "other_pct": 28.3,
+    "all_shows": 188.0,
+    "all_pct": 30.5,
     "all_low": 24.3,
-    "all_high": 41.2
+    "all_high": 37.7
   }
 ]
 
 export const byWait = [
   {
     "seasons_after": 4.0,
-    "isekai_pct": 3.4,
-    "other_pct": 2.9
+    "isekai_pct": 4.4,
+    "other_pct": 3.6,
+    "isekai_returned": 7.0
   },
   {
     "seasons_after": 5.0,
-    "isekai_pct": 6.7,
-    "other_pct": 4.8
+    "isekai_pct": 6.4,
+    "other_pct": 5.4,
+    "isekai_returned": 10.0
   },
   {
     "seasons_after": 6.0,
-    "isekai_pct": 9.0,
-    "other_pct": 6.9
+    "isekai_pct": 7.7,
+    "other_pct": 7.1,
+    "isekai_returned": 12.0
   },
   {
     "seasons_after": 7.0,
-    "isekai_pct": 9.0,
-    "other_pct": 8.1
+    "isekai_pct": 8.4,
+    "other_pct": 7.9,
+    "isekai_returned": 13.0
   },
   {
     "seasons_after": 8.0,
-    "isekai_pct": 11.2,
-    "other_pct": 9.7
+    "isekai_pct": 10.6,
+    "other_pct": 9.5,
+    "isekai_returned": 16.0
   },
   {
     "seasons_after": 9.0,
-    "isekai_pct": 13.5,
-    "other_pct": 10.7
+    "isekai_pct": 12.1,
+    "other_pct": 10.1,
+    "isekai_returned": 18.0
   },
   {
     "seasons_after": 10.0,
-    "isekai_pct": 21.3,
-    "other_pct": 12.2
+    "isekai_pct": 17.7,
+    "other_pct": 11.2,
+    "isekai_returned": 25.0
   },
   {
     "seasons_after": 11.0,
-    "isekai_pct": 23.6,
-    "other_pct": 12.8
+    "isekai_pct": 20.2,
+    "other_pct": 11.5,
+    "isekai_returned": 28.0
   },
   {
     "seasons_after": 12.0,
-    "isekai_pct": 23.6,
-    "other_pct": 14.1
+    "isekai_pct": 20.2,
+    "other_pct": 12.5,
+    "isekai_returned": 28.0
+  }
+]
+
+export const byEra = [
+  {
+    "years": "1990 to 1999",
+    "isekai_shows": 13.0,
+    "isekai_returned": 3.0,
+    "isekai_pct": 23.1,
+    "other_shows": 283.0,
+    "other_returned": 19.0,
+    "other_pct": 6.7,
+    "all_shows": 296.0,
+    "all_pct": 7.4,
+    "all_low": 5.0,
+    "all_high": 11.1
+  },
+  {
+    "years": "2000 to 2009",
+    "isekai_shows": 16.0,
+    "isekai_returned": 1.0,
+    "isekai_pct": 6.2,
+    "other_shows": 723.0,
+    "other_returned": 82.0,
+    "other_pct": 11.3,
+    "all_shows": 739.0,
+    "all_pct": 11.2,
+    "all_low": 9.2,
+    "all_high": 13.7
+  },
+  {
+    "years": "2010 to 2018",
+    "isekai_shows": 31.0,
+    "isekai_returned": 8.0,
+    "isekai_pct": 25.8,
+    "other_shows": 767.0,
+    "other_returned": 113.0,
+    "other_pct": 14.7,
+    "all_shows": 798.0,
+    "all_pct": 15.2,
+    "all_low": 12.9,
+    "all_high": 17.8
+  },
+  {
+    "years": "2019 to spring 2025",
+    "isekai_shows": 98.0,
+    "isekai_returned": 16.0,
+    "isekai_pct": 21.7,
+    "other_shows": 615.0,
+    "other_returned": 75.0,
+    "other_pct": 14.2,
+    "all_shows": 713.0,
+    "all_pct": 15.2,
+    "all_low": 12.5,
+    "all_high": 18.3
   }
 ]
 
 export const fragile = [
   {
-    "choice": "as frozen",
+    "choice": "my rules",
+    "isekai_shows": 158.0,
+    "isekai_pct": 20.2,
+    "other_shows": 2388.0,
+    "other_pct": 12.5,
+    "gap_points": 7.7,
+    "low": 0.2,
+    "high": 15.5
+  },
+  {
+    "choice": "split seasons count as returns",
+    "isekai_shows": 158.0,
+    "isekai_pct": 23.1,
+    "other_shows": 2388.0,
+    "other_pct": 17.1,
+    "gap_points": 6.0,
+    "low": -1.2,
+    "high": 13.5
+  },
+  {
+    "choice": "game worlds are not isekai",
+    "isekai_shows": 148.0,
+    "isekai_pct": 19.2,
+    "other_shows": 2398.0,
+    "other_pct": 12.6,
+    "gap_points": 6.7,
+    "low": -0.1,
+    "high": 13.9
+  },
+  {
+    "choice": "four years instead of three",
+    "isekai_shows": 158.0,
+    "isekai_pct": 26.0,
+    "other_shows": 2388.0,
+    "other_pct": 13.8,
+    "gap_points": 12.3,
+    "low": 4.2,
+    "high": 21.0
+  },
+  {
+    "choice": "borderline titles left out",
+    "isekai_shows": 118.0,
+    "isekai_pct": 23.5,
+    "other_shows": 2373.0,
+    "other_pct": 12.4,
+    "gap_points": 11.1,
+    "low": 3.4,
+    "high": 19.8
+  },
+  {
+    "choice": "site tag instead of my list",
+    "isekai_shows": 286.0,
+    "isekai_pct": 17.6,
+    "other_shows": 2260.0,
+    "other_pct": 12.4,
+    "gap_points": 5.2,
+    "low": 0.9,
+    "high": 10.2
+  },
+  {
+    "choice": "first list, 2010 to spring 2023",
     "isekai_shows": 89.0,
     "isekai_pct": 23.6,
     "other_shows": 1160.0,
     "other_pct": 14.1,
     "gap_points": 9.5,
-    "low": 0.6,
-    "high": 18.8
-  },
-  {
-    "choice": "split seasons count as returns",
-    "isekai_shows": 89.0,
-    "isekai_pct": 27.0,
-    "other_shows": 1160.0,
-    "other_pct": 19.5,
-    "gap_points": 7.5,
-    "low": -1.4,
-    "high": 17.3
-  },
-  {
-    "choice": "game worlds are not isekai",
-    "isekai_shows": 84.0,
-    "isekai_pct": 21.4,
-    "other_shows": 1165.0,
-    "other_pct": 14.2,
-    "gap_points": 7.2,
-    "low": -2.0,
-    "high": 16.6
-  },
-  {
-    "choice": "four-year window, premieres to spring 2022",
-    "isekai_shows": 69.0,
-    "isekai_pct": 33.3,
-    "other_shows": 1066.0,
-    "other_pct": 15.9,
-    "gap_points": 17.5,
-    "low": 6.8,
-    "high": 28.2
-  },
-  {
-    "choice": "borderline titles left out",
-    "isekai_shows": 71.0,
-    "isekai_pct": 25.4,
-    "other_shows": 1152.0,
-    "other_pct": 14.1,
-    "gap_points": 11.3,
-    "low": 1.0,
-    "high": 21.8
-  },
-  {
-    "choice": "site tag instead of my list",
-    "isekai_shows": 157.0,
-    "isekai_pct": 16.6,
-    "other_shows": 1092.0,
-    "other_pct": 14.5,
-    "gap_points": 2.1,
-    "low": -3.9,
-    "high": 9.2
+    "low": 0.9,
+    "high": 17.9
   }
 ]
 
@@ -241,16 +315,23 @@ export const similar = [
   {
     "isekai": false,
     "score": "6.5 to 7",
-    "years": "2010 to 2014",
-    "shows": 76,
-    "returned": 11
+    "years": "1990 to 1999",
+    "shows": 92,
+    "returned": 5
   },
   {
     "isekai": false,
     "score": "6.5 to 7",
-    "years": "2015 to 2018",
-    "shows": 100,
-    "returned": 13
+    "years": "2000 to 2009",
+    "shows": 180,
+    "returned": 12
+  },
+  {
+    "isekai": false,
+    "score": "6.5 to 7",
+    "years": "2010 to 2018",
+    "shows": 176,
+    "returned": 24
   },
   {
     "isekai": false,
@@ -262,16 +343,23 @@ export const similar = [
   {
     "isekai": false,
     "score": "7 to 7.5",
-    "years": "2010 to 2014",
-    "shows": 127,
+    "years": "1990 to 1999",
+    "shows": 60,
+    "returned": 5
+  },
+  {
+    "isekai": false,
+    "score": "7 to 7.5",
+    "years": "2000 to 2009",
+    "shows": 218,
     "returned": 21
   },
   {
     "isekai": false,
     "score": "7 to 7.5",
-    "years": "2015 to 2018",
-    "shows": 89,
-    "returned": 11
+    "years": "2010 to 2018",
+    "shows": 216,
+    "returned": 32
   },
   {
     "isekai": false,
@@ -283,16 +371,23 @@ export const similar = [
   {
     "isekai": false,
     "score": "7.5 to 8",
-    "years": "2010 to 2014",
-    "shows": 65,
-    "returned": 17
+    "years": "1990 to 1999",
+    "shows": 26,
+    "returned": 3
   },
   {
     "isekai": false,
     "score": "7.5 to 8",
-    "years": "2015 to 2018",
-    "shows": 60,
-    "returned": 12
+    "years": "2000 to 2009",
+    "shows": 105,
+    "returned": 22
+  },
+  {
+    "isekai": false,
+    "score": "7.5 to 8",
+    "years": "2010 to 2018",
+    "shows": 125,
+    "returned": 29
   },
   {
     "isekai": false,
@@ -304,16 +399,23 @@ export const similar = [
   {
     "isekai": false,
     "score": "8 or more",
-    "years": "2010 to 2014",
-    "shows": 38,
-    "returned": 9
+    "years": "1990 to 1999",
+    "shows": 13,
+    "returned": 2
   },
   {
     "isekai": false,
     "score": "8 or more",
-    "years": "2015 to 2018",
-    "shows": 28,
-    "returned": 8
+    "years": "2000 to 2009",
+    "shows": 44,
+    "returned": 10
+  },
+  {
+    "isekai": false,
+    "score": "8 or more",
+    "years": "2010 to 2018",
+    "shows": 66,
+    "returned": 17
   },
   {
     "isekai": false,
@@ -325,16 +427,23 @@ export const similar = [
   {
     "isekai": false,
     "score": "under 6.5",
-    "years": "2010 to 2014",
-    "shows": 82,
+    "years": "1990 to 1999",
+    "shows": 90,
     "returned": 4
   },
   {
     "isekai": false,
     "score": "under 6.5",
-    "years": "2015 to 2018",
-    "shows": 102,
-    "returned": 7
+    "years": "2000 to 2009",
+    "shows": 175,
+    "returned": 17
+  },
+  {
+    "isekai": false,
+    "score": "under 6.5",
+    "years": "2010 to 2018",
+    "shows": 184,
+    "returned": 11
   },
   {
     "isekai": false,
@@ -346,16 +455,23 @@ export const similar = [
   {
     "isekai": true,
     "score": "6.5 to 7",
-    "years": "2010 to 2014",
-    "shows": 2,
+    "years": "1990 to 1999",
+    "shows": 5,
     "returned": 1
   },
   {
     "isekai": true,
     "score": "6.5 to 7",
-    "years": "2015 to 2018",
-    "shows": 2,
+    "years": "2000 to 2009",
+    "shows": 5,
     "returned": 0
+  },
+  {
+    "isekai": true,
+    "score": "6.5 to 7",
+    "years": "2010 to 2018",
+    "shows": 4,
+    "returned": 1
   },
   {
     "isekai": true,
@@ -367,15 +483,22 @@ export const similar = [
   {
     "isekai": true,
     "score": "7 to 7.5",
-    "years": "2010 to 2014",
-    "shows": 5,
-    "returned": 0
+    "years": "1990 to 1999",
+    "shows": 3,
+    "returned": 1
   },
   {
     "isekai": true,
     "score": "7 to 7.5",
-    "years": "2015 to 2018",
+    "years": "2000 to 2009",
     "shows": 3,
+    "returned": 1
+  },
+  {
+    "isekai": true,
+    "score": "7 to 7.5",
+    "years": "2010 to 2018",
+    "shows": 8,
     "returned": 2
   },
   {
@@ -388,16 +511,23 @@ export const similar = [
   {
     "isekai": true,
     "score": "7.5 to 8",
-    "years": "2010 to 2014",
-    "shows": 1,
+    "years": "1990 to 1999",
+    "shows": 4,
     "returned": 1
   },
   {
     "isekai": true,
     "score": "7.5 to 8",
-    "years": "2015 to 2018",
-    "shows": 4,
+    "years": "2000 to 2009",
+    "shows": 2,
     "returned": 0
+  },
+  {
+    "isekai": true,
+    "score": "7.5 to 8",
+    "years": "2010 to 2018",
+    "shows": 5,
+    "returned": 1
   },
   {
     "isekai": true,
@@ -409,16 +539,9 @@ export const similar = [
   {
     "isekai": true,
     "score": "8 or more",
-    "years": "2010 to 2014",
-    "shows": 2,
-    "returned": 1
-  },
-  {
-    "isekai": true,
-    "score": "8 or more",
-    "years": "2015 to 2018",
-    "shows": 5,
-    "returned": 3
+    "years": "2010 to 2018",
+    "shows": 7,
+    "returned": 4
   },
   {
     "isekai": true,
@@ -430,15 +553,22 @@ export const similar = [
   {
     "isekai": true,
     "score": "under 6.5",
-    "years": "2010 to 2014",
-    "shows": 2,
+    "years": "1990 to 1999",
+    "shows": 1,
     "returned": 0
   },
   {
     "isekai": true,
     "score": "under 6.5",
-    "years": "2015 to 2018",
-    "shows": 5,
+    "years": "2000 to 2009",
+    "shows": 6,
+    "returned": 0
+  },
+  {
+    "isekai": true,
+    "score": "under 6.5",
+    "years": "2010 to 2018",
+    "shows": 7,
     "returned": 0
   },
   {
@@ -451,6 +581,151 @@ export const similar = [
 ]
 
 export const shelf = [
+  {
+    "name": "NG Knight Lamune & 40",
+    "year": 1990,
+    "back": "later"
+  },
+  {
+    "name": "Magic Knight Rayearth",
+    "year": 1994,
+    "back": "split"
+  },
+  {
+    "name": "El-Hazard: The Wanderers",
+    "year": 1995,
+    "back": "no"
+  },
+  {
+    "name": "Fushigi Yugi",
+    "year": 1995,
+    "back": "no"
+  },
+  {
+    "name": "Jura Tripper",
+    "year": 1995,
+    "back": "no"
+  },
+  {
+    "name": "The Vision of Escaflowne",
+    "year": 1996,
+    "back": "no"
+  },
+  {
+    "name": "Those Who Hunt Elves",
+    "year": 1996,
+    "back": "yes"
+  },
+  {
+    "name": "Maze",
+    "year": 1997,
+    "back": "no"
+  },
+  {
+    "name": "Alice SOS",
+    "year": 1998,
+    "back": "no"
+  },
+  {
+    "name": "Digimon Adventure",
+    "year": 1999,
+    "back": "yes"
+  },
+  {
+    "name": "Dual! Parallel Trouble Adventure",
+    "year": 1999,
+    "back": "no"
+  },
+  {
+    "name": "Monster Rancher",
+    "year": 1999,
+    "back": "yes"
+  },
+  {
+    "name": "Now and Then, Here and There",
+    "year": 1999,
+    "back": "no"
+  },
+  {
+    "name": "Mon Colle Knights",
+    "year": 2000,
+    "back": "no"
+  },
+  {
+    "name": "Strange Dawn",
+    "year": 2000,
+    "back": "no"
+  },
+  {
+    "name": "Final Fantasy: Unlimited",
+    "year": 2001,
+    "back": "no"
+  },
+  {
+    "name": ".hack//Sign",
+    "year": 2002,
+    "back": "no"
+  },
+  {
+    "name": "Dragon Drive",
+    "year": 2002,
+    "back": "no"
+  },
+  {
+    "name": "Magical Shopping Arcade Abenobashi",
+    "year": 2002,
+    "back": "no"
+  },
+  {
+    "name": "The Twelve Kingdoms",
+    "year": 2002,
+    "back": "no"
+  },
+  {
+    "name": "Haruka: Beyond the Stream of Time",
+    "year": 2004,
+    "back": "no"
+  },
+  {
+    "name": "Kyo Kara Maoh!",
+    "year": 2004,
+    "back": "later"
+  },
+  {
+    "name": "Idaten Jump",
+    "year": 2005,
+    "back": "no"
+  },
+  {
+    "name": "Izumo: Flash of a Brave Sword",
+    "year": 2005,
+    "back": "no"
+  },
+  {
+    "name": "MÄR",
+    "year": 2005,
+    "back": "no"
+  },
+  {
+    "name": "BakéGyamon",
+    "year": 2006,
+    "back": "no"
+  },
+  {
+    "name": "The Familiar of Zero",
+    "year": 2006,
+    "back": "yes"
+  },
+  {
+    "name": "Shining Tears X Wind",
+    "year": 2007,
+    "back": "no"
+  },
+  {
+    "name": "Amatsuki",
+    "year": 2008,
+    "back": "no"
+  },
   {
     "name": "Astarotte's Toy",
     "year": 2011,
@@ -837,6 +1112,16 @@ export const shelf = [
     "back": "no"
   },
   {
+    "name": "Am I Actually the Strongest?",
+    "year": 2023,
+    "back": "waiting"
+  },
+  {
+    "name": "Butareba: The Story of a Man Turned into a Pig",
+    "year": 2023,
+    "back": "waiting"
+  },
+  {
     "name": "Campfire Cooking in Another World",
     "year": 2023,
     "back": "yes"
@@ -862,6 +1147,16 @@ export const shelf = [
     "back": "no"
   },
   {
+    "name": "I Shall Survive Using Potions!",
+    "year": 2023,
+    "back": "waiting"
+  },
+  {
+    "name": "I'm in Love with the Villainess",
+    "year": 2023,
+    "back": "waiting"
+  },
+  {
     "name": "KamiKatsu",
     "year": 2023,
     "back": "no"
@@ -870,6 +1165,16 @@ export const shelf = [
     "name": "My One-Hit Kill Sister",
     "year": 2023,
     "back": "no"
+  },
+  {
+    "name": "My Unique Skill Makes Me OP Even at Level 1",
+    "year": 2023,
+    "back": "waiting"
+  },
+  {
+    "name": "Reborn as a Vending Machine",
+    "year": 2023,
+    "back": "yes"
   },
   {
     "name": "Reincarnation of the Strongest Exorcist",
@@ -887,13 +1192,183 @@ export const shelf = [
     "back": "no"
   },
   {
+    "name": "Sweet Reincarnation",
+    "year": 2023,
+    "back": "waiting"
+  },
+  {
+    "name": "The Great Cleric",
+    "year": 2023,
+    "back": "waiting"
+  },
+  {
     "name": "The Magical Revolution",
     "year": 2023,
     "back": "no"
   },
   {
+    "name": "The Most Heretical Last Boss Queen",
+    "year": 2023,
+    "back": "yes"
+  },
+  {
     "name": "Why Raeliana Ended Up at the Duke's Mansion",
     "year": 2023,
     "back": "no"
+  },
+  {
+    "name": "A Journey Through Another World",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "Dahlia in Bloom",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "Doctor Elise",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "Failure Frame",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "Fluffy Paradise",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "I'll Become a Villainess Who Goes Down in History",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "Loner Life in Another World",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "My Instant Death Ability Is So Overpowered",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "No Longer Allowed in Another World",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "Quality Assurance in Another World",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "Re:Monster",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "Sasaki and Peeps",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "Suicide Squad Isekai",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "Tales of Wedding Rings",
+    "year": 2024,
+    "back": "yes"
+  },
+  {
+    "name": "The New Gate",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "The Weakest Tamer Began a Journey to Pick Up Trash",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "The Wrong Way to Use Healing Magic",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "Villainess Level 99",
+    "year": 2024,
+    "back": "waiting"
+  },
+  {
+    "name": "From Bureaucrat to Villainess",
+    "year": 2025,
+    "back": "waiting"
+  },
+  {
+    "name": "Headhunted to Another World",
+    "year": 2025,
+    "back": "waiting"
+  },
+  {
+    "name": "I'm a Noble on the Brink of Ruin",
+    "year": 2025,
+    "back": "waiting"
+  },
+  {
+    "name": "I'm the Evil Lord of an Intergalactic Empire!",
+    "year": 2025,
+    "back": "waiting"
+  },
+  {
+    "name": "Magic Maker",
+    "year": 2025,
+    "back": "waiting"
+  },
+  {
+    "name": "Possibly the Greatest Alchemist of All Time",
+    "year": 2025,
+    "back": "waiting"
+  },
+  {
+    "name": "Promise of Wizard",
+    "year": 2025,
+    "back": "waiting"
+  },
+  {
+    "name": "Teogonia",
+    "year": 2025,
+    "back": "waiting"
+  },
+  {
+    "name": "The Daily Life of a Middle-Aged Online Shopper in Another World",
+    "year": 2025,
+    "back": "waiting"
+  },
+  {
+    "name": "The Red Ranger Becomes an Adventurer in Another World",
+    "year": 2025,
+    "back": "waiting"
+  },
+  {
+    "name": "Welcome to Japan, Ms. Elf!",
+    "year": 2025,
+    "back": "waiting"
+  },
+  {
+    "name": "Zenshu",
+    "year": 2025,
+    "back": "waiting"
   }
 ]

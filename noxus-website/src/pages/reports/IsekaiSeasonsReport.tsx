@@ -1,5 +1,5 @@
 import { isekaiSeasons } from '../../data/analyses'
-import { byScore, byWait, fragile, headline, level, shelf } from '../../data/isekaiSeasons'
+import { byEra, byScore, byWait, fragile, headline, level, shelf } from '../../data/isekaiSeasons'
 import { BarChart, LineChart } from '../../components/report/Charts'
 import { GuessFirst } from '../../components/report/GuessFirst'
 import { HundredShows } from '../../components/report/HundredShows'
@@ -14,24 +14,28 @@ const [isekai, other] = headline
 const [counted, , , matched] = level
 const total = isekai.shows + other.shows
 const wait = (seasons: number) => byWait.find((w) => w.seasons_after === seasons)!
-const thirdYear = Math.round(((wait(12).isekai_pct - wait(8).isekai_pct) / 100) * isekai.shows)
+const thirdYear = wait(12).isekai_returned - wait(8).isekai_returned
 const choice = (name: string) => fragile.find((f) => f.choice === name)!
 const tag = choice('site tag instead of my list')
+const first = choice('first list, 2010 to spring 2023')
+const clear = fragile.filter((f) => f.low > 0).length
+const noughties = byEra.find((e) => e.years === '2000 to 2009')!
 
 const choices: [string, string][] = [
-  ['as frozen', 'My rules'],
-  ['four-year window, premieres to spring 2022', 'Wait four years'],
+  ['my rules', 'My rules'],
+  ['four years instead of three', 'Wait four years'],
   ['borderline titles left out', 'Only clear isekai'],
   ['split seasons count as returns', 'Count split seasons'],
   ['game worlds are not isekai', 'No game worlds'],
   ['site tag instead of my list', "Fan sites' tag"],
+  ['first list, 2010 to spring 2023', 'My first list'],
 ]
 
 export function IsekaiSeasonsReport() {
   const { meta, sources } = isekaiSeasons
 
   return (
-    <ReportLayout meta={meta} dataNote={`${total.toLocaleString('en-GB')} TV anime, 2010 to 2023`} wide>
+    <ReportLayout meta={meta} dataNote={`${total.toLocaleString('en-GB')} TV anime, 1990 to 2025`} wide>
       <p>
         I've watched anime every day since high school, and isekai is my genre. Someone from our world wakes up in
         another one, twelve episodes go by, and then you wait. I wanted to know if isekai get left hanging more than
@@ -64,18 +68,18 @@ export function IsekaiSeasonsReport() {
 
       <Finding n={1} title="Isekai came back more often">
         <p>
-          {isekai.returned} of {isekai.shows} isekai got a second season within three years. For other TV anime it was{' '}
-          {other.returned} of {other.shows.toLocaleString('en-GB')}. The question I started with had it the other way round.
+          {pct(isekai.pct)} of isekai got a second season within three years. For other TV anime it was {pct(other.pct)}. The
+          question I started with had it the other way round.
         </p>
         <p>
-          {isekai.shows} shows isn't many, so the gap could really be as small as {Math.round(counted.low)} point or as big
-          as {Math.round(counted.high)}.
+          That's {isekai.returned} of {isekai.shows} isekai so far, allowing for the newer ones that haven't had three years yet.
+          It's a small group, so the real gap could be almost nothing, or as big as {Math.round(counted.high)} points.
         </p>
         <BarChart
           caption="Share of first seasons that got a second within three years, isekai against other TV anime"
           rows={[
-            { label: 'Isekai', value: isekai.pct, highlight: true, range: [isekai.low, isekai.high], tip: `${isekai.returned} of ${isekai.shows} shows` },
-            { label: 'Other TV anime', value: other.pct, range: [other.low, other.high], tip: `${other.returned} of ${other.shows} shows` },
+            { label: 'Isekai', value: isekai.pct, highlight: true, range: [isekai.low, isekai.high], tip: `${isekai.returned} of ${isekai.shows} shows so far` },
+            { label: 'Other TV anime', value: other.pct, range: [other.low, other.high], tip: `${other.returned} of ${other.shows} shows so far` },
           ]}
           axis={{ min: 0, max: 50, ticks: [0, 10, 20, 30, 40, 50], format: pct }}
           valueLabel="Came back"
@@ -105,7 +109,7 @@ export function IsekaiSeasonsReport() {
             value: s.all_pct,
             highlight: s.score === '8 or more',
             range: [s.all_low, s.all_high],
-            tip: `${s.isekai_returned + s.other_returned} of ${s.all_shows} shows`,
+            tip: `${s.isekai_returned + s.other_returned} of ${s.all_shows} shows so far`,
           }))}
           axis={{ min: 0, max: 50, ticks: [0, 10, 20, 30, 40, 50], format: pct }}
           valueLabel="Came back"
@@ -150,10 +154,15 @@ export function IsekaiSeasonsReport() {
         </p>
         <p>
           Fan sites use the tag more loosely, on {tag.isekai_shows} shows. With their tag the lead drops to about{' '}
-          {Math.round(tag.gap_points)} points, which is basically nothing.
+          {Math.round(tag.gap_points)} points. Count only the clear isekai and it's{' '}
+          {Math.round(choice('borderline titles left out').gap_points)}.
+        </p>
+        <p>
+          It depends when you look, too. In the 2000s it went the other way: {noughties.isekai_returned} of{' '}
+          {noughties.isekai_shows} isekai came back, against {pct(noughties.other_pct)} of the rest.
         </p>
         <BarChart
-          caption="How many percentage points ahead isekai are, under six different sets of rules"
+          caption="How many percentage points ahead isekai are, under seven different sets of rules"
           rows={choices.map(([key, label], i) => {
             const f = choice(key)
             return {
@@ -171,8 +180,8 @@ export function IsekaiSeasonsReport() {
           note="If the thin line crosses zero, the lead could be luck."
         />
         <SoWhat>
-          Isekai were ahead every way I counted, but only three of the six are clear of luck. What I can say is that isekai
-          don't get dropped more than other anime.
+          Isekai were ahead under all {fragile.length} sets of rules, and {clear} of them are clear of luck, some only just.
+          What I can say is that isekai don't get dropped more than other anime.
         </SoWhat>
       </Finding>
 
@@ -190,7 +199,7 @@ export function IsekaiSeasonsReport() {
 
       <Method>
         <li>
-          The shows are Japanese TV anime that started between January 2010 and spring 2023, with 8 or more episodes of at
+          The shows are Japanese TV anime that started between January 1990 and spring 2025, with 8 or more episodes of at
           least 15 minutes. Only first seasons count. Remakes and follow-ups to older shows are out.
         </li>
         <li>
@@ -202,7 +211,16 @@ export function IsekaiSeasonsReport() {
           then went through the matches and fixed the wrong ones by hand. I checked all {isekai.shows} isekai against a
           second source too.
         </li>
-        <li>I set the rules and the isekai list before I worked out any results.</li>
+        <li>
+          Shows from after spring 2023 haven't had three full years yet. They count for the time they've had, then drop out
+          of the sum. It's called a Kaplan-Meier estimate, and it's why {isekai.returned} of {isekai.shows} comes out as{' '}
+          {pct(isekai.pct)}. The show builder leaves those newer shows out.
+        </li>
+        <li>
+          I set the rules before I worked out any results. My first list stopped at {first.isekai_shows} isekai, from 2010 to
+          spring 2023, and the lead was {Math.round(first.gap_points)} points. I made the list longer after seeing that, with
+          the same rules. Both are in the last chart.
+        </li>
         <li>
           The likely range is a 95% interval. For the gaps, I redrew the shows at random 1,000 times and kept the middle 95%.
         </li>

@@ -7,7 +7,7 @@ import { similar } from '../../data/isekaiSeasons'
 
 const ANY = 'Any'
 const scores = ['under 6.5', '6.5 to 7', '7 to 7.5', '7.5 to 8', '8 or more']
-const years = ['2010 to 2014', '2015 to 2018', '2019 to 2023']
+const years = ['1990 to 1999', '2000 to 2009', '2010 to 2018', '2019 to 2023']
 const kinds = ['Isekai', 'Not isekai']
 
 function Pick({ name, options, value, onPick }: { name: string; options: string[]; value: string; onPick: (v: string) => void }) {
@@ -41,7 +41,7 @@ export function SimilarShows() {
     <section className="play raised sandbox">
       <span className="play__tag mono">Play with it</span>
       <h3 className="play__title">Build a show, check its odds</h3>
-      <p className="play__lede">Pick a type, a fan score and when it started. You get every real show that fits.</p>
+      <p className="play__lede">Pick a type, a fan score and when it started. You get every real show that fits, up to spring 2023.</p>
       <div className="sandbox__grid">
         <div className="similar__picks">
           <Pick name="Type" options={kinds} value={kind} onPick={setKind} />
