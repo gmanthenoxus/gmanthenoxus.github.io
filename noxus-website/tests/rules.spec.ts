@@ -6,7 +6,8 @@ import { add, drop, MAX_FEATURES } from '../src/lib/freeze'
 import { QUESTIONS, sheet, TROPES } from '../src/lib/sheet'
 import { clock, load } from '../src/lib/tenbyten'
 import { costPerWear, problem, ranked, unworn, wears } from '../src/lib/wear'
-import { analyses } from '../src/data/analyses'
+import { median } from '../src/components/report/CountryCharts'
+import { analyses, blackTax } from '../src/data/analyses'
 import { lanes } from '../src/data/lanes'
 import { goesWith, pairs, things, thingsIn } from '../src/data/links'
 import { CODE_LENGTH, makeCode, markGuess } from '../src/lib/codebreak'
@@ -246,4 +247,16 @@ test('the isekai list has no repeats and real years', () => {
   expect(found).toHaveLength(60)
   expect(new Set(found.map((m) => m[2])).size).toBe(60)
   for (const m of found) expect(Number(m[3]) >= 1980 && Number(m[3]) <= 2026).toBe(true)
+})
+
+test('the income boxes in the black tax report match their own dots', () => {
+  blackTax.linkByIncome.forEach((link, i) => {
+    const g = countries.filter((c) => c.third === i + 1)
+    expect(g.length).toBeGreaterThan(30)
+    expect(rankCorrelation(g.map((c) => c.pension), g.map((c) => c.sent))).toBeCloseTo(link, 1)
+  })
+  const few = countries.filter((c) => c.pension < 25).map((c) => c.sent)
+  const most = countries.filter((c) => c.pension >= 75).map((c) => c.sent)
+  expect(median(few)).toBeCloseTo(blackTax.sentFewPensions, 1)
+  expect(Math.abs(median(most) - blackTax.sentMostPensions)).toBeLessThan(0.11)
 })

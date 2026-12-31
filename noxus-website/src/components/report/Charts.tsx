@@ -67,17 +67,17 @@ function useSeen(ref: React.RefObject<HTMLElement>) {
 /** Rows follow each other 40ms apart. Five rows are done in under half a second. */
 const turn = (i: number) => ({ '--turn': `${i * 40}ms` }) as CSSProperties
 
-interface Axis {
+export interface Axis {
   min: number
   max: number
   ticks: number[]
   format: (n: number) => string
 }
 
-const scale = (axis: Axis, d: Dims) => (v: number) =>
+export const scale = (axis: Axis, d: Dims) => (v: number) =>
   d.labelW + ((v - axis.min) / (axis.max - axis.min)) * (d.plotR - d.labelW)
 
-function Frame({
+export function Frame({
   rows,
   axis,
   dims,
@@ -129,7 +129,7 @@ function Frame({
   )
 }
 
-function RowLabel({ dims, y, sub, children }: { dims: Dims; y: number; sub?: string; children: ReactNode }) {
+export function RowLabel({ dims, y, sub, children }: { dims: Dims; y: number; sub?: string; children: ReactNode }) {
   return dims.stacked ? (
     <text x={dims.labelW} y={y - 14} className="rchart__label">
       {children}
@@ -147,7 +147,7 @@ function RowLabel({ dims, y, sub, children }: { dims: Dims; y: number; sub?: str
   )
 }
 
-function Tip({ x, y, text, width }: { x: number; y: number; text: string; width: number }) {
+export function Tip({ x, y, text, width }: { x: number; y: number; text: string; width: number }) {
   const w = Math.min(width - 8, Math.max(120, text.length * 7.6 + 22))
   const left = Math.min(Math.max(x - w / 2, 4), width - w - 4)
   return (

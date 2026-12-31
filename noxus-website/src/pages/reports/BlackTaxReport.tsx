@@ -1,12 +1,19 @@
 import { blackTax } from '../../data/analyses'
-import { BarChart } from '../../components/report/Charts'
+import { ScatterGroups, StripChart } from '../../components/report/CountryCharts'
 import { FamilyHours } from '../../components/report/FamilyHours'
 import { HunchTest } from '../../components/report/HunchTest'
 import { PhonePeople } from '../../components/report/PhonePeople'
+import { countries } from '../../data/blackTaxCountries'
 import { Finding, Method, ReportCta, ReportLayout, SoWhat, Sources } from '../../components/report/ReportParts'
 
 const pct = (n: number) => `${Math.round(n)}%`
-const pct1 = (n: number) => `${n.toFixed(1)}%`
+
+const incomeGroups = ['Poorest third', 'Middle third', 'Richest third']
+
+const group = (africa: boolean, few: boolean) =>
+  countries
+    .filter((c) => (c.region === 'africa') === africa && (few ? c.pension < 25 : c.pension >= 75))
+    .map((c) => ({ name: c.name, value: c.sent }))
 
 export function BlackTaxReport() {
   const d = blackTax
@@ -18,6 +25,7 @@ export function BlackTaxReport() {
         Black tax is the money you give family once you start earning. Parents, siblings, a cousin's school fees. The
         name is common in Nigeria and South Africa. The habit is a lot wider.
       </p>
+      <p>Black tax is important to me because it affects my family and things I need to do in the future.</p>
       <p>
         My hunch: where fewer older people get a pension, more people send money to family. So I lined up both numbers
         for {d.countries} countries.
@@ -28,25 +36,23 @@ export function BlackTaxReport() {
 
       <Finding n={1} title="My hunch was wrong">
         <p>
-          At first it looks right. Where under a quarter of older people get a pension, a typical country has 30% of
-          adults sending money. Where three quarters or more do, it's 22%.
+          At first it looks right. Where under a quarter of older people get a pension, a typical country has{' '}
+          {pct(d.sentFewPensions)} of adults sending money. Where three quarters or more do, it's {pct(d.sentMostPensions)}.
         </p>
         <p>
-          But countries with few pensions are mostly poorer too. Compare countries that are about as rich as each other
-          and the link all but disappears.
+          But countries with few pensions are mostly poorer too. So I split them into three equal groups by income. If I
+          was right, the dots would run downhill in every box. They don't in any of them.
         </p>
-        <BarChart
-          caption="Typical share of adults who sent money to family or friends, by how many older people in the country get a pension"
-          rowLabel="Older people with a pension"
-          rows={d.bands.map((b) => ({
-            label: b.label,
-            sub: `${b.countries} countries`,
-            value: b.sent,
-            tip: `Lowest ${pct(b.low)}, highest ${pct(b.high)}`,
+        <ScatterGroups
+          caption="Older people with a pension against adults who sent money to family or friends, in three groups of countries from poorest to richest"
+          groups={incomeGroups.map((label, i) => ({
+            label,
+            link: d.linkByIncome[i],
+            dots: countries.filter((c) => c.third === i + 1).map((c) => ({ name: c.name, x: c.pension, y: c.sent })),
           }))}
-          axis={{ min: 0, max: 40, ticks: [0, 10, 20, 30, 40], format: pct }}
-          valueLabel="Adults who sent money"
-          valueFormat={pct1}
+          xLabel="Older people who get a pension"
+          yLabel="Adults who sent money to family or friends"
+          note="Each dot is a country. A link of -1 would be a perfect downhill run, 0 is no link, 1 is a perfect uphill run."
         />
         <SoWhat>
           A pension for your parents might not stop the calls. This compares countries, not families, so it can't say why
@@ -59,23 +65,21 @@ export function BlackTaxReport() {
           In Sub-Saharan Africa, about 35% of adults in a typical country send money. That holds where few older people
           get a pension, and where most do. Everywhere else it's 16% and 20%.
         </p>
-        <BarChart
-          caption="Typical share of adults who sent money to family or friends, in Sub-Saharan Africa and everywhere else, where under a quarter and where at least three quarters of older people get a pension"
+        <StripChart
+          caption="Share of adults who sent money to family or friends in each country, in Sub-Saharan Africa and everywhere else, where under a quarter and where at least three quarters of older people get a pension"
           rowLabel="Where"
-          rows={d.places.map((p) => ({
-            label: p.label,
-            sub: p.sub,
-            value: p.sent,
-            highlight: p.highlight,
-            tip: `${p.countries} countries`,
-          }))}
-          axis={{ min: 0, max: 40, ticks: [0, 10, 20, 30, 40], format: pct }}
-          valueLabel="Adults who sent money"
-          valueFormat={pct1}
+          valueLabel="Adults who sent money to family or friends"
+          rows={[
+            { label: 'Sub-Saharan Africa', sub: 'few pensions', dots: group(true, true), highlight: true },
+            { label: 'Sub-Saharan Africa', sub: 'most get one', dots: group(true, false), highlight: true },
+            { label: 'Everywhere else', sub: 'few pensions', dots: group(false, true) },
+            { label: 'Everywhere else', sub: 'most get one', dots: group(false, false) },
+          ]}
+          axis={{ min: 0, max: 60, ticks: [0, 20, 40, 60], format: pct }}
         />
         <SoWhat>
           If you send money home, you're far from the only one. Only six African countries here have pensions for most
-          older people, so read that bar with care.
+          older people, so read that row with care.
         </SoWhat>
       </Finding>
 
@@ -130,7 +134,14 @@ export function BlackTaxReport() {
         <li>"Typical" means the median country: half are higher, half are lower.</li>
         <li>
           The link is a rank correlation, from -1 to 1, where 0 means no link. Across the 101 countries with income data
-          it's -0.16. After allowing for income it's -0.02.
+          it's -0.16. After allowing for income it's -0.02. Redrawing the list of countries at random 3,000 times keeps
+          that second number between -0.23 and 0.19 in 95% of draws. So a weak link is possible, a strong one isn't
+          likely.
+        </li>
+        <li>
+          The three income groups were added while checking the charts. Cutting the countries into halves gives -0.20 and
+          0.25, and into quarters -0.01, -0.13, 0.15 and 0.32. A straight line through the poorest third does dip a
+          little, about 7 points from no pensions to everyone having one.
         </li>
         <li>
           I checked it a second way on all 104 countries and got -0.12. Shuffling the countries at random gave a link

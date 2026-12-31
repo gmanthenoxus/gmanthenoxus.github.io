@@ -191,3 +191,19 @@ test('hours for family copes with nonsense', async ({ page }) => {
     await expect(box).not.toContainText(/NaN|Infinity/)
   }
 })
+
+test('what you type is readable when the device is set to dark', async ({ page }) => {
+  for (const at of ['/#/analysis/black-tax', '/#/analysis/shift-pay', '/#/lanes/music', '/#/lanes/games', '/#/lanes/sneakers', '/#/lanes/tech']) {
+    await page.goto(at)
+    await page.evaluate(() => (document.documentElement.style.colorScheme = 'dark'))
+    const fields = page.locator('input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea')
+    await expect(page.locator('main')).toBeVisible()
+    const bad = await fields.evaluateAll((els) => {
+      const light = (c: string) => (c.match(/[\d.]+/g) ?? []).slice(0, 3).reduce((a, n) => a + Number(n), 0) / 3
+      return els
+        .filter((el) => Math.abs(light(getComputedStyle(el).color) - light(getComputedStyle(el).backgroundColor)) < 120)
+        .map((el) => el.outerHTML.slice(0, 80))
+    })
+    expect(bad, at).toEqual([])
+  }
+})

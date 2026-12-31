@@ -22,9 +22,8 @@ formally superseded in `AGENTS.md` on 29 Aug 2026.
 
 **Waiting on Moses (26 Dec 2026)**
 
-- Black tax report, `#/analysis/black-tax`, built on a branch and not live. Needs his line on
-  why he looked at this, the public `black-tax-analysis` repo, and his OK to merge. Analysis
-  joins the nav once he picks which link it replaces or whether the cap of five moves.
+- Black tax report, `#/analysis/black-tax`: shipped 31 December 2026 on Moses's OK. Code and
+  data: github.com/gmanthenoxus/black-tax-analysis.
 
 **Done**
 
@@ -205,7 +204,11 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
 - `noxus-website/SCOPE.md` still describes July. Frozen, only Noxus changes it.
 - Waiting on Noxus: new "Right now" lines, what they'd do differently on Dead or Injured, a cut of the isekai list, a try on a real phone, and the word to ship.
 
-## 31 December 2026: black tax on the new design (draft PR 3, not merged)
+## 31 December 2026: black tax on the new design (PR 3)
+
+- Charts redone after Moses asked for standard, defensible ones: scatters by income group and
+  every country as a dot. The rule is in `docs/REPORT-STANDARD.md` under Charts.
+- Form text could turn white on cream on a dark device. Fixed for every form.
 
 - Moses parked GTA 6. New order: PR 4, then PR 3. PR 2 doesn't merge.
 - The black tax report has its own picture, a phone with 100 people in it

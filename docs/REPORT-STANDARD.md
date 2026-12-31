@@ -33,7 +33,7 @@ Things that affect me: my own work and life, business lessons from what I'm buil
 | Hours wall | One square per hour, pick a job | `HoursWall.tsx` |
 | What about you | Personal: reader's own numbers | `YourNumbers.tsx` (shift-pay specific for now) |
 | Play with it | Toy: change the rules, watch the result | `Sandbox.tsx` (shift-pay specific for now) |
-| Charts | RangeChart and BarChart, drawn on first view, hover tips, "See the numbers" table | `Charts.tsx` |
+| Charts | StripChart and ScatterGroups in `CountryCharts.tsx`. RangeChart and BarChart, drawn on first view, hover tips, "See the numbers" table | `Charts.tsx` |
 
 If a topic has no natural sandbox, ship two good interactions rather than a forced third.
 
@@ -42,6 +42,21 @@ If a topic has no natural sandbox, ship two good interactions rather than a forc
 **One picture per report, drawn from its subject** (picked by Moses, 29 December 2026). The extra hour is a clock. GTA 6 is a console and a game that colour in as the months of pay arrive. Never reuse one report's picture for another. The picture keeps its shape through the reveal: things fill or change colour, they don't fly apart. The Guess first question is asked on the picture itself, so the reader's guess moves it and the reveal happens to it. It uses the full page width. Its covers and previews show the question, never the answer.
 
 Titan tokens only. The picture may use several passion colours when each one stands for something and is labelled. Every other chart is a poster filled with the report's colour: paper bars with an ink outline, and one accent for the highlighted row only. Bars draw once, when they first come on screen. On a wide screen, findings sit beside their charts. Interactive blocks are raised cards with an anime-pink tag so they read as "touch this".
+
+## Charts
+
+Asked for by Moses, 31 December 2026: standard charts, picked for the question, that can be defended.
+
+| Question | Chart |
+| --- | --- |
+| Do two numbers move together? | Scatter, one dot per item. If something else could explain it, the same scatter once per group on the same scales (`ScatterGroups`) |
+| How do groups compare, and how spread out are they? | One dot per item with the typical one marked (`StripChart`) |
+| One amount per item, nothing hidden behind it | Bars from zero (`BarChart`) |
+| Low to high for each item | Range (`RangeChart`) |
+| A percentage | 100 people |
+| Numbers that came from different questions | No chart. A list with each question written out |
+
+Before shipping, check that each chart shows the claim in its heading. A bar of averages can't stand in for the spread, and a claim made "after allowing for" something needs a chart that allows for it. Say how many items are in each group, and put the cuts you didn't show in the method.
 
 ## Numbers
 

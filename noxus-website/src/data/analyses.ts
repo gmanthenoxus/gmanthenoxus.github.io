@@ -110,8 +110,8 @@ export const shiftPay = {
   ] satisfies GapRow[],
 }
 
-// Figures from black-tax-analysis: output/link.csv, sent-by-pension-band.csv and
-// countries.csv. The survey figures are quoted from each survey's own page or coverage.
+// Figures from black-tax-analysis: output/link.csv, link-by-income.csv,
+// sent-by-pension-band.csv and countries.csv. The survey figures are quoted from each survey's own page or coverage.
 export const blackTax = {
   meta: {
     slug: 'black-tax',
@@ -119,26 +119,18 @@ export const blackTax = {
     home: 'life',
     title: 'Black tax: who looks after your parents?',
     dek: 'Some people pay for older people through a payslip. Others pay when the phone rings. I checked whether pensions explain who sends money to family.',
-    date: '2026-12-26',
+    date: '2026-12-31',
     repo: 'https://github.com/gmanthenoxus/black-tax-analysis',
   } satisfies Analysis,
 
   countries: 104,
 
   // Typical (median) share of adults who sent money, by how many older people get a pension
-  bands: [
-    { label: 'Under 25%', countries: 36, sent: 29.5, low: 3.3, high: 55.2 },
-    { label: '25 to 49%', countries: 12, sent: 18.9, low: 10.5, high: 54.4 },
-    { label: '50 to 74%', countries: 12, sent: 16.4, low: 5.0, high: 26.2 },
-    { label: '75% or more', countries: 44, sent: 21.7, low: 7.3, high: 41.3 },
-  ],
+  sentFewPensions: 29.5, // under 25%, 36 countries
+  sentMostPensions: 21.7, // 75% or more, 44 countries
 
-  places: [
-    { label: 'Sub-Saharan Africa', sub: 'few pensions', countries: 23, sent: 35.7, highlight: true },
-    { label: 'Sub-Saharan Africa', sub: 'most get one', countries: 6, sent: 34.9, highlight: true },
-    { label: 'Everywhere else', sub: 'few pensions', countries: 13, sent: 15.9 },
-    { label: 'Everywhere else', sub: 'most get one', countries: 38, sent: 20.0 },
-  ],
+  // The link inside three equal groups by income, poorest first (output/link-by-income.csv)
+  linkByIncome: [0, 0.32, 0.17],
 
   surveys: [
     { place: 'Nigeria', share: 63, asked: 'of people with an income pay black tax, always or sometimes', by: 'PiggyVest, August 2025' },
@@ -198,7 +190,7 @@ export const gta6 = {
     lane: 'games',
     title: 'How long do you work to play GTA 6?',
     dek: 'Same console, same game, two minimum wages. I worked out what a PS5 and GTA 6 cost in hours of work in the UK and in Nigeria.',
-    date: '2026-12-26',
+    date: '2026-12-31',
     repo: 'https://github.com/gmanthenoxus/gta-6-analysis',
     // Moses, 31 Dec 2026: not his pick, so it waits here.
     parked: true,

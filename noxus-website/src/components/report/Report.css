@@ -331,6 +331,7 @@
   border: var(--border);
   border-radius: var(--radius-btn);
   padding: 8px 10px;
+  color: var(--ink);
   background: var(--paper);
   width: 100%;
   box-sizing: border-box;
@@ -480,6 +481,11 @@
 
 .hunch__verdict b { display: block; font-size: 1.2rem; line-height: 1.3; }
 .hunch__verdict span { display: block; margin-top: 4px; }
+
+.strip__dot { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; cursor: pointer; }
+.is-hi .strip__dot { fill: var(--pop); }
+.strip__mid { stroke: var(--ink); stroke-width: 5; pointer-events: none; }
+.scatter__axis { font: 700 11.5px var(--font-body); fill: currentColor; }
 
 .hunch__axis { font: 700 11.5px var(--font-body); fill: var(--ink); }
 .hunch__dot { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
