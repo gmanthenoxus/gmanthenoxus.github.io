@@ -213,3 +213,10 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
 - Moses parked GTA 6. New order: PR 4, then PR 3. PR 2 doesn't merge.
 - The black tax report has its own picture, a phone with 100 people in it
   (`src/components/report/PhonePeople.tsx`). It replaces the Guess first slider there.
+
+## 31 December 2026: phone layout of the passion tools (0.4.0)
+
+- Noxus opened the anime page on their phone: "character sheet looks terrible on phone".
+- Character sheet: six drawn characters (`src/cards/figures.ts`, shared by the quiz and the card). The card went from a 25-square grid to a picture, a name and three beats. Anything on a card has to read at about 310px wide.
+- Isekai check: twelve titles at a time, equal tiles, a wall of 60 squares. The list itself hasn't changed.
+- Court name and playing days are off the site (PR 5). A test stops them coming back.

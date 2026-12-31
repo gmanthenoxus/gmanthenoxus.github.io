@@ -39,7 +39,7 @@ export function TenByTen() {
         <div>
           <div className="toy__two">
             <label className="toy__field">
-              <span className="mono">Most you can lift once</span>
+              <span className="mono">Your best single</span>
               <input
                 type="number"
                 inputMode="decimal"
@@ -79,7 +79,7 @@ export function TenByTen() {
               </p>
             </div>
           ) : (
-            <p role="status">{best ? "That number doesn't look right." : 'Put your best single in and get your weight.'}</p>
+            <p role="status">{best ? "That number doesn't look right." : 'The most you can lift once. Put it in and get your weight.'}</p>
           )}
         </div>
 

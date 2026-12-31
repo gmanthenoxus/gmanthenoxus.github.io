@@ -77,11 +77,46 @@ test('character sheet: ten questions, back works, same answers give the same she
 test('isekai check counts what you tick', async ({ page }) => {
   await page.goto('/#/lanes/anime/isekai')
   const box = page.locator('.isekai')
+  const status = box.getByRole('status')
+  await box.getByRole('checkbox', { name: /Inuyasha/ }).check()
+  await expect(box.getByRole('button', { name: 'Earlier' })).toBeDisabled()
+  await box.getByRole('button', { name: 'Later' }).click()
   await box.getByRole('checkbox', { name: /Overlord/ }).check()
-  await box.getByRole('checkbox', { name: /KonoSuba/ }).check()
-  await expect(box.getByRole('status')).toContainText('2 of 60')
-  await box.getByRole('checkbox', { name: /Overlord/ }).uncheck()
-  await expect(box.getByRole('status')).toContainText('1 of 60')
+  await expect(status).toContainText('2 of 60')
+  // What you ticked on one page is still ticked when you come back to it.
+  await box.getByRole('button', { name: /^1983 to .*seen 1 of 12/ }).click()
+  await box.getByRole('checkbox', { name: /Inuyasha/ }).uncheck()
+  await expect(status).toContainText('1 of 60')
+  // Every title can be reached.
+  for (let page = 0; page < 5; page++) {
+    for (const b of await box.getByRole('checkbox').all()) await b.check()
+    if (page < 4) await box.getByRole('button', { name: 'Later' }).click()
+  }
+  await expect(status).toContainText('60 of 60')
+  await expect(box.getByRole('button', { name: 'Later' })).toBeDisabled()
+})
+
+test('at phone width the anime tools each fit about one screen and no words spill out', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 })
+  await page.goto('/#/lanes/anime')
+  const spills = () =>
+    page.locator('.isekai__item, .toy__options button').evaluateAll((all) =>
+      all.filter((el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent),
+    )
+  for (let i = 0; i < 5; i++) {
+    expect(await spills()).toEqual([])
+    expect((await page.locator('.isekai').boundingBox())!.height).toBeLessThan(860)
+    if (i < 4) await page.locator('.isekai').getByRole('button', { name: 'Later' }).click()
+  }
+  for (let i = 0; i < 10; i++) {
+    expect(await spills()).toEqual([])
+    expect((await page.locator('.toy').boundingBox())!.height).toBeLessThan(940)
+    // However long the question is, the shadow under it stays big enough to make out.
+    expect((await page.locator('.figure').boundingBox())!.height).toBeGreaterThan(110)
+    await page.locator('.toy__options button').last().click()
+  }
+  // The card is on screen without scrolling back up for it.
+  await expect(page.getByRole('img', { name: /Character card/ })).toBeInViewport({ ratio: 0.8 })
 })
 
 test('scope freezer: list, cut to one, undo, freeze, save the card', async ({ page }) => {
@@ -155,10 +190,10 @@ test('ten by ten: the weight, the plates, the rest and the count', async ({ page
   await page.clock.install()
   await page.goto('/#/lanes/fitness/gvt')
   const toy = page.locator('.toy')
-  await toy.getByLabel('Most you can lift once').fill('100')
+  await toy.getByLabel('Your best single').fill('100')
   await expect(toy.getByRole('status')).toContainText('60 kg')
   await expect(toy.getByRole('status')).toContainText('20 kg bar, then 20 on each side.')
-  await toy.getByLabel('Most you can lift once').fill('-5')
+  await toy.getByLabel('Your best single').fill('-5')
   await expect(toy.getByRole('status')).toHaveText("That number doesn't look right.")
   await toy.getByRole('button', { name: '60 seconds' }).click()
   await toy.getByRole('button', { name: 'Set done' }).click()

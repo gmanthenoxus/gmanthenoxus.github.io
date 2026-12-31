@@ -105,7 +105,8 @@
 
 .cover__chip {
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
+  min-height: 44px;
   font-weight: 700;
   letter-spacing: var(--track-mono);
   text-transform: uppercase;
@@ -130,15 +131,20 @@
   .cover__body {
     grid-template-columns: 1fr;
   }
+  /* The cover comes first, so you watch it change while you type. */
+  .cover__preview {
+    order: -1;
+  }
   .cover__preview canvas {
     width: 100%;
     height: auto;
-    max-width: 320px;
+    max-width: 240px;
+    margin-inline: auto;
   }
 }
 
 @media (max-width: 620px) {
   .cover {
-    padding: 22px;
+    padding: 20px;
   }
 }

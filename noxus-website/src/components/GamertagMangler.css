@@ -115,12 +115,22 @@
 
 @media (max-width: 620px) {
   .mangler {
-    padding: 22px;
+    padding: 20px;
+  }
+  .mangler__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mangler__list li {
+    display: grid;
   }
   .mangler__item {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    gap: 8px;
+    padding: 12px;
   }
-  .mangler__rule {
-    grid-column: 1 / -1;
+  .mangler__handle {
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
   }
 }
