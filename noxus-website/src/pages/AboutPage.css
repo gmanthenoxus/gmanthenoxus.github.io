@@ -12,6 +12,11 @@
   display: inline-block;
 }
 
+.process__step {
+  display: grid;
+  gap: 16px;
+}
+
 @media (max-width: 900px) {
   .process {
     grid-template-columns: repeat(2, 1fr);
@@ -21,5 +26,9 @@
 @media (max-width: 620px) {
   .process {
     grid-template-columns: 1fr;
+  }
+  .process__step {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
   }
 }

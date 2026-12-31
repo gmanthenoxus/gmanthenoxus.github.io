@@ -1,0 +1,13 @@
+.contact-top {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 34px;
+  align-items: center;
+}
+
+@media (max-width: 780px) {
+  .contact-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+}

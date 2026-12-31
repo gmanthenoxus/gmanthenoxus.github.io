@@ -16,8 +16,11 @@
    block returns to sitting under the statement. */
 @media (max-width: 900px) {
   .lane-banner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
+  }
+  .lane-banner .scene {
+    margin-top: 28px;
   }
 }
 
@@ -29,6 +32,20 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 44px;
+}
+
+.lane-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 38px;
+  align-items: center;
+}
+
+@media (max-width: 780px) {
+  .lane-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
 }
 
 .lane-start {

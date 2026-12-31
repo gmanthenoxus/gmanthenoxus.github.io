@@ -1,6 +1,8 @@
 import './AboutPage.css'
+import type { LaneSlug } from '../data/lanes'
 import { posts } from '../data/posts'
 import { Card, Tagline } from '../ui/primitives'
+import { Spot } from '../ui/Spot'
 
 // Leads with HOW I WORK, not with what I like.
 //
@@ -12,34 +14,46 @@ import { Card, Tagline } from '../ui/primitives'
 //
 // Copy drafted through the noxus-copywriter seat. Facts from ME.md only.
 
-const process = [
+const process: { artifact: string; art: string; lane: LaneSlug; title: string; body: string }[] = [
   {
     artifact: 'Scope',
+    art: 'scope',
+    lane: 'tech',
     title: 'I decide what I am building, then lock it',
     body: 'Written down before any code and not changed mid-build.',
   },
   {
     artifact: 'Plan',
+    art: 'plan',
+    lane: 'games',
     title: 'I plan the structure first',
     body: 'Data, file structure and the reason for each decision, written before the first file.',
   },
   {
     artifact: 'Parking lot',
+    art: 'parked',
+    lane: 'fitness',
     title: 'New ideas wait their turn',
     body: 'Ideas that come up mid-build are saved for later, not added.',
   },
   {
     artifact: 'Testing',
+    art: 'testing',
+    lane: 'anime',
     title: 'Something tries to break it before launch',
     body: 'Each build is checked against the scope by a review that only looks for problems.',
   },
   {
     artifact: 'Handover',
+    art: 'notes',
+    lane: 'sports',
     title: 'Every session ends with notes',
     body: 'Every session ends with notes on what changed, what I assumed and what is still open.',
   },
   {
     artifact: 'Facts file',
+    art: 'facts',
+    lane: 'tech',
     title: 'One file holds the facts',
     body: 'Each project has one file of checked facts, and only those go on this site.',
   },
@@ -93,9 +107,14 @@ export function AboutPage() {
           <div className="process">
             {process.map((step) => (
               <Card key={step.artifact}>
-                <span className="mono process__artifact">{step.artifact}</span>
-                <h3 style={{ marginTop: 8 }}>{step.title}</h3>
-                <p style={{ marginTop: 8 }}>{step.body}</p>
+                <div className="process__step">
+                  <Spot name={step.art} lane={step.lane} />
+                  <div>
+                    <span className="mono process__artifact">{step.artifact}</span>
+                    <h3 style={{ marginTop: 8 }}>{step.title}</h3>
+                    <p style={{ marginTop: 8 }}>{step.body}</p>
+                  </div>
+                </div>
               </Card>
             ))}
           </div>
