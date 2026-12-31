@@ -31,7 +31,7 @@ interface Dims {
   stacked: boolean
 }
 
-function useDims(): [React.RefObject<HTMLDivElement>, Dims] {
+export function useDims(): [React.RefObject<HTMLDivElement>, Dims] {
   const ref = useRef<HTMLDivElement>(null)
   const [w, setW] = useState(720)
   useEffect(() => {
@@ -67,17 +67,17 @@ function useSeen(ref: React.RefObject<HTMLElement>) {
 /** Rows follow each other 40ms apart. Five rows are done in under half a second. */
 const turn = (i: number) => ({ '--turn': `${i * 40}ms` }) as CSSProperties
 
-interface Axis {
+export interface Axis {
   min: number
   max: number
   ticks: number[]
   format: (n: number) => string
 }
 
-const scale = (axis: Axis, d: Dims) => (v: number) =>
+export const scale = (axis: Axis, d: Dims) => (v: number) =>
   d.labelW + ((v - axis.min) / (axis.max - axis.min)) * (d.plotR - d.labelW)
 
-function Frame({
+export function Frame({
   rows,
   axis,
   dims,
@@ -129,19 +129,25 @@ function Frame({
   )
 }
 
-function RowLabel({ dims, y, children }: { dims: Dims; y: number; children: ReactNode }) {
+export function RowLabel({ dims, y, sub, children }: { dims: Dims; y: number; sub?: string; children: ReactNode }) {
   return dims.stacked ? (
     <text x={dims.labelW} y={y - 14} className="rchart__label">
       {children}
+      {sub && <tspan className="rchart__sub">, {sub}</tspan>}
     </text>
   ) : (
-    <text x={dims.labelW - 12} y={y + 5} textAnchor="end" className="rchart__label">
+    <text x={dims.labelW - 12} y={sub ? y - 3 : y + 5} textAnchor="end" className="rchart__label">
       {children}
+      {sub && (
+        <tspan x={dims.labelW - 12} dy={17} className="rchart__sub">
+          {sub}
+        </tspan>
+      )}
     </text>
   )
 }
 
-function Tip({ x, y, text, width }: { x: number; y: number; text: string; width: number }) {
+export function Tip({ x, y, text, width }: { x: number; y: number; text: string; width: number }) {
   const w = Math.min(width - 8, Math.max(120, text.length * 7.6 + 22))
   const left = Math.min(Math.max(x - w / 2, 4), width - w - 4)
   return (
@@ -301,7 +307,11 @@ export interface BarRow {
   highlight?: boolean
   tip: string
   note?: string
+  /** A second fact under the label, for rows that need two to tell apart. */
+  sub?: string
 }
+
+const fullLabel = (r: BarRow) => (r.sub ? `${r.label}, ${r.sub}` : r.label)
 
 export function BarChart({
   rows,
@@ -339,8 +349,8 @@ export function BarChart({
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.label}>
-                <td>{r.label}</td>
+              <tr key={fullLabel(r)}>
+                <td>{fullLabel(r)}</td>
                 <td>{valueFormat(r.value)}</td>
               </tr>
             ))}
@@ -355,19 +365,19 @@ export function BarChart({
         const w = Math.abs(x(r.value) - x(0))
         return (
           <g
-            key={r.label}
+            key={fullLabel(r)}
             className={`rchart__row ${r.highlight ? 'is-hi' : ''} ${hover === i ? 'is-hover' : ''}`}
             style={turn(i)}
             tabIndex={0}
             role="img"
-            aria-label={`${r.label}. ${r.tip}`}
+            aria-label={`${fullLabel(r)}. ${r.tip}`}
             onMouseEnter={() => setHover(i)}
             onMouseLeave={() => setHover(null)}
             onFocus={() => setHover(i)}
             onBlur={() => setHover(null)}
           >
             <rect x={0} y={y - dims.rowH / 2} width={dims.w} height={dims.rowH} className="rchart__hit" />
-            <RowLabel dims={dims} y={y}>
+            <RowLabel dims={dims} y={y} sub={r.sub}>
               {r.label}
             </RowLabel>
             <rect

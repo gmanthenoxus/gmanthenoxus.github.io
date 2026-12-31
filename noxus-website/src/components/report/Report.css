@@ -45,9 +45,10 @@
   }
   .report-body--wide .finding > * { grid-column: 1; }
   .report-body--wide .finding > .rchart,
+  .report-body--wide .finding > .asked,
   .report-body--wide .finding > .hours { grid-column: 2; grid-row: 1 / span 5; width: 100%; }
   /* No picture to sit beside: the takeaway moves across instead of leaving a hole. */
-  .report-body--wide .finding:not(:has(.rchart, .hours)) > .sowhat { grid-column: 2; grid-row: 2 / span 2; align-self: start; }
+  .report-body--wide .finding:not(:has(.rchart, .asked, .hours)) > .sowhat { grid-column: 2; grid-row: 2 / span 2; align-self: start; }
 }
 
 .report-answer {
@@ -144,6 +145,7 @@
   stroke-linejoin: round;
   paint-order: stroke;
 }
+.rchart__sub { font-weight: 500; font-size: 13px; }
 .rchart__value { font: 900 18px var(--font-display); fill: currentColor; }
 .rchart__hit { fill: transparent; }
 
@@ -329,6 +331,7 @@
   border: var(--border);
   border-radius: var(--radius-btn);
   padding: 8px 10px;
+  color: var(--ink);
   background: var(--paper);
   width: 100%;
   box-sizing: border-box;
@@ -432,6 +435,64 @@
   .rchart__row.is-hi .rchart__value { font-size: 16px; }
   .rchart__poster { padding: 14px 10px 8px; }
 }
+
+/* ---- black tax ---- */
+
+.asked { list-style: none; margin: 1.4rem 0 0; padding: 0; border-top: var(--border); }
+
+.asked li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 2px 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.15);
+}
+
+.asked b { font-family: var(--font-display); font-weight: 900; font-size: 2.2rem; line-height: 1; }
+.asked span { line-height: 1.45; }
+.asked small { display: block; font-size: 0.85rem; opacity: 0.7; }
+
+.hunch__regions { border: 0; margin: 14px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hunch__regions legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
+
+.hunch__regions label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  background: var(--paper);
+  border: var(--border-badge);
+  border-radius: var(--radius-badge);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.hunch__regions input { flex: none; width: 18px; height: 18px; accent-color: var(--ink); }
+
+.hunch__verdict {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-card);
+  padding: 16px 18px;
+}
+
+.hunch__verdict b { display: block; font-size: 1.2rem; line-height: 1.3; }
+.hunch__verdict span { display: block; margin-top: 4px; }
+
+.strip__dot { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; cursor: pointer; }
+.is-hi .strip__dot { fill: var(--pop); }
+.strip__mid { stroke: var(--ink); stroke-width: 5; pointer-events: none; }
+.scatter__axis { font: 700 11.5px var(--font-body); fill: currentColor; }
+
+.hunch__axis { font: 700 11.5px var(--font-body); fill: var(--ink); }
+.hunch__dot { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.hunch__dot.is-on { fill: var(--pop); stroke-width: 2.5; }
+.hunch__dot, .hunch__regions label { cursor: pointer; }
+.play .rchart + .btn { margin-top: 16px; }
+.hunch__picked { min-height: 1.6em; font-weight: 700; margin-top: 6px; }
 
 /* Place picker in the GTA 6 report: three choices, the chosen one filled. */
 .you__places { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }

@@ -153,3 +153,57 @@ test.describe('with motion turned off', () => {
     expect(moving).toBe(0)
   })
 })
+
+test('the phone hides its answer until you guess, then shows any country', async ({ page }) => {
+  await page.goto('/#/analysis/black-tax')
+  const phone = page.locator('.picture')
+  expect(await phone.evaluate((el) => el.outerHTML)).not.toMatch(/40 in 100|40\.1/)
+  await phone.getByRole('slider').fill('20')
+  await expect(phone.locator('.is-guess')).toHaveCount(20)
+  await phone.getByRole('button', { name: /Lock it in/ }).click()
+  await expect(phone).toContainText('40 in 100 sent money', { timeout: 6000 })
+  await expect(phone).toContainText("You were 20 too low. It's nearly the same as Nigeria.")
+  await expect(phone.locator('.is-sent')).toHaveCount(40)
+  await phone.getByLabel('Try another country').selectOption('Morocco')
+  await expect(phone).toContainText(/1[23] in 100 sent money/, { timeout: 6000 })
+  await expect(phone).toContainText('23 in 100 older people there get a pension.')
+})
+
+test('the hunch test answers for the regions you pick', async ({ page }) => {
+  await page.goto('/#/analysis/black-tax')
+  const box = page.locator('.play', { hasText: 'Test the hunch' })
+  await expect(box).toContainText('Barely any link')
+  for (const r of ['Sub-Saharan Africa', 'Latin America', 'East Asia', 'Middle East', 'South Asia'])
+    await box.getByRole('checkbox', { name: r }).uncheck()
+  await expect(box).toContainText('A medium link, the opposite way')
+  await box.getByRole('checkbox', { name: /Europe/ }).uncheck()
+  await expect(box).toContainText('Too few countries to tell')
+  await noSideScroll(page)
+})
+
+test('hours for family copes with nonsense', async ({ page }) => {
+  await page.goto('/#/analysis/black-tax')
+  const box = page.locator('.play', { hasText: 'How many hours do you work for family' })
+  await expect(box).toContainText('9.2 hrs')
+  await expect(box).toContainText('7.3 hrs')
+  for (const bad of ['', '0', '-5']) {
+    await box.getByLabel(/Your hourly rate/).fill(bad)
+    await expect(box).not.toContainText(/NaN|Infinity/)
+  }
+})
+
+test('what you type is readable when the device is set to dark', async ({ page }) => {
+  for (const at of ['/#/analysis/black-tax', '/#/analysis/shift-pay', '/#/lanes/music', '/#/lanes/games', '/#/lanes/sneakers', '/#/lanes/tech']) {
+    await page.goto(at)
+    await page.evaluate(() => (document.documentElement.style.colorScheme = 'dark'))
+    const fields = page.locator('input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea')
+    await expect(page.locator('main')).toBeVisible()
+    const bad = await fields.evaluateAll((els) => {
+      const light = (c: string) => (c.match(/[\d.]+/g) ?? []).slice(0, 3).reduce((a, n) => a + Number(n), 0) / 3
+      return els
+        .filter((el) => Math.abs(light(getComputedStyle(el).color) - light(getComputedStyle(el).backgroundColor)) < 120)
+        .map((el) => el.outerHTML.slice(0, 80))
+    })
+    expect(bad, at).toEqual([])
+  }
+})
