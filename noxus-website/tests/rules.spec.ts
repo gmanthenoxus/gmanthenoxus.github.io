@@ -260,3 +260,9 @@ test('the income boxes in the black tax report match their own dots', () => {
   expect(median(few)).toBeCloseTo(blackTax.sentFewPensions, 1)
   expect(Math.abs(median(most) - blackTax.sentMostPensions)).toBeLessThan(0.11)
 })
+
+test('the passions never say where or which days Moses plays', () => {
+  const said = JSON.stringify(lanes)
+  expect(said).not.toMatch(/(mon|tues|wednes|thurs|fri|satur|sun)days?\b/i)
+  expect(said).not.toMatch(/where i play|centre/i)
+})
