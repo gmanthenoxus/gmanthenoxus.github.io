@@ -335,8 +335,34 @@ export const isekaiSeasons = {
   ] satisfies Source[],
 }
 
+export const drivingCentres = {
+  meta: {
+    slug: 'driving-test-centres',
+    lane: 'sneakers',
+    home: 'life',
+    title: 'Is it the driving test centre, or the people who use it?',
+    dek: 'Some centres pass far more people than others. I checked how much of that is down to who turns up.',
+    date: '2026-12-31',
+    repo: 'https://github.com/gmanthenoxus/driving-test-centres-analysis',
+  } satisfies Analysis,
+
+  // The figures live in data/drivingCentres.ts, which the analysis repo writes.
+  sources: [
+    {
+      name: 'DVSA: car driving test data by test centre, to March 2026',
+      url: 'https://www.gov.uk/government/statistical-data-sets/car-driving-test-data-by-test-centre',
+      note: 'Every test and pass by centre, age, sex and first attempt. Tables DRT122A, C, D and F. Open Government Licence v3.0.',
+    },
+    {
+      name: 'The code and data steps: driving-test-centres-analysis on GitHub',
+      url: 'https://github.com/gmanthenoxus/driving-test-centres-analysis',
+      note: 'Every centre, every script, every check.',
+    },
+  ] satisfies Source[],
+}
+
 // Newest first: Writing and the analysis index list them in this order.
-const written: Analysis[] = [isekaiSeasons.meta, blackTax.meta, gta6.meta, shiftPay.meta]
+const written: Analysis[] = [drivingCentres.meta, isekaiSeasons.meta, blackTax.meta, gta6.meta, shiftPay.meta]
 
 /** What the site lists. Parked reports are left out. */
 export const analyses = written.filter((a) => !a.parked)

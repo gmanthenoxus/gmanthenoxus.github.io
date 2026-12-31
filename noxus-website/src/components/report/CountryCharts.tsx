@@ -29,11 +29,13 @@ export function median(v: number[]) {
 
 /** Up and down offsets so neighbours don't hide each other. Position means nothing. */
 const LANES = [0, -9, 9, -4.5, 4.5]
+const DENSE = [0, -12, 6, -6, 12, -15, 3, -9, 9, -3, 15]
 
-export function StripChart({ rows, axis, caption, rowLabel, valueLabel }: { rows: StripRow[]; axis: Axis; caption: string; rowLabel: string; valueLabel: string }) {
+export function StripChart({ rows, axis, caption, rowLabel, valueLabel, one = 'country', many = 'countries', dense = false }: { rows: StripRow[]; axis: Axis; caption: string; rowLabel: string; valueLabel: string; one?: string; many?: string; /** hundreds of dots: smaller, spread over more lines */ dense?: boolean }) {
   const [hover, setHover] = useState<{ row: number; dot: Dot } | null>(null)
   const [ref, dims] = useDims()
   const x = scale(axis, dims)
+  const lanes = dense ? DENSE : LANES
   const mid = (i: number) => 40 + i * dims.rowH + dims.rowH / 2
   return (
     <Frame
@@ -42,13 +44,13 @@ export function StripChart({ rows, axis, caption, rowLabel, valueLabel }: { rows
       dims={dims}
       frameRef={ref}
       caption={caption}
-      note="Each dot is a country. The thick line is the typical one: half are higher, half are lower."
+      note={`Each dot is a ${one}. The thick line is the typical one: half are higher, half are lower.`}
       table={
         <table>
           <thead>
             <tr>
               <th>{rowLabel}</th>
-              <th>Countries</th>
+              <th>{many[0].toUpperCase() + many.slice(1)}</th>
               <th>Lowest</th>
               <th>Typical</th>
               <th>Highest</th>
@@ -84,7 +86,7 @@ export function StripChart({ rows, axis, caption, rowLabel, valueLabel }: { rows
             key={r.label + r.sub}
             className={`rchart__row ${r.highlight ? 'is-hi' : ''}`}
             role="img"
-            aria-label={`${r.label}, ${r.sub}. ${r.dots.length} countries, typical ${pct(m)}`}
+            aria-label={`${r.label}, ${r.sub}. ${r.dots.length} ${many}, typical ${pct(m)}`}
           >
             <RowLabel dims={dims} y={y} sub={r.sub}>
               {r.label}
@@ -95,15 +97,15 @@ export function StripChart({ rows, axis, caption, rowLabel, valueLabel }: { rows
                 <circle
                   key={d.name}
                   cx={x(d.value)}
-                  cy={y + dims.drop + LANES[n % LANES.length]}
-                  r={5}
+                  cy={y + dims.drop + lanes[n % lanes.length]}
+                  r={dense ? 3.5 : 5}
                   className="strip__dot"
                   onMouseEnter={() => setHover({ row: i, dot: d })}
                   onMouseLeave={() => setHover(null)}
                   onClick={() => setHover({ row: i, dot: d })}
                 />
               ))}
-            <line x1={x(m)} x2={x(m)} y1={y + dims.drop - 18} y2={y + dims.drop + 18} className="strip__mid" />
+            <line x1={x(m)} x2={x(m)} y1={y + dims.drop - 20} y2={y + dims.drop + 20} className="strip__mid" />
             <text x={dims.plotR + 10} y={y + dims.drop + 6} className="rchart__value">
               {pct(m)}
             </text>

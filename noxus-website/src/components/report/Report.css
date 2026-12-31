@@ -519,3 +519,4 @@
 }
 .you__places input:checked + span { background: var(--lane); color: var(--on-lane); }
 .you__places input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.scatter__same { fill: currentColor; opacity: 0.14; }

@@ -18,8 +18,8 @@ export default defineConfig({
   projects: [
     { name: 'rules', testMatch: 'rules.spec.ts' },
     { name: 'parked', testMatch: 'parked.spec.ts', use: { ...devices['Pixel 7'], baseURL: 'http://localhost:4175' } },
-    { name: 'phone', testMatch: /(site|toys|isekai).spec.ts/, use: { ...devices['Pixel 7'] } },
-    { name: 'desktop', testMatch: /(site|toys|isekai).spec.ts/, use: { ...devices['Desktop Chrome'] } },
+    { name: 'phone', testMatch: /(site|toys|isekai|driving).spec.ts/, use: { ...devices['Pixel 7'] } },
+    { name: 'desktop', testMatch: /(site|toys|isekai|driving).spec.ts/, use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: [
     { command: 'npx vite preview --port 4174 --strictPort', url: 'http://localhost:4174', reuseExistingServer: false },

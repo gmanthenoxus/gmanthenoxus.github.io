@@ -1,0 +1,34 @@
+/* The road in the driving test report, and its two pickers. */
+
+.road { width: 100%; }
+.road svg { display: block; width: 100%; background: var(--paper); border: var(--border); border-radius: var(--radius-btn); }
+.road__tarmac { fill: var(--ink); }
+.road__dashes { stroke: var(--paper); stroke-width: 4; stroke-dasharray: 26 20; }
+.road__car path { stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.road .is-high { fill: var(--sports); }
+.road .is-low { fill: var(--fitness); }
+.road__car .road__glass { fill: var(--paper); }
+.road__wheel { fill: var(--ink); stroke: var(--paper); stroke-width: 4; }
+.road__label { font: 700 15px var(--font-body); fill: var(--paper); }
+.road__person { stroke: var(--ink); stroke-width: 2; }
+.road__gap { fill: none; stroke: var(--ink); stroke-width: 4; }
+.road__points { font: 900 22px var(--font-display); fill: var(--ink); }
+
+/* room between the picker and its answer */
+.centre .you__out { margin-top: 16px; }
+.centre__pick { display: grid; gap: 6px; font-weight: 700; min-width: 0; }
+.centre__pick select {
+  font: 500 1rem var(--font-body);
+  min-height: 48px;
+  width: 100%;
+  padding: 0 10px;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+}
+.centre__picks { display: grid; gap: 16px; align-content: start; }
+.centre__say { margin-top: 14px; font-weight: 700; max-width: var(--measure); }
+.swap__out { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 16px; }
+.swap__out b { font: 900 1.05rem var(--font-body); display: block; }
+.swap__out .sandbox__big { font: 900 2.2rem var(--font-display); }

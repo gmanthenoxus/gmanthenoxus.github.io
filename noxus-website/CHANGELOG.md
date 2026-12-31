@@ -2,6 +2,7 @@
 
 ## Next
 
+- New report: Is it the driving test centre, or the people who use it? Guess the answer, look up your centre, and swap the crowds of any two.
 - New report: Will your isekai get a second season? Guess the answer, tick what you've seen, and build a show to check its odds.
 - Report charts can show a likely range, and there is a line chart for running totals.
 
