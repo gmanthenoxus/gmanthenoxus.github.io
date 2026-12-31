@@ -1,0 +1,41 @@
+/* The phone in the black tax report. It keeps its shape: only the people change colour. */
+
+.phone { width: 100%; max-width: 400px; margin: 0 auto; }
+.phone svg { display: block; width: 100%; }
+
+.phone__case { fill: var(--ink); }
+.phone__screen { fill: var(--paper); }
+.phone__detail { stroke: var(--paper); stroke-width: 5; stroke-linecap: round; }
+.phone__name { font: 900 24px var(--font-display); letter-spacing: -0.02em; fill: var(--ink); }
+.phone__sub { font: 700 12px var(--font-mono); fill: var(--ink); }
+
+.phone__person { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.phone:has(.is-guess) .phone__person { cursor: pointer; }
+.phone__person.is-guess { fill: var(--status-stalled); }
+.phone__person.is-sent { fill: var(--anime); }
+
+.phone__waves { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; opacity: 0; }
+.phone.is-ringing .phone__waves { opacity: 1; }
+.phone__body { transform-box: fill-box; transform-origin: center; }
+.phone.is-ringing .phone__body { animation: phone-ring 140ms linear infinite; }
+
+@keyframes phone-ring {
+  25% { transform: rotate(-1.6deg); }
+  75% { transform: rotate(1.6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone.is-ringing .phone__body { animation: none; }
+}
+
+.phone__pick { display: grid; gap: 6px; margin: 18px 0; font-weight: 700; }
+.phone__pick select {
+  font: 500 1rem var(--font-body);
+  min-height: 48px;
+  max-width: 100%;
+  padding: 0 10px;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-btn);
+}
