@@ -2,6 +2,7 @@
 
 ## Next
 
+- The sports page no longer says where or when I play.
 - New report: black tax. A phone with 100 people in it asks how many sent money, then shows any of 104 countries.
 - Its charts show every country as a dot, so you can see the spread and not only the middle.
 - Fixed: the numbers you type into a report could turn white on cream on a device set to dark.

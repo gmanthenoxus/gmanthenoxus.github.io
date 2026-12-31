@@ -6,7 +6,7 @@ Noxus: "make sure the site is complete and we can actually start properly using 
 
 | Part | What | Words come from |
 | --- | --- | --- |
-| GTA 6 report | Parked: kept and tested, not published. Bring it back by deleting `parked: true` in `src/data/analyses.ts` | Noxus, 31 Dec |
+| GTA 6 report | Parked: kept and tested, not published. Bring it back with two changes: delete `parked: true` in `src/data/analyses.ts`, and register `gta-6` in `src/pages/AnalysisPage.tsx` without the development-only check | Noxus, 31 Dec |
 | How it started | One short origin story on each passion page | The old site's passion pages. `SCOPE.md` says to keep those stories |
 | Sports | Player card: spend a fixed budget, get named after what you starved. Basketball only | SCOPE-hooper draft, 6 Sep |
 | Anime | Character sheet: ten questions, a role, a grid of 25 beats | SCOPE-character-sheet draft, 6 Sep |

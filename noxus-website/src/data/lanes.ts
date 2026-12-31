@@ -56,8 +56,7 @@ export const lanes: Lane[] = [
     now: {
       updated: '2026-09-06',
       items: [
-        { label: 'Where I play', value: 'Arc Health and Fitness Centre' },
-        { label: 'Days', value: 'Saturday, Monday or Wednesday' },
+        // Never where or which days Moses plays: they asked for both off the site, 31 December 2026.
         { label: 'Working on', value: 'Shooting' },
       ],
     },
@@ -67,7 +66,7 @@ export const lanes: Lane[] = [
     name: 'Games',
     status: 'where the name came from',
     statement:
-      "Noxus started as my gamertag. Mondays are basketball, then games. I play for the competition and the people.",
+      "Noxus started as my gamertag. I play for the competition and the people.",
     start:
       "Before any console it was Ludo and chess with my family, and tag outside. Then my dad got me a Nintendo 64, and suddenly everything was 3D.",
     toys: [{ id: 'handle', title: 'Gamertag maker', line: 'Turn a word into a handle' }],
