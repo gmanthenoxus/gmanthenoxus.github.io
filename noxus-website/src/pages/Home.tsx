@@ -1,31 +1,20 @@
+import { useEffect } from 'react'
 import { Hero } from '../components/Hero'
 import { LaneWall } from '../components/LaneWall'
 import { LogRow } from '../components/LogRow'
 import { Ticker } from '../ui/Ticker'
-import { MetaChip, Slab, Stamp, Tagline } from '../ui/primitives'
-import { featured, now, projects, tickerItems } from '../data/projects'
+import { Stamp } from '../ui/primitives'
+import { now, projects, tickerItems } from '../data/projects'
 import { posts } from '../data/posts'
+import { nowLabel } from '../lib/fresh'
 
-// Section order is the hierarchy decision (SITE-PLAN.md) and is not a style choice:
-// ticker, hero, lanes, now, build log, featured, footer. Personality leads, and the
-// hero's secondary CTA is what keeps proof one action away.
+// Order: ticker, hero, the wall, now, build log, writing. #/lanes is the same page, scrolled
+// to the wall.
 
-const STALE_AFTER_DAYS = 42
-
-export function Home() {
-  const feature = featured()
-
-  // The Now stamp is the highest-trust element on the page, so staleness is surfaced
-  // in the console rather than left to be noticed by a visitor.
-  const ageDays = Math.floor(
-    (Date.now() - new Date(now.lastUpdated).getTime()) / 86_400_000,
-  )
-  if (ageDays > STALE_AFTER_DAYS) {
-    console.warn(
-      `Now block is ${ageDays} days old. Past ${STALE_AFTER_DAYS} it does the opposite ` +
-        'of its job. Update data/projects.ts or pull the section.',
-    )
-  }
+export function Home({ atWall = false }: { atWall?: boolean }) {
+  useEffect(() => {
+    if (atWall) document.getElementById('wall')?.scrollIntoView()
+  }, [atWall])
 
   return (
     <>
@@ -35,16 +24,16 @@ export function Home() {
       </div>
 
       <div className="wrap">
-        <section className="section" aria-labelledby="lanes-h">
+        <section className="section" id="wall" aria-labelledby="lanes-h">
           <div className="section-head">
-            <h2 id="lanes-h">Seven passions</h2>
+            <h2 id="lanes-h">What I'm into</h2>
           </div>
           <LaneWall />
         </section>
 
         <section className="section" aria-labelledby="now-h">
           <div className="section-head">
-            <h2 id="now-h">Right now</h2>
+            <h2 id="now-h">{nowLabel(now.lastUpdated)}</h2>
             <Stamp date={now.lastUpdated} />
           </div>
           {now.body.map((para, i) => (
@@ -83,42 +72,6 @@ export function Home() {
                 </a>
               ))}
             </div>
-          </section>
-        )}
-
-        {feature && (
-          <section className="section" aria-labelledby="feature-h">
-            <Slab>
-              <div className="grid-2" style={{ alignItems: 'center', gap: '30px' }}>
-                <div>
-                  <Tagline lane="tech">Featured build</Tagline>
-                  <h2 id="feature-h" style={{ marginTop: '14px' }}>
-                    {feature.name}
-                  </h2>
-                  <p
-                    style={{
-                      color: 'rgba(255,246,236,.75)',
-                      marginTop: '14px',
-                      fontSize: '1rem',
-                    }}
-                  >
-                    {feature.problem}
-                  </p>
-                  <p style={{ marginTop: '18px' }}>
-                    <a className="btn btn--primary" href={`#/builds/${feature.slug}`}>
-                      Read the case study
-                    </a>
-                  </p>
-                </div>
-                {/* Every figure here comes from the verified-facts table in the
-                    project's CONTEXT.md. Nothing unverified reaches this block. */}
-                <div className="grid-2">
-                  {feature.facts?.map((f) => (
-                    <MetaChip key={f.label} value={f.value} label={f.label} />
-                  ))}
-                </div>
-              </div>
-            </Slab>
           </section>
         )}
       </div>

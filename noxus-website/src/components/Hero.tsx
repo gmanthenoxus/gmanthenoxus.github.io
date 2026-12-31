@@ -1,5 +1,6 @@
 import './Hero.css'
 import { now } from '../data/projects'
+import { nowLabel } from '../lib/fresh'
 
 // The hierarchy decision made concrete (SITE-PLAN.md): personality first, builds as
 // receipts. The PRIMARY CTA is the participation one, the SECONDARY goes straight to
@@ -23,8 +24,8 @@ export function Hero() {
             into, like sport, games and anime, and build tools for the annoying parts.
           </p>
           <div className="hero__cta">
-            <a className="btn btn--play" href="#/lanes">
-              My passions
+            <a className="btn btn--play" href="#/builds/dead-or-injured">
+              Play something
             </a>
             <a className="btn btn--primary" href="#/builds">
               See my work
@@ -33,7 +34,7 @@ export function Hero() {
         </div>
 
         <aside className="hero__card">
-          <div className="mono hero__card-k">Right now</div>
+          <div className="mono hero__card-k">{nowLabel(now.lastUpdated)}</div>
           <p className="hero__card-body">{now.body[0]}</p>
         </aside>
       </div>

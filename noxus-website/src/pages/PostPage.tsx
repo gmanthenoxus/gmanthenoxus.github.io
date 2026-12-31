@@ -1,4 +1,5 @@
 import './PostPage.css'
+import { GoesWith } from '../components/GoesWith'
 import { postBySlug, wordCount } from '../data/posts'
 import { Stamp, Tagline } from '../ui/primitives'
 
@@ -59,12 +60,11 @@ export function PostPage({ slug }: { slug: string }) {
           })}
         </article>
 
+        <GoesWith href={`#/writing/${post.slug}`} />
+
         <section className="section">
           <a className="btn btn--primary" href="#/writing">
             More writing
-          </a>{' '}
-          <a className="btn" href={`#/lanes/${post.lane}`}>
-            More on {post.lane}
           </a>
         </section>
       </div>

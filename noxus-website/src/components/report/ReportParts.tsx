@@ -7,9 +7,22 @@ import '../../pages/PostPage.css'
 import type { ReactNode } from 'react'
 import type { Analysis, Source } from '../../data/analyses'
 import { Stamp, Tagline } from '../../ui/primitives'
+import { GoesWith } from '../GoesWith'
 
-/** Header plus reading column. `dataNote` is the short "whose data, from when" line. */
-export function ReportLayout({ meta, dataNote, children }: { meta: Analysis; dataNote: string; children: ReactNode }) {
+/** Header plus reading column. `dataNote` is the short "whose data, from when" line.
+    `wide` lets a report with its own picture use the full page: findings sit beside their
+    charts on a big screen. Reports without one keep the single column. */
+export function ReportLayout({
+  meta,
+  dataNote,
+  wide = false,
+  children,
+}: {
+  meta: Analysis
+  dataNote: string
+  wide?: boolean
+  children: ReactNode
+}) {
   return (
     <div data-lane={meta.lane}>
       <header className="post-head" data-lane={meta.lane}>
@@ -25,7 +38,8 @@ export function ReportLayout({ meta, dataNote, children }: { meta: Analysis; dat
       </header>
 
       <div className="wrap">
-        <article className="report-body">{children}</article>
+        <article className={`report-body ${wide ? 'report-body--wide' : ''}`}>{children}</article>
+        <GoesWith href={`#/analysis/${meta.slug}`} />
       </div>
     </div>
   )

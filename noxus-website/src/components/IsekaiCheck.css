@@ -65,7 +65,7 @@
 }
 
 .isekai__year {
-  opacity: 0.55;
+  opacity: 0.78;
 }
 
 .isekai__item:focus-within {
@@ -90,7 +90,7 @@
 }
 
 .isekai__result .mono {
-  opacity: 0.7;
+  opacity: 0.82;
   display: block;
   margin-top: 5px;
 }

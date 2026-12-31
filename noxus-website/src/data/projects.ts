@@ -7,6 +7,8 @@
 // from memory, and do not source it from a project's SCOPE, ARCHITECTURE or HANDOVER:
 // those are build documents carrying superseded decisions.
 
+import type { LaneSlug } from './lanes'
+
 export type Status = 'shipped' | 'building' | 'stalled'
 
 export interface TimelineStep {
@@ -34,11 +36,12 @@ export interface Project {
   /** REQUIRED for stalled entries. A stalled thing without a lesson is just a gap. */
   learned?: string
   liveUrl?: string
+  /** a phone screenshot of the live app, in public/shots */
+  shot?: { src: string; alt: string }
   /** lane this build belongs to */
-  lane: string
+  lane: LaneSlug
   /** ISO date, rendered as a visible stamp */
   lastUpdated: string
-  featured?: boolean
   /** verified figures only, straight from CONTEXT.md's verified-facts table */
   facts?: { label: string; value: string }[]
   /** one-line summary for the /builds index */
@@ -55,9 +58,9 @@ export const projects: Project[] = [
     slug: 'sporelo',
     name: 'Sporelo',
     status: 'shipped',
-    featured: true,
     lane: 'sports',
     liveUrl: 'https://gmanthenoxus.github.io/sporelo-app/',
+    shot: { src: './shots/sporelo.webp', alt: 'Sporelo scoring a game: Bibs 5, Shirts 3' },
     problem:
       'A game gets played, and thirty seconds later the only record of it is memory and argument.',
     body: [
@@ -126,8 +129,9 @@ export const projects: Project[] = [
     slug: 'evenweek',
     name: 'Evenweek',
     status: 'shipped',
-    lane: 'tech',
+    lane: 'life',
     liveUrl: 'https://gmanthenoxus.github.io/shift-planner',
+    shot: { src: './shots/evenweek.webp', alt: 'Evenweek saying 25.2 hours a week covers a 1,500 pound month' },
     problem:
       "When you work shifts, the question isn't what you earn. It's how many hours you actually need this week.",
     body: [
@@ -193,6 +197,7 @@ export const projects: Project[] = [
     status: 'shipped',
     lane: 'games',
     liveUrl: 'https://dead-or-injured.dead-or-injured.workers.dev/',
+    shot: { src: './shots/dead-or-injured.webp', alt: 'The Play screen in Dead or Injured, with solo practice and duels' },
     problem:
       'A code-breaking game I first made for my undergrad degree in 2023, rebuilt and taken online.',
     body: [
@@ -271,11 +276,7 @@ export const projects: Project[] = [
   },
 ]
 
-export const featured = () => projects.find((p) => p.featured)
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug)
-export const buildsInLane = (lane: string) =>
-  projects.filter((p) => p.lane === lane && p.status !== 'stalled')
-
 // The Now block shares the same authoring discipline as project entries.
 // If this stamp goes older than about six weeks it is doing the opposite of its
 // job, and the honest fix is to update it or pull the section.

@@ -1,4 +1,4 @@
-// The seven passions. Copy is drawn from ME.md, which is the source of truth for
+// The seven passions, plus Real life for work and money. Copy is drawn from ME.md, which is the source of truth for
 // anything about Moses himself. Project facts never live here: a lane references a
 // build by slug and the build's copy comes from data/projects.ts, which in turn is
 // sourced from each project's CONTEXT.md.
@@ -11,6 +11,7 @@ export type LaneSlug =
   | 'tech'
   | 'fitness'
   | 'sneakers'
+  | 'life'
 
 /** A snapshot of where Moses is in a lane right now. Deliberately NOT goals with
     numbers attached: "watch 50 anime this year" with a bar under it is a scoreboard,
@@ -28,13 +29,9 @@ export interface Lane {
   status: string
   /** first-person statement of what this passion actually is, from ME.md */
   statement: string
-  /** build slugs shipped in this lane */
-  builds: string[]
-  /** the lane's signature interaction, or null when nothing is built yet.
-      null renders an honest empty state rather than hiding the section. */
-  interaction: string | null
-  /** wide tile on the home wall. Exactly one lane should be featured. */
-  featured?: boolean
+  /** something to do on the lane's own page. What it is called and what it promises on the
+      wall. Left out when there is nothing to do yet. */
+  toy?: { title: string; line: string }
   now?: LaneNow
 }
 
@@ -45,9 +42,6 @@ export const lanes: Lane[] = [
     status: 'where Sporelo came from',
     statement:
       "I've played a bit of everything: football, badminton, table tennis, basketball, track and field. Basketball is the one that stuck, and it's where Sporelo came from.",
-    builds: ['sporelo'],
-    interaction: 'Multi-sport player builder',
-    featured: true,
     now: {
       updated: '2026-09-06',
       items: [
@@ -58,30 +52,12 @@ export const lanes: Lane[] = [
     },
   },
   {
-    slug: 'anime',
-    name: 'Anime',
-    status: 'daily habit',
-    statement:
-      "I've watched anime every day since high school. Isekai is my genre, and I've seen most of it.",
-    builds: [],
-    interaction: 'Anime character sheet',
-    now: {
-      updated: '2026-09-06',
-      items: [
-        { label: 'Now watching', value: 'Iron Wok Jan' },
-        { label: 'Just finished', value: 'Mushoku Tensei: Jobless Reincarnation' },
-        { label: 'Gave up on', value: 'Vinland Saga' },
-      ],
-    },
-  },
-  {
     slug: 'games',
     name: 'Games',
     status: 'where the name came from',
     statement:
       "Noxus started as my gamertag. Mondays are basketball, then games. I play for the competition and the people.",
-    builds: [],
-    interaction: 'Gamertag mangler',
+    toy: { title: 'Gamertag maker', line: 'Turn a word into a handle' },
     now: {
       updated: '2026-09-06',
       items: [
@@ -92,13 +68,28 @@ export const lanes: Lane[] = [
     },
   },
   {
+    slug: 'anime',
+    name: 'Anime',
+    status: 'daily habit',
+    statement:
+      "I've watched anime every day since high school. Isekai is my genre, and I've seen most of it.",
+    toy: { title: 'Isekai check', line: 'How much have you seen?' },
+    now: {
+      updated: '2026-09-06',
+      items: [
+        { label: 'Now watching', value: 'Iron Wok Jan' },
+        { label: 'Just finished', value: 'Mushoku Tensei: Jobless Reincarnation' },
+        { label: 'Gave up on', value: 'Vinland Saga' },
+      ],
+    },
+  },
+  {
     slug: 'music',
     name: 'Music',
     status: 'how I learn',
     statement:
       "I'm always hunting for new sounds. I learn best by listening, so there's music or a podcast on most of the day.",
-    builds: [],
-    interaction: 'Playlist cover generator',
+    toy: { title: 'Playlist cover maker', line: 'Make one and keep it' },
     now: {
       updated: '2026-09-06',
       // All three confirmed by Moses, 2026-09-06.
@@ -114,8 +105,6 @@ export const lanes: Lane[] = [
     status: 'the craft',
     statement:
       'The craft under everything else. I build web apps and tools, and I make a point of understanding every part of what I build.',
-    builds: ['evenweek'],
-    interaction: 'Scope freezer',
     // No `now` block: Moses left tech blank. It renders nothing rather than filler.
   },
   {
@@ -124,8 +113,6 @@ export const lanes: Lane[] = [
     status: 'twice a week',
     statement:
       'I train at the gym a couple of times a week.',
-    builds: [],
-    interaction: 'Olympic bodies data essay',
     now: {
       updated: '2026-09-06',
       items: [
@@ -140,9 +127,6 @@ export const lanes: Lane[] = [
     status: 'function first',
     statement:
       "I like shoes that work, look good and go with an outfit. Not a hypebeast, and my budget has the final say.",
-    builds: [],
-    // Moses parked the sneakers interaction. Null renders the honest empty state.
-    interaction: null,
     now: {
       updated: '2026-09-06',
       items: [
@@ -150,6 +134,12 @@ export const lanes: Lane[] = [
         { label: 'Next purchase', value: 'Adidas AE 2' },
       ],
     },
+  },
+  {
+    slug: 'life',
+    name: 'Real life',
+    status: 'work and money',
+    statement: 'I work security shifts, so I look into what the hours are really worth.',
   },
 ]
 

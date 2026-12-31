@@ -34,7 +34,10 @@ export interface Source {
 
 export interface Analysis {
   slug: string
+  /** the colour the report wears */
   lane: LaneSlug
+  /** the passion it is listed under, when that isn't the one it takes its colour from */
+  home?: LaneSlug
   title: string
   dek: string
   date: string // ISO
@@ -45,6 +48,7 @@ export const shiftPay = {
   meta: {
     slug: 'shift-pay',
     lane: 'tech',
+    home: 'life',
     title: 'What an extra hour is really worth',
     dek: 'Everyone says pick up more shifts. I work security, so I checked what an extra hour actually puts in your pocket.',
     date: '2026-12-10',
@@ -108,7 +112,8 @@ export const shiftPay = {
 export const blackTax = {
   meta: {
     slug: 'black-tax',
-    lane: 'tech',
+    lane: 'sports',
+    home: 'life',
     title: 'Black tax: who looks after your parents?',
     dek: 'Some people pay for older people through a payslip. Others pay when the phone rings. I checked whether pensions explain who sends money to family.',
     date: '2026-12-26',
@@ -116,9 +121,6 @@ export const blackTax = {
   } satisfies Analysis,
 
   countries: 104,
-
-  nigeria: { pension: 19.6, sent: 42.0 },
-  namibia: { pension: 100, sent: 40.1 },
 
   // Typical (median) share of adults who sent money, by how many older people get a pension
   bands: [

@@ -1,8 +1,8 @@
 import { blackTax } from '../../data/analyses'
 import { BarChart } from '../../components/report/Charts'
 import { FamilyHours } from '../../components/report/FamilyHours'
-import { GuessFirst } from '../../components/report/GuessFirst'
 import { HunchTest } from '../../components/report/HunchTest'
+import { PhonePeople } from '../../components/report/PhonePeople'
 import { Finding, Method, ReportCta, ReportLayout, SoWhat, Sources } from '../../components/report/ReportParts'
 
 const pct = (n: number) => `${Math.round(n)}%`
@@ -10,10 +10,10 @@ const pct1 = (n: number) => `${n.toFixed(1)}%`
 
 export function BlackTaxReport() {
   const d = blackTax
-  const { meta, nigeria, namibia } = d
+  const { meta } = d
 
   return (
-    <ReportLayout meta={meta} dataNote="ILO and World Bank data, 104 countries">
+    <ReportLayout meta={meta} dataNote="ILO and World Bank data, 104 countries" wide>
       <p>
         Black tax is the money you give family once you start earning. Parents, siblings, a cousin's school fees. The
         name is common in Nigeria and South Africa. The habit is a lot wider.
@@ -24,37 +24,7 @@ export function BlackTaxReport() {
       </p>
       <p>Before I show you anything, have a go.</p>
 
-      <GuessFirst
-        question={`In Nigeria, about 1 in 5 older people get a pension, and ${pct(nigeria.sent)} of adults sent money to family or friends in the country in the past year. In Namibia, official figures say every older person gets a pension. How many adults there sent money?`}
-        min={0}
-        max={100}
-        step={1}
-        start={20}
-        answer={namibia.sent}
-        format={pct}
-        verdict={(guess, answer) => {
-          const off = Math.abs(guess - Math.round(answer))
-          if (off <= 3) return 'Spot on. The pension changed very little.'
-          if (guess < answer) return `You were ${off} points too low. It's nearly the same as Nigeria.`
-          return `You were ${off} points too high. It's nearly the same as Nigeria.`
-        }}
-      >
-        <div className="steps">
-          {[
-            { label: 'Nigeria: get a pension', value: nigeria.pension, plain: true },
-            { label: 'Nigeria: sent money', value: nigeria.sent },
-            { label: 'Namibia: get a pension', value: namibia.pension, plain: true },
-            { label: 'Namibia: sent money', value: namibia.sent },
-          ].map((s) => (
-            <div className="steps__row" key={s.label}>
-              <span>{s.label}</span>
-              <span className={`steps__bar ${s.plain ? 'steps__bar--gross' : ''}`} style={{ width: `${s.value}%` }}>
-                {pct(s.value)}
-              </span>
-            </div>
-          ))}
-        </div>
-      </GuessFirst>
+      <PhonePeople asked="Namibia" known="Nigeria" />
 
       <Finding n={1} title="My hunch was wrong">
         <p>

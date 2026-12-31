@@ -8,3 +8,5 @@ ds-bundle/
 .design-sync/node_modules
 .ds-barrel.tsx
 .design-sync/ds-styles.css
+test-results
+playwright-report

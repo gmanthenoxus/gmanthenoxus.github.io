@@ -1,7 +1,7 @@
 // Play with it, black tax version: "Test the hunch". The reader chooses which parts of
 // the world count and sees whether fewer pensions goes with more family money there.
 
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { countries, type CountryRow, type RegionId } from '../../data/blackTaxCountries'
 import { rankCorrelation } from '../../lib/rank'
 import { useDims } from './Charts'
@@ -40,7 +40,6 @@ const PAD = { top: 30, right: 14, bottom: 48, left: 40 }
 const Y_MAX = 60
 
 export function HunchTest() {
-  const findId = useId()
   const [on, setOn] = useState<RegionId[]>(ALL)
   const [picked, setPicked] = useState('')
   const [ref, { w }] = useDims()
@@ -77,22 +76,15 @@ export function HunchTest() {
         </span>
       </div>
 
-      <div className="hunch__find">
-        <label htmlFor={findId}>Find a country</label>
-        <select id={findId} value={current ? picked : ''} onChange={(e) => setPicked(e.target.value)}>
-          <option value="">Choose one</option>
-          {rows.map((c) => (
-            <option key={c.name}>{c.name}</option>
-          ))}
-        </select>
-      </div>
       <p className="hunch__picked" aria-live="polite">
         {current
           ? `${current.name}: ${Math.round(current.pension)}% of older people get a pension, ${Math.round(current.sent)}% of adults sent money.`
-          : 'Or tap a dot.'}
+          : 'Tap a dot to see which country it is.'}
       </p>
 
-      <figure className="rchart" ref={ref}>
+      <figure className="rchart">
+        <div className="rchart__poster">
+        <div ref={ref}>
         <svg
           width={w}
           height={H}
@@ -132,6 +124,8 @@ export function HunchTest() {
             </g>
           ))}
         </svg>
+        </div>
+        </div>
         <details className="rchart__table">
           <summary className="mono">See the numbers</summary>
           <table>

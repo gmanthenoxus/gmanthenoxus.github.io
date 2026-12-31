@@ -1,6 +1,7 @@
 import { shiftPay } from '../../data/analyses'
-import { RangeChart, BarChart } from '../../components/report/Charts'
-import { GuessFirst } from '../../components/report/GuessFirst'
+import { RangeChart } from '../../components/report/Charts'
+import { HourClock } from '../../components/report/HourClock'
+import { HoursWall } from '../../components/report/HoursWall'
 import { Finding, Method, ReportCta, ReportLayout, SoWhat, Sources } from '../../components/report/ReportParts'
 import { YourNumbers } from '../../components/report/YourNumbers'
 import { Sandbox } from '../../components/report/Sandbox'
@@ -11,7 +12,7 @@ export function ShiftPayReport() {
   const { meta, guard: g } = d
 
   return (
-    <ReportLayout meta={meta} dataNote="ONS pay data, April 2026">
+    <ReportLayout meta={meta} dataNote="ONS pay data, April 2026" wide>
       <p>
         I work security. When money is tight, the advice is always the same: pick up more shifts. I wanted to know
         what that advice is actually worth, so I went through the government's 2026 pay survey for security guards
@@ -19,40 +20,7 @@ export function ShiftPayReport() {
       </p>
       <p>Before I show you anything, have a go.</p>
 
-      <GuessFirst
-        question={`A security guard on Universal Credit picks up one extra hour at ${gbp(g.hourly)}. How much do they actually keep?`}
-        min={0}
-        max={g.hourly}
-        step={0.01}
-        start={10}
-        answer={g.afterUC}
-        format={gbp}
-        verdict={(guess, answer) => {
-          const off = Math.abs(guess - answer)
-          if (off <= 0.5) return 'Spot on. You have either done this maths before or lived it.'
-          if (guess > answer)
-            return `You were ${gbp(off)} too generous. Tax, NI and the UC clawback take more than most people expect.`
-          return `You were ${gbp(off)} too low. Bleak instincts, but not quite that bleak.`
-        }}
-      >
-        <div className="steps">
-          {[
-            { label: 'Gross pay for the hour', value: g.hourly, gross: true },
-            { label: 'After tax and NI', value: g.afterTaxNI },
-            { label: 'After the UC clawback', value: g.afterUC },
-          ].map((s) => (
-            <div className="steps__row" key={s.label}>
-              <span>{s.label}</span>
-              <span
-                className={`steps__bar ${s.gross ? 'steps__bar--gross' : ''}`}
-                style={{ width: `${(s.value / g.hourly) * 100}%` }}
-              >
-                {gbp(s.value)}
-              </span>
-            </div>
-          ))}
-        </div>
-      </GuessFirst>
+      <HourClock hourly={g.hourly} afterTaxNI={g.afterTaxNI} afterUC={g.afterUC} />
 
       <Finding n={1} title="The floor is right there">
         <p>
@@ -69,7 +37,7 @@ export function ShiftPayReport() {
             tip: `Lowest 1 in 10 ${gbp(r.p10)}, typical ${gbp(r.median)}`,
           }))}
           axis={{ min: 12, max: 17.5, ticks: [12, 13, 14, 15, 16, 17], format: (n) => `£${n}` }}
-          reference={{ value: NLW_2026, label: `Minimum wage ${gbp(NLW_2026)}` }}
+          reference={{ value: NLW_2026, label: `Minimum wage ${gbp(NLW_2026)}`, floor: true }}
           fromLabel="Lowest-paid 1 in 10"
           toLabel="Typical"
           valueFormat={gbp}
@@ -122,22 +90,7 @@ export function ShiftPayReport() {
           The UK's typical full-time week pays £811 before tax. A guard needs about 8 more hours on top of the 41
           they already do to get there. Care and warehouse workers need 15 to 16 more.
         </p>
-        <BarChart
-          caption="Extra hours a week each job needs, at its typical rate, to match the UK's typical full-time week"
-          rows={d.gap.map((r) => ({
-            label: r.job,
-            value: r.extraHoursToMedian,
-            highlight: r.highlight,
-            tip: `${gbp(r.hourly)}/hr, ${r.weeklyHours} hrs now`,
-            note:
-              r.extraHoursToMedian < 0
-                ? `Already there, on ${Math.round(r.weeklyHours)}-hour weeks`
-                : `+${r.extraHoursToMedian} hrs`,
-          }))}
-          axis={{ min: -4, max: 22, ticks: [0, 5, 10, 15, 20], format: (n) => `${n}` }}
-          valueLabel="Extra hours a week"
-          valueFormat={(n) => `${n} hrs`}
-        />
+        <HoursWall rows={d.gap} />
         <SoWhat>
           For most of these jobs, typical pay means a 55-hour week. That's not a side quest. That's a second job.
         </SoWhat>
@@ -166,6 +119,10 @@ export function ShiftPayReport() {
         <li>
           Tax and NI use the 2026/27 rules for England, Wales and NI. The UC clawback is 55p per £1, for
           someone already earning above their work allowance. Pension and student loan are left out.
+        </li>
+        <li>
+          The clock turns money into minutes. {gbp(g.afterUC)} out of {gbp(g.hourly)} is the same share as 19 minutes
+          out of 60.
         </li>
         <li>
           ONS works out overtime medians only across people who did overtime, so overtime's share of pay uses

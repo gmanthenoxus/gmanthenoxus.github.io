@@ -1,10 +1,6 @@
 import './AboutPage.css'
-import { lanes } from '../data/lanes'
-import { projects } from '../data/projects'
 import { posts } from '../data/posts'
 import { Card, Tagline } from '../ui/primitives'
-import { Ticker } from '../ui/Ticker'
-import { LaneMark } from '../ui/Icon'
 
 // Leads with HOW I WORK, not with what I like.
 //
@@ -72,11 +68,8 @@ const stack = [
 ]
 
 export function AboutPage() {
-  const shipped = projects.filter((p) => p.status === 'shipped')
-
   return (
     <>
-      <Ticker items={['Moses Gana', 'Noxus', 'UK', 'Open to work']} lane="tech" />
       <div className="wrap">
         <section className="section" style={{ borderTop: 0 }}>
           <Tagline>About</Tagline>
@@ -128,47 +121,6 @@ export function AboutPage() {
               CV (PDF)
             </a>
           </p>
-        </section>
-
-        <section className="section" aria-labelledby="built-h">
-          <div className="section-head">
-            <h2 id="built-h">What I have built</h2>
-          </div>
-          <div className="grid-2">
-            {shipped.map((p) => (
-              <a
-                key={p.slug}
-                href={`#/builds/${p.slug}`}
-                style={{ textDecoration: 'none', display: 'block' }}
-              >
-                <Card>
-                  <h3>{p.name}</h3>
-                  <p>{p.summary}</p>
-                </Card>
-              </a>
-            ))}
-          </div>
-          <p style={{ marginTop: 18 }}>
-            <a className="btn btn--primary" href="#/builds">
-              See all my work
-            </a>
-          </p>
-        </section>
-
-        <section className="section" aria-labelledby="lanes-h">
-          <div className="section-head">
-            <h2 id="lanes-h">Where the ideas come from</h2>
-          </div>
-          <ul className="about-lanes">
-            {lanes.map((l) => (
-              <li key={l.slug}>
-                <a href={`#/lanes/${l.slug}`} data-lane={l.slug}>
-                  <LaneMark lane={l.slug} size={20} />
-                  {l.name}
-                </a>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {posts.length > 0 && (

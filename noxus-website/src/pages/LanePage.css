@@ -1,3 +1,10 @@
+.lane-head {
+  background: var(--lane);
+  color: var(--on-lane);
+  border-bottom: var(--border);
+  padding: 44px 0 48px;
+}
+
 .lane-banner {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
@@ -12,4 +19,13 @@
     grid-template-columns: 1fr;
     gap: 0;
   }
+}
+
+#play {
+  scroll-margin-top: 70px;
+}
+
+/* The first section sits straight under the coloured header, which already has a line. */
+.lane-head + .wrap > .section:first-child {
+  border-top: 0;
 }

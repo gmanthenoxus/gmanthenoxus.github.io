@@ -1,6 +1,6 @@
+import './BuildsIndex.css'
 import { projects } from '../data/projects'
 import { Badge, Stamp, Tagline } from '../ui/primitives'
-import { Ticker } from '../ui/Ticker'
 
 // The proof page. Stalled entries appear here alongside shipped ones, deliberately:
 // a builds index that only lists successes is a brochure.
@@ -8,7 +8,6 @@ import { Ticker } from '../ui/Ticker'
 export function BuildsIndex() {
   return (
     <>
-      <Ticker items={['Sporelo', 'Evenweek', 'Dead or Injured']} />
       <div className="wrap">
         <section className="section" style={{ borderTop: 0 }}>
           <Tagline>Work</Tagline>
@@ -28,12 +27,10 @@ export function BuildsIndex() {
               <li key={p.slug} style={{ marginBottom: 12 }}>
                 <a
                   href={`#/builds/${p.slug}`}
-                  className="raised card"
-                  style={{
-                    display: 'block',
-                    textDecoration: 'none',
-                  }}
+                  className="raised card work"
                 >
+                  {p.shot && <img className="work__shot" src={p.shot.src} alt="" width={780} height={1520} />}
+                  <div>
                   <div
                     style={{
                       display: 'flex',
@@ -50,6 +47,7 @@ export function BuildsIndex() {
                     </span>
                   </div>
                   <p style={{ fontWeight: 500 }}>{p.summary ?? p.problem}</p>
+                  </div>
                 </a>
               </li>
             ))}

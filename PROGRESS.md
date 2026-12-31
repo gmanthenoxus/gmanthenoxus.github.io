@@ -156,6 +156,15 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
 - Next: link the report from Writing (not done: WritingIndex has uncommitted edits from another session), LinkedIn carousel.
 - 10 Dec: Writing page now lists Analysis first (card in the report's lane colour), then Build notes. Page heading is "Notes and numbers". Analysis still not in the nav (SITE-PLAN: three pieces first).
 
+## 26 December 2026: visit counter
+
+- GoatCounter counts every page, including hash routes and the `?from=` part of a link.
+  Code: `noxus-website/src/lib/visits.ts`.
+- The site code is `thisisnoxus`, in `GOATCOUNTER_CODE` in that file. Emptying it turns
+  counting off and hides the line on `/contact`.
+- Next: after it is live, open `/?from=test#/analysis/shift-pay` on a phone and check it
+  has its own row.
+
 ## 26 December 2026: GTA 6 report (draft PR 2, not merged)
 
 - New route `#/analysis/gta-6`, games lane: "How long do you work to play GTA 6?". Figures copied from the gta-6-analysis repo's `output/`.
@@ -165,11 +174,30 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
 - After 9 January: embed the film once it is public. A YouTube player contacts YouTube, so check the Contact page's privacy line first.
 - `docs/REPORT-STANDARD.md` block table doesn't list the new blocks yet: needs Moses's sign-off.
 
-## 26 December 2026: visit counter
+## 29 December 2026: the clock on the shift-pay report
 
-- GoatCounter counts every page, including hash routes and the `?from=` part of a link.
-  Code: `noxus-website/src/lib/visits.ts`.
-- The site code is `thisisnoxus`, in `GOATCOUNTER_CODE` in that file. Emptying it turns
-  counting off and hides the line on `/contact`.
-- Next: after it is live, open `/?from=test#/analysis/shift-pay` on a phone and check it
-  has its own row.
+- Moses picked "one picture per report" from three mockups. First one: the extra hour as a
+  clock (`src/components/report/HourClock.tsx`). It replaces the Guess first slider there.
+- Finding 4 is now one square per hour (`HoursWall.tsx`) in place of grey bars.
+- `ReportLayout` takes `wide`. Only shift pay uses it, so the GTA 6 report is unchanged.
+- Rules updated: `docs/REPORT-STANDARD.md` (visuals), `docs/DESIGN-TOKENS.md` (motion).
+- Not tested on a real phone.
+- Next: once it is live, share it once and count visits for two weeks before drawing
+  pictures for the other reports.
+
+## 29 December 2026: the overhaul (draft PR 4, not merged)
+
+- Approved by Moses the same day. Scope, map and parked ideas: `docs/OVERHAUL.md`.
+- Built: links between everything (`src/data/links.ts`), playable demos, the wall that opens
+  in place, Real life, new chart look and motion, app screenshots.
+- First automated tests: `npm test`, and `.github/workflows/check.yml` runs them on every
+  pull request.
+- `noxus-website/SCOPE.md` still describes the July build. It is frozen and only Moses changes it.
+- Waiting on Moses: new "Right now" lines for six passions (they say September), a try on a
+  real phone, and the word to ship. PR 2 merges first.
+
+## 31 December 2026: black tax on the new design (draft PR 3, not merged)
+
+- Moses parked GTA 6. New order: PR 4, then PR 3. PR 2 doesn't merge.
+- The black tax report has its own picture, a phone with 100 people in it
+  (`src/components/report/PhonePeople.tsx`). It replaces the Guess first slider there.

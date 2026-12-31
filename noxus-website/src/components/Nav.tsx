@@ -21,7 +21,7 @@ export function Nav({ route }: { route: string }) {
         </a>
         <ul className="nav__links">
           {links.map((l) => {
-            const current = route.startsWith(l.href.slice(1))
+            const current = route.startsWith(l.href) || (l.href === '#/writing' && route.startsWith('#/analysis'))
             return (
               <li key={l.href}>
                 <a href={l.href} aria-current={current ? 'page' : undefined}>

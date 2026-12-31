@@ -56,7 +56,10 @@ export function LogRow({ project, defaultOpen = false }: { project: Project; def
 
         {project.liveUrl && (
           <p style={{ marginTop: '14px' }}>
-            <a className="btn btn--primary" href={project.liveUrl}>
+            <a className="btn btn--play" href={`#/builds/${project.slug}`}>
+              Try it here
+            </a>{' '}
+            <a className="btn" href={project.liveUrl}>
               Open {project.name}
             </a>
           </p>

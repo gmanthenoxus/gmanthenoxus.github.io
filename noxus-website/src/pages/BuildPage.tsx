@@ -1,12 +1,21 @@
 import './BuildPage.css'
 import { projectBySlug } from '../data/projects'
-import { Badge, Card, MetaChip, Stamp } from '../ui/primitives'
-import { Ticker } from '../ui/Ticker'
-import { ExternalLink } from '../ui/Icon'
+import { Badge, MetaChip, Stamp } from '../ui/primitives'
+import { ChevronDown, ExternalLink } from '../ui/Icon'
+import { GoesWith } from '../components/GoesWith'
+import { DeadOrInjuredDemo } from '../components/demos/DeadOrInjuredDemo'
+import { EvenweekDemo } from '../components/demos/EvenweekDemo'
+import { SporeloDemo } from '../components/demos/SporeloDemo'
 
-// Six sections, in the order SITE-PLAN fixes: banner, problem, what it does, where it
-// actually is, decisions, what I would do differently. The last two are the ones a
-// client reads, and the fourth is the one that keeps the page honest.
+// Play first, then the story. The order: a piece of the app you can use, the problem, how
+// it got here, the decisions (folded), what I'd do differently, what it goes with, and a
+// way to ask for something like it.
+
+const demos: Partial<Record<string, () => JSX.Element>> = {
+  'dead-or-injured': DeadOrInjuredDemo,
+  evenweek: EvenweekDemo,
+  sporelo: SporeloDemo,
+}
 
 export function BuildPage({ slug }: { slug: string }) {
   const p = projectBySlug(slug)
@@ -29,31 +38,32 @@ export function BuildPage({ slug }: { slug: string }) {
     )
   }
 
+  const Demo = demos[p.slug]
+
   return (
-    <>
-      <Ticker items={[p.name, p.status, 'Case study']} lane={p.lane} />
-      <div className="wrap">
-        {/* 1. Banner */}
-        <section className="section" style={{ borderTop: 0 }}>
-          <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-            <Badge status={p.status} />
-            <Stamp date={p.lastUpdated} />
-          </div>
-          <h1 style={{ fontSize: 'clamp(3rem,8vw,5.6rem)', marginTop: 16 }}>{p.name}</h1>
-          <p className="lede" style={{ marginTop: 20 }}>
-            {p.summary}
-          </p>
+    <div className="wrap">
+      <section className="section build-head" style={{ borderTop: 0 }}>
+        <div>
+          <Badge status={p.status} />
+          <h1>{p.name}</h1>
+          <p className="lede">{p.summary ?? p.problem}</p>
+        </div>
+        {p.liveUrl && (
+          <a className="btn btn--primary" href={p.liveUrl}>
+            Open the real one <ExternalLink size={14} strokeWidth={2.2} aria-hidden="true" />
+          </a>
+        )}
+      </section>
 
-          {p.liveUrl && (
-            <p style={{ marginTop: 24 }}>
-              <a className="btn btn--primary" href={p.liveUrl}>
-                Open {p.name} <ExternalLink size={14} strokeWidth={2.2} />
-              </a>
-            </p>
-          )}
+      {Demo && <Demo />}
 
-          {/* Every figure comes from the verified-facts table in the project's
-              CONTEXT.md. Nothing unverified reaches this row. */}
+      <section className={`section ${p.shot ? 'build-story' : ''}`} style={Demo && { borderTop: 0 }} aria-labelledby="problem-h">
+        <div>
+          <h2 id="problem-h">The problem</h2>
+          <p className="build-story__lead">{p.problem}</p>
+          {p.body.map((para) => (
+            <p key={para}>{para}</p>
+          ))}
           {p.facts && (
             <div className="build-facts">
               {p.facts.map((f) => (
@@ -61,92 +71,74 @@ export function BuildPage({ slug }: { slug: string }) {
               ))}
             </div>
           )}
-        </section>
+        </div>
+        {p.shot && (
+          <img className="build-shot" src={p.shot.src} alt={p.shot.alt} width={780} height={1520} loading="lazy" />
+        )}
+      </section>
 
-        {/* 2. The problem */}
-        <section className="section" aria-labelledby="problem-h">
+      {p.timeline && (
+        <section className="section" aria-labelledby="where-h">
           <div className="section-head">
-            <h2 id="problem-h">The problem</h2>
+            <h2 id="where-h">How it got here</h2>
+            <Stamp date={p.lastUpdated} />
           </div>
-          <p style={{ fontSize: '1.19rem', fontWeight: 500, maxWidth: '60ch' }}>
-            {p.problem}
-          </p>
+          <ol className="timeline">
+            {p.timeline.map((step) => (
+              <li key={step.title} className={`raised timeline__step ${step.done ? 'is-done' : 'is-next'}`}>
+                <span className="mono">{step.when}</span>
+                <h3>{step.title}</h3>
+                <p>{step.detail}</p>
+              </li>
+            ))}
+          </ol>
         </section>
+      )}
 
-        {/* 3. What it does */}
-        <section className="section" aria-labelledby="does-h">
-          <div className="section-head">
-            <h2 id="does-h">What it does</h2>
+      {p.decisions && (
+        <section className="section" aria-labelledby="decisions-h">
+          <h2 id="decisions-h">Key decisions</h2>
+          <div className="decisions">
+            {p.decisions.map((d) => (
+              <details key={d.title} className="decision">
+                <summary>
+                  {d.title}
+                  <ChevronDown size={20} strokeWidth={3} aria-hidden="true" />
+                </summary>
+                <p>{d.why}</p>
+              </details>
+            ))}
           </div>
-          {p.body.map((para, i) => (
-            <p key={i}>{para}</p>
-          ))}
         </section>
+      )}
 
-        {/* 4. Where it actually is */}
-        {p.timeline && (
-          <section className="section" aria-labelledby="where-h">
-            <div className="section-head">
-              <h2 id="where-h">Where it is now</h2>
-            </div>
-            <ol className="timeline">
-              {p.timeline.map((step) => (
-                <li
-                  key={step.title}
-                  className={`raised timeline__step ${step.done ? 'is-done' : 'is-next'}`}
-                >
-                  <span className="mono">{step.when}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.detail}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
+      {p.differently && (
+        <section className="section" aria-labelledby="differently-h">
+          <h2 id="differently-h">What I would do differently</h2>
+          <p className="build-story__lead">{p.differently}</p>
+        </section>
+      )}
 
-        {/* 5. Decisions */}
-        {p.decisions && (
-          <section className="section" aria-labelledby="decisions-h">
-            <div className="section-head">
-              <h2 id="decisions-h">Key decisions</h2>
-            </div>
-            <div className="grid-2">
-              {p.decisions.map((d) => (
-                <Card key={d.title}>
-                  <h3>{d.title}</h3>
-                  <p>{d.why}</p>
-                </Card>
-              ))}
-            </div>
-          </section>
-        )}
+      {p.learned && (
+        <section className="section" aria-labelledby="learned-h">
+          <h2 id="learned-h">What I learned</h2>
+          <p className="build-story__lead">{p.learned}</p>
+        </section>
+      )}
 
-        {/* 6. What I would do differently. Almost nobody writes this section, which
-            is exactly why it is the most persuasive one on the page. */}
-        {p.differently && (
-          <section className="section" aria-labelledby="differently-h">
-            <div className="section-head">
-              <h2 id="differently-h">What I would do differently</h2>
-            </div>
-            <p style={{ fontSize: '1.06rem', fontWeight: 500 }}>{p.differently}</p>
-          </section>
-        )}
+      <GoesWith href={`#/builds/${p.slug}`} />
 
-        {p.learned && (
-          <section className="section" aria-labelledby="learned-h">
-            <div className="section-head">
-              <h2 id="learned-h">What I learned</h2>
-            </div>
-            <p style={{ fontSize: '1.06rem', fontWeight: 500 }}>{p.learned}</p>
-          </section>
-        )}
-
-        <section className="section">
+      <section className="section">
+        <h2>Want something like this built?</h2>
+        <p style={{ marginTop: 22 }}>
+          <a className="btn btn--play" href="#/contact">
+            Get in touch
+          </a>{' '}
           <a className="btn" href="#/builds">
             All work
           </a>
-        </section>
-      </div>
-    </>
+        </p>
+      </section>
+    </div>
   )
 }

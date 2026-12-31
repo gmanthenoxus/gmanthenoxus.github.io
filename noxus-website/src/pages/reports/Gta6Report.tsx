@@ -1,6 +1,6 @@
 import { gta6 } from '../../data/analyses'
 import { BarChart } from '../../components/report/Charts'
-import { GuessFirst } from '../../components/report/GuessFirst'
+import { SaveUp } from '../../components/report/SaveUp'
 import { Finding, Method, ReportCta, ReportLayout, SoWhat, Sources } from '../../components/report/ReportParts'
 import { WageSandbox } from '../../components/report/WageSandbox'
 import { YourWorkTime } from '../../components/report/YourWorkTime'
@@ -11,41 +11,20 @@ export function Gta6Report() {
   const { meta, inputs, uk, ng, sources } = gta6
 
   return (
-    <ReportLayout meta={meta} dataNote="Prices checked 26 December 2026">
+    <ReportLayout meta={meta} dataNote="Prices checked 26 December 2026" wide>
       <p>
         I took the legal minimum wage in the UK and in Nigeria, then the price of a PS5 and GTA 6 in each. In the UK
         that's {gbp(inputs.ukWageHour)} an hour. In Nigeria it's {naira(inputs.ngWageMonth)} a month.
       </p>
 
-      <GuessFirst
-        question="You're on Nigeria's minimum wage and you save every naira. How many months until you can buy a PS5 and GTA 6?"
-        min={0}
-        max={24}
-        step={0.5}
-        start={4}
-        answer={ng.months}
-        format={(n) => count(n, 'month')}
-        verdict={(guess, answer) => {
-          const off = Math.abs(guess - answer)
-          if (off <= 1) return "Spot on. You've either saved for one or you know the prices."
-          if (guess < answer) return `You were ${count(off, 'month')} short.`
-          return `You were ${count(off, 'month')} over. Still nearly a year and a half.`
-        }}
-      >
-        <div className="steps">
-          {[
-            { label: 'The PS5', value: ng.consoleMonths },
-            { label: 'GTA 6', value: ng.gameMonths },
-          ].map((s) => (
-            <div className="steps__row" key={s.label}>
-              <span>{s.label}</span>
-              <span className="steps__bar" style={{ width: `${(s.value / ng.months) * 100}%`, minWidth: '7rem' }}>
-                {count(s.value, 'month')}
-              </span>
-            </div>
-          ))}
-        </div>
-      </GuessFirst>
+      <SaveUp
+        consoleMonths={ng.consoleMonths}
+        gameMonths={ng.gameMonths}
+        totalMonths={ng.months}
+        totalNaira={ng.total}
+        ukDays={uk.days}
+        ukTotal={uk.total}
+      />
 
       <Finding n={1} title="Six days or seventeen months">
         <p>

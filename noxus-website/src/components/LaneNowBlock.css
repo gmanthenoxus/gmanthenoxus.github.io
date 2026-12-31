@@ -28,7 +28,7 @@
 }
 
 .lane-now__head .mono {
-  opacity: 0.55;
+  opacity: 0.82;
 }
 
 .lane-now__list {
@@ -45,7 +45,7 @@
 }
 
 .lane-now__row dt {
-  opacity: 0.55;
+  opacity: 0.82;
   font-size: 0.625rem;
 }
 

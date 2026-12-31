@@ -56,6 +56,23 @@ export function netAnnual(annual: number, r: TaxRules): number {
   return annual - incomeTax(annual, r) - nationalInsurance(annual, r)
 }
 
+/** Hours a week that cover `monthlyCost` after tax and NI, to one decimal like Evenweek
+    shows it. Null when a whole week of hours wouldn't be enough, or the inputs make no
+    sense. */
+export function hoursNeeded(hourly: number, monthlyCost: number, r: TaxRules): number | null {
+  if (!(hourly > 0) || !(monthlyCost >= 0) || !Number.isFinite(hourly) || !Number.isFinite(monthlyCost)) return null
+  const monthly = (hours: number) => netAnnual(hourly * hours * 52, r) / 12
+  let low = 0
+  let high = 168
+  if (monthly(high) < monthlyCost) return null
+  for (let i = 0; i < 40; i++) {
+    const mid = (low + high) / 2
+    if (monthly(mid) < monthlyCost) low = mid
+    else high = mid
+  }
+  return Math.round(high * 10) / 10
+}
+
 /** What one more hour at `hourly` is worth, for someone on `weeklyHours` a week. */
 export function extraHourValue(
   hourly: number,
