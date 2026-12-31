@@ -1,255 +1,120 @@
-// Anime character sheet card. 1080 x 1920, per SCOPE-character-sheet.md §11.
-//
-// WHAT IS ON THE CARD AND WHAT IS NOT.
-//
-// The card carries the result: archetype, role, the line where the sheet disagrees with
-// you, and the grid. The writing about you stays on the page, and the room it left went into
-// bigger grid labels, which have to be read on a phone.
-//
-// Marked and unmarked cells are separated by TWO signals, fill and a drawn mark, never by
-// colour alone. §10 says the unmarked cells carry as much meaning as the marked ones, so
-// they keep full-contrast ink labels; they are not greyed out.
+// Anime character card, 1080 x 1350. The person you turned out to be, what they're called, and
+// three things that happen to them. It gets read about 310px wide on a phone, so nothing on it
+// is smaller than 34px here. The 25-square grid it used to carry could not be read at that size.
 
-import {
-  drawLines,
-  drawText,
-  fitBlock,
-  makeSurface,
-  rect,
-  roundRectPath,
-  slab,
-  tick,
-  wrap,
-  type Surface,
-} from './engine'
-import {
-  BORDER,
-  INK,
-  INK_SOFT,
-  LANES,
-  PAPER,
-  PAPER_2,
-  TRACK_DISPLAY,
-  TRACK_MONO,
-  body,
-  display,
-  mono,
-} from './tokens'
+import { FIGURES, speedLines, type Tone } from './figures'
+import { drawLines, drawText, fitBlock, makeSurface, rect, slab, type Surface } from './engine'
+import { BORDER, INK, LANES, PAPER, PAPER_2, TRACK_DISPLAY, TRACK_MONO, body, display, mono } from './tokens'
+import type { Role } from '../lib/sheet'
 
-export interface TropeCell {
-  label: string
-  marked: boolean
-  /** The centre square. Always marked, always the same universal trope. */
-  free?: boolean
-}
-
-/** What the card draws. */
 export interface CharacterSheetData {
   archetype: string
-  role: string
-  /** "You'd have said protagonist. The sheet says rival." Headline feature, not an edge case. */
-  contradiction: string
-  /** Exactly 25, in draw order, index 12 is the free square. */
-  tropes: TropeCell[]
+  role: Role
+  beats: string[]
   url: string
 }
 
 export const SHEET_W = 1080
-export const SHEET_H = 1920
+export const SHEET_H = 1350
 
-const M = 60
+const M = 54
+const PIC = 760
 
 export function drawCharacterSheet(data: CharacterSheetData): Surface {
   const s = makeSurface(SHEET_W, SHEET_H)
   const { c } = s
   const lane = LANES.anime
+  const tone: Record<Tone, string> = { ink: INK, paper: PAPER, lane: lane.fill }
 
-  rect(c, 0, 0, SHEET_W, SHEET_H, PAPER)
+  /* ---- the picture ---- */
+  rect(c, 0, 0, SHEET_W, PIC, PAPER_2)
+  c.save()
+  c.beginPath()
+  c.rect(0, 0, SHEET_W, PIC)
+  c.clip()
+  c.fillStyle = lane.fill
+  c.fill(new Path2D(speedLines(SHEET_W / 2, 400, 390, 1000)))
+  const k = PIC / 400
+  c.translate((SHEET_W - PIC) / 2, 0)
+  c.scale(k, k)
+  c.lineJoin = 'round'
+  for (const shape of FIGURES[data.role]) {
+    const path = new Path2D(shape.d)
+    c.fillStyle = tone[shape.fill]
+    c.fill(path)
+    if (!shape.line) continue
+    c.strokeStyle = INK
+    c.lineWidth = 7
+    c.stroke(path)
+  }
+  c.restore()
 
-  /* ---- header ---- */
-  rect(c, 0, 0, SHEET_W, 112, lane.fill)
-  rect(c, 0, 112 - BORDER, SHEET_W, BORDER, INK)
-  drawText(c, 'CHARACTER SHEET', M, 72, {
-    font: mono(30),
-    color: lane.on,
-    tracking: 30 * TRACK_MONO,
-  })
-  drawText(c, 'NOXUS', SHEET_W - M, 72, {
-    font: display(32),
-    color: lane.on,
-    tracking: 32 * TRACK_DISPLAY,
-    align: 'right',
+  /* ---- role, stamped low on the picture so it stays clear of hair, horns and buns ---- */
+  const roleText = data.role.toUpperCase()
+  const roleY = PIC - 116
+  c.font = display(50)
+  const roleW = Math.round(c.measureText(roleText).width) + 56
+  slab(c, { x: M, y: roleY, w: roleW, h: 84, fill: PAPER, radius: 10, lift: 9 })
+  drawText(c, roleText, M + roleW / 2, roleY + 60, {
+    font: display(50),
+    color: INK,
+    tracking: 50 * TRACK_DISPLAY,
+    align: 'center',
   })
 
-  /* ---- archetype ---- */
-  drawText(c, 'ARCHETYPE', M, 172, {
-    font: mono(21),
-    color: INK_SOFT,
-    tracking: 21 * TRACK_MONO,
-  })
-  const fit = fitBlock(c, data.archetype.toUpperCase(), {
+  /* ---- name ---- */
+  rect(c, 0, PIC, SHEET_W, SHEET_H - PIC, INK)
+  const name = fitBlock(c, data.archetype.toUpperCase(), {
     maxWidth: SHEET_W - M * 2,
-    maxLines: 3,
-    max: 124,
-    min: 54,
+    maxLines: 2,
+    max: 128,
+    min: 70,
     font: display,
     trackingEm: TRACK_DISPLAY,
     lineHeightEm: 0.94,
-    maxHeight: 214,
+    maxHeight: 226,
   })
-  const lh = fit.size * 0.94
-  drawLines(c, fit.lines, M, 402 - (fit.lines.length - 1) * lh, {
-    font: display(fit.size),
-    color: INK,
-    lineHeight: lh,
-    tracking: fit.size * TRACK_DISPLAY,
-  })
-
-  /* ---- narrative role ---- */
-  const roleY = 434
-  c.font = display(40)
-  const roleW = Math.round(c.measureText(data.role.toUpperCase()).width) + 60
-  slab(c, { x: M, y: roleY, w: roleW, h: 66, fill: lane.fill, radius: 10, lift: 8 })
-  drawText(c, data.role.toUpperCase(), M + roleW / 2, roleY + 48, {
-    font: display(40),
-    color: lane.on,
-    tracking: 40 * TRACK_DISPLAY,
-    align: 'center',
-  })
-  drawText(c, 'NARRATIVE ROLE', M + roleW + 28, roleY + 44, {
-    font: mono(20),
-    color: INK_SOFT,
-    tracking: 20 * TRACK_MONO,
-  })
-
-  /* ---- contradiction ----
-     §8: if the derived role disagrees with what they said they'd be, say so loudly. This is
-     the one piece of prose that earns its place on the card, because it is the result
-     itself rather than a comment on it. */
-  const conY = 544
-  const conH = 134
-  slab(c, {
-    x: M,
-    y: conY,
-    w: SHEET_W - M * 2,
-    h: conH,
-    fill: INK,
-    radius: 16,
-    lift: 10,
-    border: 0,
-  })
-  const conLines = wrap(c, data.contradiction, SHEET_W - M * 2 - 64, body(33, 700)).slice(0, 2)
-  const conStart = conLines.length === 1 ? conY + 84 : conY + 60
-  drawLines(c, conLines, M + 32, conStart, {
-    font: body(33, 700),
+  const lh = name.size * 0.94
+  // Sits in the middle of its band, whether it takes one line or two.
+  const top = PIC + 32 + (226 - lh * name.lines.length) / 2
+  drawLines(c, name.lines, M, top + name.size * 0.82, {
+    font: display(name.size),
     color: PAPER,
-    lineHeight: 42,
+    lineHeight: lh,
+    tracking: name.size * TRACK_DISPLAY,
   })
 
-  /* ---- grid legend ---- */
-  drawText(c, 'THE 25 BEATS', M, 738, {
-    font: mono(21),
-    color: INK_SOFT,
-    tracking: 21 * TRACK_MONO,
-  })
-  legendChip(c, SHEET_W - M - 300, 718, lane.fill, true, 'HITS')
-  legendChip(c, SHEET_W - M - 150, 718, PAPER, false, 'AVOIDS')
-
-  /* ---- the grid ----
-     Held to the same margin as everything else. An earlier version ran it 20px wider each
-     side to buy cell width, and on a card people screenshot, a block that does not line up
-     with the blocks above it reads as a bug rather than a decision. The legibility came
-     from the label size instead, which the cut prose paid for. */
-  const gw = SHEET_W - M * 2
-  const gx = M
-  const gy = 786
-  const cell = gw / 5 // 192
-
-  data.tropes.slice(0, 25).forEach((t, i) => {
-    const col = i % 5
-    const row = Math.floor(i / 5)
-    drawCell(c, gx + col * cell, gy + row * cell, cell, t, lane.fill)
-  })
-
-  // One heavy outline around the whole block, drawn last so it sits over the cell borders.
-  c.lineWidth = BORDER
-  c.strokeStyle = INK
-  roundRectPath(c, gx + BORDER / 2, gy + BORDER / 2, gw - BORDER, gw - BORDER, 4)
-  c.stroke()
-
-  /* ---- footer ---- */
-  const footH = 104
-  const footY = SHEET_H - footH
-  rect(c, 0, footY, SHEET_W, footH, PAPER_2)
-  rect(c, 0, footY, SHEET_W, BORDER, INK)
-  drawText(c, data.url.toUpperCase(), M, footY + 64, {
-    font: mono(21),
-    color: INK,
-    tracking: 21 * TRACK_MONO,
-  })
-
-  return s
-}
-
-function legendChip(
-  c: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  fill: string,
-  marked: boolean,
-  label: string,
-) {
-  slab(c, { x, y, w: 28, h: 28, fill, radius: 5, lift: 0, border: 3 })
-  if (marked) tick(c, x + 6, y + 5, 17, INK, 4)
-  drawText(c, label, x + 40, y + 22, {
-    font: mono(18),
-    color: INK,
-    tracking: 18 * TRACK_MONO,
-  })
-}
-
-function drawCell(
-  c: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  size: number,
-  t: TropeCell,
-  accent: string,
-) {
-  c.fillStyle = t.marked ? accent : PAPER
-  c.fillRect(x, y, size, size)
-  c.lineWidth = 3
-  c.strokeStyle = INK
-  c.strokeRect(x + 1.5, y + 1.5, size - 3, size - 3)
-
-  if (t.marked) tick(c, x + 15, y + 14, 23, INK, 5)
-  if (t.free) {
-    drawText(c, 'FREE', x + size - 15, y + 34, {
-      font: mono(15),
-      color: INK,
-      tracking: 15 * TRACK_MONO,
-      align: 'right',
+  /* ---- three beats ---- */
+  const gap = 20
+  const w = (SHEET_W - M * 2 - gap * 2) / 3
+  const y = PIC + 284
+  const h = 184
+  data.beats.forEach((beat, i) => {
+    const x = M + i * (w + gap)
+    slab(c, { x, y, w, h, fill: lane.fill, radius: 14, lift: 0, border: BORDER })
+    const fit = fitBlock(c, beat, {
+      maxWidth: w - 22,
+      maxLines: 3,
+      max: 44,
+      min: 34,
+      font: (n) => body(n, 700),
+      trackingEm: 0,
     })
-  }
+    const line = fit.size * 1.14
+    drawLines(c, fit.lines, x + w / 2, y + (h - line * fit.lines.length) / 2 + fit.size * 0.86, {
+      font: body(fit.size, 700),
+      color: lane.on,
+      lineHeight: line,
+      align: 'center',
+    })
+  })
 
-  // Labels are centred in the space under the mark row.
-  const pad = 14
-  const fit = fitBlock(c, t.label.toUpperCase(), {
-    maxWidth: size - pad * 2,
-    maxLines: 3,
-    max: 21,
-    min: 13,
-    font: (n) => body(n, 700),
-    trackingEm: 0.01,
+  drawText(c, data.url.toUpperCase(), M, SHEET_H - 50, { font: mono(34), color: PAPER, tracking: 34 * TRACK_MONO })
+  drawText(c, 'NOXUS', SHEET_W - M, SHEET_H - 48, {
+    font: display(42),
+    color: PAPER,
+    tracking: 42 * TRACK_DISPLAY,
+    align: 'right',
   })
-  const lineH = fit.size * 1.22
-  const blockH = fit.lines.length * lineH
-  const startY = y + 54 + (size - 54 - blockH) / 2 + fit.size
-  drawLines(c, fit.lines, x + size / 2, startY, {
-    font: body(fit.size, 700),
-    color: INK,
-    lineHeight: lineH,
-    align: 'center',
-    tracking: fit.size * 0.01,
-  })
+  return s
 }

@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import './Toys.css'
-import { CARD_URL, CardImage } from './CardImage'
+import { CARD_URL, CardImage, landed } from './CardImage'
 import { drawPlayerCard } from '../../cards/playerCard'
 import { CEILING, describe, FLOOR, FRAMES, left, POOL, setSlot, SLOTS, startValues } from '../../lib/builder'
 
@@ -30,11 +30,12 @@ export function PlayerCard() {
   if (build && compare) {
     return (
       <div className="toy" data-lane="sports">
-        <h3 tabIndex={-1} ref={(el) => el?.focus({ preventScroll: true })}>
-          {build.name}
-        </h3>
-        <div className="toy__split">
+        <div className="toy__result">
+          <CardImage draw={draw} label={`Player card: ${build.name}, overall ${build.overall}`} file={build.name} />
           <div>
+            <h3 tabIndex={-1} ref={landed}>
+              {build.name}
+            </h3>
             <p className="toy__say">{build.tell}</p>
             <h4>What you do have</h4>
             <ul className="toy__list">
@@ -42,9 +43,7 @@ export function PlayerCard() {
                 <li key={b}>{b}</li>
               ))}
             </ul>
-            <p>
-              Overall {build.overall}. {compare}, out of 2,000 this page made up.
-            </p>
+            <p>The 100 come from 2,000 players this page made up.</p>
             <div className="toy__acts">
               <button type="button" className="btn" onClick={() => setDone(false)}>
                 Change it
@@ -61,7 +60,6 @@ export function PlayerCard() {
               </button>
             </div>
           </div>
-          <CardImage draw={draw} label={`Player card: ${build.name}, overall ${build.overall}`} file={build.name} />
         </div>
       </div>
     )

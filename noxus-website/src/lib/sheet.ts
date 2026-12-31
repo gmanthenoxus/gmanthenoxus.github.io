@@ -296,15 +296,6 @@ export const ARCHETYPES: Record<Origin, Record<Corner, Archetype>> = {
   },
 }
 
-const DRIVE_LINES: Record<Drive, string> = {
-  SURVIVAL: 'What you want is to still be here at the end.',
-  DUTY: 'What you want is for the thing you look after to hold.',
-  CURIOSITY: 'What you want is to know how it works.',
-  VENGEANCE: 'What you want is for somebody to answer for it.',
-  RECOGNITION: 'What you want is for them to know it was you.',
-  ATTACHMENT: 'What you want is for one person to be alright.',
-}
-
 type Test = (p: Profile) => boolean
 
 /** Up to 22 letters each, so they can be read on a phone. */
@@ -377,8 +368,8 @@ export interface Sheet extends Archetype {
   role: Role
   contradiction: string
   matched: boolean
-  read: string
-  cells: { label: string; marked: boolean; free?: boolean }[]
+  /** Three things that happen to you. */
+  beats: string[]
 }
 
 const said: Record<Role, string> = {
@@ -397,24 +388,18 @@ export function sheet(answers: number[]): Sheet {
   const type = ARCHETYPES[p.origin][corner]
 
   const rand = prng(hashString(JSON.stringify([p.c, p.f, p.g, p.origin, p.drive])))
-  const hits = shuffle(TROPES.filter(([, test]) => test(p)), rand).slice(0, 12)
-  // A quiet profile can hit fewer than 12. The rest of the grid is then things it avoids.
-  const misses = shuffle(TROPES.filter(([, test]) => !test(p)), rand).slice(0, 24 - hits.length)
-  const cells: Sheet['cells'] = shuffle(
-    [...hits.map(([label]) => ({ label, marked: true })), ...misses.map(([label]) => ({ label, marked: false }))],
-    rand,
-  )
-  cells.splice(12, 0, { label: 'Training Arc', marked: true, free: true })
+  const beats = shuffle(TROPES.filter(([, test]) => test(p)), rand)
+    .slice(0, 3)
+    .map(([label]) => label)
 
   const matched = p.self === role
   return {
     ...type,
     role,
     matched,
-    read: `${type.read} ${DRIVE_LINES[p.drive]}`,
     contradiction: matched
       ? `You said ${said[role]}. The sheet agrees.`
       : `You'd have said ${said[p.self]}. The sheet says ${said[role]}.`,
-    cells,
+    beats,
   }
 }

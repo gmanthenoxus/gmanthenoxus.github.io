@@ -76,9 +76,9 @@ export function drawPlayerCard(data: PlayerCardData): Surface {
   rect(c, 0, 0, PLAYER_W, 120, lane.fill)
   rect(c, 0, 120 - BORDER, PLAYER_W, BORDER, INK)
   drawText(c, 'PLAYER CARD', M, 76, {
-    font: mono(30),
+    font: mono(36),
     color: lane.on,
-    tracking: 30 * TRACK_MONO,
+    tracking: 36 * TRACK_MONO,
   })
   drawText(c, 'NOXUS', PLAYER_W - M, 78, {
     font: display(34),
@@ -90,21 +90,16 @@ export function drawPlayerCard(data: PlayerCardData): Surface {
   /* ---- playstyle name ----
      Bottom-aligned in a fixed box so a one-line name and a three-line name both sit on the
      same baseline. Top-aligning them makes short names look like a mistake. */
-  drawText(c, 'PLAYSTYLE', M, 178, {
-    font: mono(22),
-    color: INK_SOFT,
-    tracking: 22 * TRACK_MONO,
-  })
   const nameBottom = 424
   const fit = fitBlock(c, data.name.toUpperCase(), {
     maxWidth: INNER,
     maxLines: 3,
-    max: 132,
+    max: 140,
     min: 58,
     font: display,
     trackingEm: TRACK_DISPLAY,
     lineHeightEm: 0.94,
-    maxHeight: 232,
+    maxHeight: 262,
   })
   const nameLH = fit.size * 0.94
   drawLines(c, fit.lines, M, nameBottom - (fit.lines.length - 1) * nameLH, {
@@ -118,14 +113,10 @@ export function drawPlayerCard(data: PlayerCardData): Surface {
      Three facts, equal weight, one row. Replaces both the old header repeat of the sport
      and the standalone overall badge that used to need a paragraph beside it. */
   const stripY = 460
-  const stripH = 116
+  const stripH = 104
   const gap = 16
   const cellW = (INNER - gap * 2) / 3
-  const cells: { label: string; value: string }[] = [
-    { label: 'SPORT', value: data.sport },
-    { label: 'FRAME', value: data.frame },
-    { label: 'OVERALL', value: String(data.overall) },
-  ]
+  const cells = [data.sport, data.frame, `${data.overall} overall`]
   cells.forEach((cell, i) => {
     const x = M + i * (cellW + gap)
     const isOverall = i === 2
@@ -138,13 +129,7 @@ export function drawPlayerCard(data: PlayerCardData): Surface {
       radius: 14,
       lift: 9,
     })
-    drawText(c, cell.label, x + cellW / 2, stripY + 38, {
-      font: mono(18),
-      color: isOverall ? lane.on : INK_SOFT,
-      tracking: 18 * TRACK_MONO,
-      align: 'center',
-    })
-    const v = fitBlock(c, cell.value.toUpperCase(), {
+    const v = fitBlock(c, cell.toUpperCase(), {
       maxWidth: cellW - 32,
       maxLines: 1,
       max: 54,
@@ -152,7 +137,7 @@ export function drawPlayerCard(data: PlayerCardData): Surface {
       font: display,
       trackingEm: TRACK_DISPLAY,
     })
-    drawText(c, v.lines[0] ?? '', x + cellW / 2, stripY + 92, {
+    drawText(c, v.lines[0] ?? '', x + cellW / 2, stripY + stripH / 2 + v.size * 0.36, {
       font: display(v.size),
       color: isOverall ? lane.on : INK,
       tracking: v.size * TRACK_DISPLAY,
@@ -166,23 +151,21 @@ export function drawPlayerCard(data: PlayerCardData): Surface {
      stop reading as starved. The real number is printed beside every bar, so the scale
      flatters nobody. */
   const { starved, strongest } = ranked(data.slots)
-  const barTop = 650
+  const barTop = 616
   const rowH = 66
   const trackX = 356
-  const trackW = 404
-  const barH = 32
-  const tagW = 138
-  const tagX = PLAYER_W - M - tagW
+  const trackW = 560
+  const barH = 38
 
   data.slots.forEach((slot, i) => {
     const y = barTop + i * rowH
     const isStarved = starved.has(i)
     const isStrong = strongest.has(i)
 
-    drawText(c, slot.label.toUpperCase(), M, y + 25, {
-      font: mono(24),
+    drawText(c, slot.label.toUpperCase(), M, y + 31, {
+      font: mono(34),
       color: isStarved ? INK_SOFT : INK,
-      tracking: 24 * TRACK_MONO,
+      tracking: 0,
     })
 
     c.fillStyle = OFF
@@ -201,56 +184,37 @@ export function drawPlayerCard(data: PlayerCardData): Surface {
     c.strokeStyle = INK
     c.strokeRect(trackX + 1.5, y + 1.5, trackW - 3, barH - 3)
 
-    drawText(c, String(slot.value), trackX + trackW + 68, y + 29, {
-      font: display(36),
+    drawText(c, String(slot.value), PLAYER_W - M, y + 36, {
+      font: display(48),
       color: INK,
-      tracking: 36 * TRACK_DISPLAY,
+      tracking: 48 * TRACK_DISPLAY,
       align: 'right',
     })
-
-    if (isStarved || isStrong) {
-      slab(c, {
-        x: tagX,
-        y: y + 2,
-        w: tagW,
-        h: 28,
-        fill: isStrong ? lane.fill : PAPER,
-        radius: 6,
-        lift: 0,
-        border: 3,
-      })
-      drawText(c, isStrong ? 'STRENGTH' : 'STARVED', tagX + tagW / 2, y + 22, {
-        font: mono(16),
-        color: INK,
-        tracking: 16 * TRACK_MONO,
-        align: 'center',
-      })
-    }
   })
 
   /* ---- footer: percentile, mark, url ---- */
-  const footH = 132
+  const footH = 188
   const footY = PLAYER_H - footH
   rect(c, 0, footY, PLAYER_W, footH, PAPER_2)
   rect(c, 0, footY, PLAYER_W, BORDER, INK)
   const pctLines = fitBlock(c, data.percentile.toUpperCase(), {
-    maxWidth: INNER - 200,
+    maxWidth: INNER,
     maxLines: 2,
-    max: 22,
-    min: 16,
+    max: 34,
+    min: 30,
     font: (n) => mono(n),
-    trackingEm: TRACK_MONO,
+    trackingEm: 0,
   })
-  drawLines(c, pctLines.lines, M, footY + 48, {
+  drawLines(c, pctLines.lines, M, footY + 54, {
     font: mono(pctLines.size),
     color: INK,
-    lineHeight: 28,
-    tracking: pctLines.size * TRACK_MONO,
+    lineHeight: 42,
+    tracking: 0,
   })
-  drawText(c, data.url.toUpperCase(), M, footY + 106, {
-    font: mono(19),
+  drawText(c, data.url.toUpperCase(), M, footY + 156, {
+    font: mono(30),
     color: INK_SOFT,
-    tracking: 19 * TRACK_MONO,
+    tracking: 0,
   })
 
   return s
