@@ -8,9 +8,11 @@ import { ShiftPayReport } from './reports/ShiftPayReport'
 
 const reports = new Map<string, () => JSX.Element>([
   ['black-tax', BlackTaxReport],
-  ['gta-6', Gta6Report],
   ['shift-pay', ShiftPayReport],
 ])
+
+// Parked reports open while developing and are left out of the published site.
+if (import.meta.env.DEV) reports.set('gta-6', Gta6Report)
 
 export function AnalysisPage({ slug }: { slug: string }) {
   const Report = reports.get(slug)

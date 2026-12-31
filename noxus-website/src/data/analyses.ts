@@ -42,6 +42,9 @@ export interface Analysis {
   dek: string
   date: string // ISO
   repo: string
+  /** written but not published: no links to it, and the live site has no such page.
+      `npm run dev` still opens it. Delete this line to bring a report back. */
+  parked?: true
 }
 
 export const shiftPay = {
@@ -197,6 +200,8 @@ export const gta6 = {
     dek: 'Same console, same game, two minimum wages. I worked out what a PS5 and GTA 6 cost in hours of work in the UK and in Nigeria.',
     date: '2026-12-26',
     repo: 'https://github.com/gmanthenoxus/gta-6-analysis',
+    // Moses, 31 Dec 2026: not his pick, so it waits here.
+    parked: true,
   } satisfies Analysis,
 
   sources: [
@@ -304,6 +309,9 @@ export const gta6 = {
 }
 
 // Newest first: Writing and the analysis index list them in this order.
-export const analyses: Analysis[] = [blackTax.meta, gta6.meta, shiftPay.meta]
+const written: Analysis[] = [blackTax.meta, gta6.meta, shiftPay.meta]
+
+/** What the site lists. Parked reports are left out. */
+export const analyses = written.filter((a) => !a.parked)
 
 export const analysisBySlug = (slug: string) => analyses.find((a) => a.slug === slug)

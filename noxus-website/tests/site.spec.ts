@@ -117,17 +117,13 @@ test('the clock stays one round face when the answer comes', async ({ page }) =>
   }
 })
 
-test('the console hides its answer until you guess', async ({ page }) => {
+test('a parked report is not on the published site', async ({ page }) => {
   await page.goto('/#/analysis/gta-6')
-  const picture = page.locator('.picture')
-  const said = await picture.evaluate((el) => el.outerHTML)
-  expect(said).not.toMatch(/17\.3|15\.7|1,?210,?706/)
-  await picture.getByRole('slider').fill('10')
-  await picture.getByRole('button', { name: /Lock it in/ }).click()
-  await expect(picture).toContainText('17.3 months', { timeout: 6000 })
-  await expect(picture).toContainText('You were 7.3 months short.')
-  await picture.getByRole('button', { name: 'Now in the UK' }).click()
-  await expect(picture).toContainText('6.3 days', { timeout: 6000 })
+  await expect(page.getByRole('heading', { name: /No analysis called/ })).toBeVisible()
+  for (const at of ['/#/', '/#/writing', '/#/analysis', '/#/lanes/games']) {
+    await page.goto(at)
+    await expect(page.locator('main')).not.toContainText(/GTA/)
+  }
 })
 
 test('charts draw their bars once they are on screen, and say their numbers', async ({ page }) => {
