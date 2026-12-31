@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import './IsekaiCheck.css'
 
-// Tick what you have seen, get how much of the list that is. Kept on the page only.
+// Tap what you have seen, get how much of the list that is. Kept on the page only.
 //
 // This is a broad list, not Noxus's own picks: titles and years come from IMDb and
 // MyAnimeList lists, 31 December 2026. They cut it down from here, so don't call it their list.
@@ -74,8 +75,27 @@ const titles: Title[] = [
   { name: 'The Magical Revolution', year: 2023 },
 ]
 
+const PER_PAGE = 12
+
+/** The list in order, twelve at a time, each page named by the years it covers. */
+const pages = Array.from({ length: Math.ceil(titles.length / PER_PAGE) }, (_, i) => {
+  const list = titles.slice(i * PER_PAGE, (i + 1) * PER_PAGE)
+  return { list, years: `${list[0].year} to ${list[list.length - 1].year}` }
+})
+
+function verdict(seen: number) {
+  const pct = (seen / titles.length) * 100
+  if (seen === 0) return 'Tap what you have watched.'
+  if (pct === 100) return 'Every one of them. Tell me what I left out.'
+  if (pct >= 60) return 'You are properly in the genre, not just visiting.'
+  if (pct >= 25) return 'You have dipped in. There is a lot more of it.'
+  return 'Barely scratched it. That is a lot of watching ahead of you.'
+}
+
 export function IsekaiCheck() {
   const [seen, setSeen] = useState<Set<string>>(new Set())
+  const [at, setAt] = useState(0)
+  const page = pages[at]
 
   const toggle = (name: string) =>
     setSeen((prev) => {
@@ -85,56 +105,55 @@ export function IsekaiCheck() {
       return next
     })
 
-  const pct = useMemo(
-    () => Math.round((seen.size / titles.length) * 100),
-    [seen.size],
-  )
-
-  const verdict =
-    seen.size === 0
-      ? 'Tick what you have watched.'
-      : pct === 100
-        ? 'Every one of them. Tell me what I left out.'
-        : pct >= 60
-          ? 'You are properly in the genre, not just visiting.'
-          : pct >= 25
-            ? 'You have dipped in. There is a lot more of it.'
-            : 'Barely scratched it. That is a lot of watching ahead of you.'
-
   return (
     <div className="isekai" data-lane="anime">
-      <div className="isekai__head">
-        <h3>How much isekai have you actually seen?</h3>
-        <p>
-          Tick the ones you have watched.
-        </p>
-      </div>
+      <h3>How much isekai have you actually seen?</h3>
 
-      <ul className="isekai__list">
-        {titles.map((t) => {
-          const on = seen.has(t.name)
-          return (
-            <li key={t.name}>
-              <label className={`isekai__item ${on ? 'is-on' : ''}`}>
-                <input
-                  type="checkbox"
-                  checked={on}
-                  onChange={() => toggle(t.name)}
-                />
-                <span className="isekai__name">{t.name}</span>
-                <span className="mono isekai__year">{t.year}</span>
-              </label>
-            </li>
-          )
-        })}
-      </ul>
+      {/* Every title is one square. It shows how you're doing and takes you to any page. */}
+      <div className="isekai__wall">
+        {pages.map((p, i) => (
+          <button
+            key={p.years}
+            type="button"
+            aria-current={i === at ? 'true' : undefined}
+            aria-label={`${p.years}, seen ${p.list.filter((t) => seen.has(t.name)).length} of ${p.list.length}`}
+            onClick={() => setAt(i)}
+          >
+            {p.list.map((t) => (
+              <i key={t.name} className={seen.has(t.name) ? 'is-on' : ''} />
+            ))}
+          </button>
+        ))}
+      </div>
 
       <div className="isekai__result" role="status">
         <b>
           {seen.size} of {titles.length}
         </b>
-        <p>{verdict}</p>
+        <p>{verdict(seen.size)}</p>
       </div>
+
+      <div className="isekai__nav">
+        <button type="button" aria-label="Earlier" disabled={at === 0} onClick={() => setAt(at - 1)}>
+          <ArrowLeft size={22} strokeWidth={2.6} aria-hidden="true" />
+        </button>
+        <h4>{page.years}</h4>
+        <button type="button" aria-label="Later" disabled={at === pages.length - 1} onClick={() => setAt(at + 1)}>
+          <ArrowRight size={22} strokeWidth={2.6} aria-hidden="true" />
+        </button>
+      </div>
+
+      <ul key={at} className="isekai__list">
+        {page.list.map((t) => (
+          <li key={t.name}>
+            <label className={`isekai__item ${seen.has(t.name) ? 'is-on' : ''}`}>
+              <input type="checkbox" checked={seen.has(t.name)} onChange={() => toggle(t.name)} />
+              <span>{t.name}</span>
+              <Check size={20} strokeWidth={3.4} aria-hidden="true" />
+            </label>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

@@ -3,6 +3,15 @@ import { download, ensureFonts, slug, toBlob, type Surface } from '../../cards/e
 
 export const CARD_URL = 'gmanthenoxus.github.io'
 
+/** For a result's heading: takes the focus, and brings the top of the result back if the last
+    tap was further down the page. */
+export function landed(el: HTMLElement | null) {
+  if (!el) return
+  el.focus({ preventScroll: true })
+  const toy = el.closest('.toy')
+  if (toy && toy.getBoundingClientRect().top < 0) toy.scrollIntoView()
+}
+
 /** A finished card with its download button. The picture on screen is the file you save. */
 export function CardImage({ draw, label, file }: { draw: () => Surface; label: string; file: string }) {
   const holder = useRef<HTMLDivElement>(null)

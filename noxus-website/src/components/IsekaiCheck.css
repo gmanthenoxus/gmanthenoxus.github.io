@@ -7,93 +7,58 @@
   padding: 30px;
 }
 
-.isekai__head h3 {
+.isekai h3 {
   font-size: clamp(1.5rem, 4vw, 2.3rem);
   max-width: 22ch;
 }
 
-.isekai__head p {
-  margin-top: 8px;
-  font-weight: 500;
+/* One square per title, one block per page. */
+.isekai__wall {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+  margin-top: 18px;
 }
 
-.isekai__list {
-  list-style: none;
-  margin: 20px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* The whole row is the label, so the checkbox and its text are one target. */
-.isekai__item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--paper);
-  color: var(--ink);
-  border: var(--border);
+.isekai__wall button {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  min-height: 48px;
+  padding: 5px;
+  background: none;
+  border: 3px solid transparent;
   border-radius: 8px;
-  min-height: 44px;
-  padding: 6px 12px;
   cursor: pointer;
-  font-weight: 600;
-  transition: transform var(--dur-fast) var(--ease);
 }
 
-.isekai__item:hover {
-  transform: translateX(4px);
+.isekai__wall button[aria-current] {
+  border-color: var(--ink);
+  background: var(--paper);
 }
 
-/* Selected state is carried by BOTH the fill and the checkbox itself, never by colour
-   alone: the tech-yellow fill would be invisible to anyone who cannot distinguish it
-   from paper, and the checkbox stays the real signal. */
-.isekai__item.is-on {
-  background: var(--tech);
+.isekai__wall i {
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  min-height: 11px;
 }
 
-.isekai__item input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--ink);
-  margin: 0;
-  flex-shrink: 0;
-}
-
-.isekai__name {
-  flex: 1;
-}
-
-.isekai__year {
-  opacity: 0.78;
-}
-
-.isekai__item:focus-within {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-}
-
-/* Stays in view while the list scrolls past, so every tick shows. */
-.isekai__result {
-  position: sticky;
-  bottom: 12px;
-  margin-top: 20px;
+.isekai__wall .is-on {
   background: var(--ink);
-  color: var(--paper);
-  border-radius: 10px;
-  padding: 12px 18px;
+}
+
+.isekai__result {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px 16px;
+  gap: 2px 14px;
+  margin-top: 12px;
 }
 
 .isekai__result b {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 1.7rem;
-  line-height: 1;
+  font: 900 2rem/1 var(--font-display);
+  letter-spacing: var(--track-display);
 }
 
 .isekai__result p {
@@ -101,11 +66,134 @@
   font-weight: 500;
 }
 
-@media (max-width: 620px) {
-  .isekai {
-    padding: 22px;
+.isekai__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.isekai__nav h4 {
+  font: 900 1.25rem/1 var(--font-display);
+}
+
+.isekai__nav button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--border);
+  border-radius: 8px;
+  box-shadow: var(--lift);
+  cursor: pointer;
+}
+
+.isekai__nav button:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Every tile is the same size, so the arrows stay put from page to page. */
+.isekai__list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 84px;
+  gap: 8px;
+  animation: isekai-in var(--dur-mid) var(--ease);
+}
+
+@keyframes isekai-in {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
   }
-  .isekai__year {
-    display: none;
+}
+
+.isekai__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 6px 34px 6px 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* The checkbox is still there for keyboards and screen readers. The tile is what you see. */
+.isekai__item input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.isekai__item span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.isekai__item svg {
+  position: absolute;
+  top: 6px;
+  right: 4px;
+  opacity: 0;
+}
+
+/* Colour and a tick, never colour alone. */
+.isekai__item.is-on {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.isekai__item.is-on svg {
+  opacity: 1;
+}
+
+.isekai button:focus-visible,
+.isekai__item:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 780px) {
+  .isekai {
+    padding: 20px;
+  }
+  .isekai__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 68px;
+  }
+  .isekai__item {
+    font-size: 0.8125rem;
+    padding: 4px 24px 4px 10px;
+  }
+  /* Room for two lines at any count, so the tiles don't move as you tap. */
+  .isekai__result {
+    display: block;
+    min-height: 84px;
+  }
+  .isekai__result p {
+    margin-top: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isekai__list {
+    animation: none;
   }
 }

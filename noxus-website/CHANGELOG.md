@@ -1,7 +1,11 @@
 # Changelog
 
-## Next
+## 0.4.0 (31 December 2026)
 
+- Character sheet: a drawing for each of the six roles, a shadow behind every question, and a card you can read on a phone.
+- Isekai check: twelve titles at a time in equal tiles, and a wall of 60 squares that fills up as you tap.
+- On a phone: the player's eight sliders fit on one screen, handles sit two across, and the playlist cover comes before its form.
+- Bigger words on the player and scope cards.
 - The sports page no longer says where or when I play.
 - New report: black tax. A phone with 100 people in it asks how many sent money, then shows any of 104 countries.
 - Its charts show every country as a dot, so you can see the spread and not only the middle.

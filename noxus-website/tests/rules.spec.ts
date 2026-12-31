@@ -175,9 +175,7 @@ test('character sheet: every role turns up, none takes over, the hero stays rare
     roles[s.role] = (roles[s.role] ?? 0) + 1
     names.add(s.name)
     if (i > 500) continue
-    expect(s.cells).toHaveLength(25)
-    expect(new Set(s.cells.map((c) => c.label)).size).toBe(25)
-    expect(s.cells[12].free).toBe(true)
+    expect(new Set(s.beats).size).toBe(3)
   }
   expect(Object.keys(roles)).toHaveLength(6)
   expect(names.size).toBe(16)
@@ -189,7 +187,7 @@ test('character sheet: every role turns up, none takes over, the hero stays rare
 test('character sheet: the last question only changes the disagreement', () => {
   const start = [0, 0, 0, 0, 0, 0, 0, 0, 0]
   const [a, b] = [sheet([...start, 0]), sheet([...start, 3])]
-  expect(a.cells).toEqual(b.cells)
+  expect(a.beats).toEqual(b.beats)
   expect(a.role).toBe(b.role)
   expect(a.contradiction).not.toBe(b.contradiction)
   for (const [label] of TROPES) expect(label.length).toBeLessThanOrEqual(22)

@@ -23,12 +23,12 @@ export function drawScopeCard(data: ScopeCardData): Surface {
   const { c } = s
   const lane = LANES.tech
   const label = (text: string, x: number, y: number) =>
-    drawText(c, text, x, y, { font: mono(22), color: INK_SOFT, tracking: 22 * TRACK_MONO })
+    drawText(c, text, x, y, { font: mono(32), color: INK_SOFT, tracking: 32 * TRACK_MONO })
 
   rect(c, 0, 0, W, H, PAPER)
   rect(c, 0, 0, W, 120, lane.fill)
   rect(c, 0, 120 - BORDER, W, BORDER, INK)
-  drawText(c, `FROZEN ${data.date.toUpperCase()}`, M, 76, { font: mono(30), color: lane.on, tracking: 30 * TRACK_MONO })
+  drawText(c, `FROZEN ${data.date.toUpperCase()}`, M, 76, { font: mono(36), color: lane.on, tracking: 36 * TRACK_MONO })
   drawText(c, 'NOXUS', W - M, 78, {
     font: display(34),
     color: lane.on,
@@ -36,7 +36,7 @@ export function drawScopeCard(data: ScopeCardData): Surface {
     align: 'right',
   })
 
-  label('BUILDING', M, 178)
+  label('BUILDING', M, 182)
   const name = fitBlock(c, data.project.toUpperCase(), {
     maxWidth: W - M * 2,
     maxLines: 2,
@@ -57,9 +57,9 @@ export function drawScopeCard(data: ScopeCardData): Surface {
 
   slab(c, { x: M, y: 424, w: W - M * 2, h: 236, fill: lane.fill, radius: 16, lift: 12 })
   drawText(c, 'THE ONLY THING IT DOES', M + 34, 474, {
-    font: mono(22),
+    font: mono(32),
     color: lane.on,
-    tracking: 22 * TRACK_MONO,
+    tracking: 32 * TRACK_MONO,
   })
   const kept = fitBlock(c, data.kept, {
     maxWidth: W - M * 2 - 68,
@@ -92,6 +92,6 @@ export function drawScopeCard(data: ScopeCardData): Surface {
   const footY = H - FOOT
   rect(c, 0, footY, W, FOOT, PAPER_2)
   rect(c, 0, footY, W, BORDER, INK)
-  drawText(c, data.url.toUpperCase(), M, footY + 64, { font: mono(21), color: INK, tracking: 21 * TRACK_MONO })
+  drawText(c, data.url.toUpperCase(), M, footY + 64, { font: mono(32), color: INK, tracking: 32 * TRACK_MONO })
   return s
 }
