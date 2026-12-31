@@ -195,14 +195,14 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
 - Waiting on Moses: new "Right now" lines for six passions (they say September), a try on a
   real phone, and the word to ship. PR 2 merges first.
 
-## 31 December 2026: the site finished (draft PR 4, not merged)
+## 31 December 2026: the site finished (PR 4, live the same day as 0.3.0)
 
 - Noxus asked for the whole site to be complete and usable. Scope, decisions and parked ideas: `docs/FINISH.md`.
 - GTA 6 is parked: it opens in development only and is off the published site. PR 4 no longer waits on PR 2.
 - Every passion has its origin story and something to play with. Card test page deleted.
 - "What I built in 2026" is in `posts.ts`, from the 11 December draft. No MSc notebook link: its README fix isn't confirmed merged.
 - `noxus-website/SCOPE.md` still describes July. Frozen, only Noxus changes it.
-- Waiting on Noxus: new "Right now" lines, what they'd do differently on Dead or Injured, a cut of the isekai list, a try on a real phone, and the word to ship.
+- Waiting on Noxus: new "Right now" lines, what they'd do differently on Dead or Injured, a cut of the isekai list, and a try on a real phone.
 
 ## 31 December 2026: black tax on the new design (PR 3)
 
