@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 (31 December 2026)
+
+- New report: Is it the driving test centre, or the people who use it? Guess the answer, look up your centre, and swap the crowds of any two.
+- New report: Will your isekai get a second season? Guess the answer, tick what you've seen, and build a show to check its odds.
+- Report charts can show a likely range, and there is a line chart for running totals.
+
 ## 0.5.0 (31 December 2026)
 
 - Every passion has a drawing of its own story, and one part of it moves when you get to it.

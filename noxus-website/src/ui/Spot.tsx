@@ -26,6 +26,26 @@ const spots: Record<string, ReactNode> = {
       <path className="thin" d="M16 38 C8 50 8 66 16 78 M104 38 C112 50 112 66 104 78 M54 102 H66" />
     </>
   ),
+  // Two cars, a gap between them.
+  'driving-test-centres': (
+    <>
+      <path className="ink" d="M44 6 H76 L108 114 H12 Z" />
+      <path className="paper" d="M57 14 H63 L64 34 H56 Z M55 48 H65 L66 70 H54 Z M53 84 H67 L68 108 H52 Z" />
+      <path className="lane" d="M62 92 V78 L68 62 H92 L98 78 V92 Z" />
+      <path className="paper" d="M71 67 H89 L93 78 H67 Z" />
+      <path className="lane" d="M34 40 V30 L38 20 H52 L56 30 V40 Z" />
+    </>
+  ),
+  // A door in this world, and hills in the other one.
+  'isekai-seasons': (
+    <>
+      <path className="paper" d="M10 8 H78 V112 H10 Z" />
+      <path className="lane" d="M10 82 L32 54 L48 74 L60 60 L78 82 V112 H10 Z" />
+      <circle className="lane" cx="56" cy="32" r="10" />
+      <path className="ink" d="M78 8 L110 20 V118 L78 112 Z" />
+      <circle className="paper" cx="87" cy="66" r="4" />
+    </>
+  ),
   // Three things standing on each other.
   'what-i-built-in-2026': (
     <>

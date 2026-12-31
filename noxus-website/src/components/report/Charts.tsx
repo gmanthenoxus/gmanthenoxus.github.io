@@ -1,11 +1,12 @@
 // Report charts. Hand-rolled SVG, no chart library: the site has three dependencies and
-// a chart lib would outweigh the rest of the bundle. Two shapes cover the reports:
+// a chart lib would outweigh the rest of the bundle. Three shapes cover the reports:
 //
 // RangeChart: one row per item, a line from a low value to a high value, plus an
 //   optional reference line (the minimum wage, a 37.5-hour week).
-// BarChart:   one signed bar per item from zero.
+// BarChart:   one signed bar per item from zero, with an optional error bar.
+// LineChart:  a running total over time, one line per group.
 //
-// Both follow the same rules: the chart is a poster in the report's colour, every mark is a
+// All follow the same rules: the chart is a poster in the report's colour, every mark is a
 // solid block with an ink outline, and only the highlighted row takes the accent. Bars
 // grow from their start the first time the chart is on screen. Hovering, focusing or
 // tapping a row shows its exact numbers, and a "See the numbers" table sits under each
@@ -307,6 +308,8 @@ export interface BarRow {
   highlight?: boolean
   tip: string
   note?: string
+  /** the likely range around the value, drawn as an error bar */
+  range?: [number, number]
   /** A second fact under the label, for rows that need two to tell apart. */
   sub?: string
 }
@@ -320,6 +323,7 @@ export function BarChart({
   valueLabel,
   valueFormat,
   rowLabel = 'Job',
+  note,
 }: {
   rows: BarRow[]
   axis: Axis
@@ -328,12 +332,15 @@ export function BarChart({
   valueFormat: (n: number) => string
   /** Heading for the first column of the numbers table: what each row is. */
   rowLabel?: string
+  note?: string
 }) {
   const [hover, setHover] = useState<number | null>(null)
   const [ref, dims] = useDims()
   const x = scale(axis, dims)
+  const ranged = rows.some((r) => r.range)
   return (
     <Frame
+      note={note}
       rows={rows.length}
       axis={axis}
       dims={dims}
@@ -345,6 +352,7 @@ export function BarChart({
             <tr>
               <th>{rowLabel}</th>
               <th>{valueLabel}</th>
+              {ranged && <th>Likely range</th>}
             </tr>
           </thead>
           <tbody>
@@ -352,6 +360,7 @@ export function BarChart({
               <tr key={fullLabel(r)}>
                 <td>{fullLabel(r)}</td>
                 <td>{valueFormat(r.value)}</td>
+                {ranged && <td>{r.range && `${valueFormat(r.range[0])} to ${valueFormat(r.range[1])}`}</td>}
               </tr>
             ))}
           </tbody>
@@ -388,7 +397,15 @@ export function BarChart({
               rx={Math.min(5, w / 2)}
               className={`rchart__bar ${r.value < 0 ? 'is-below' : ''}`}
             />
-            <text x={Math.max(x(r.value), x(0)) + 10} y={y + dims.drop + 6} className="rchart__value">
+            {r.range &&
+              ['rchart__range rchart__range--edge', 'rchart__range'].map((c) => (
+                <path
+                  key={c}
+                  className={c}
+                  d={`M${x(r.range![0])} ${y + dims.drop}H${x(r.range![1])}M${x(r.range![0])} ${y + dims.drop - 8}v16M${x(r.range![1])} ${y + dims.drop - 8}v16`}
+                />
+              ))}
+            <text x={Math.max(x(r.range?.[1] ?? r.value), x(0)) + 10} y={y + dims.drop + 6} className="rchart__value">
               {r.note ?? valueFormat(r.value)}
             </text>
           </g>
@@ -403,5 +420,132 @@ export function BarChart({
         />
       )}
     </Frame>
+  )
+}
+
+export interface LineSeries {
+  label: string
+  /** one value per point on the x axis */
+  values: number[]
+  highlight?: boolean
+}
+
+/** A running total over time: one line per group, named at its right-hand end. */
+export function LineChart({
+  series,
+  points,
+  xTitle,
+  yTicks,
+  format,
+  caption,
+}: {
+  series: LineSeries[]
+  /** the label under each point; an empty one draws no label */
+  points: { name: string; tick: string }[]
+  xTitle: string
+  yTicks: number[]
+  format: (n: number) => string
+  caption: string
+}) {
+  const [at, setAt] = useState<number | null>(null)
+  const [ref, dims] = useDims()
+  const seen = useSeen(ref)
+  const small = dims.w < 480
+  const left = 46
+  const right = dims.w - (small ? 86 : 120)
+  const h = 320
+  const top = 24
+  const base = h - 54
+  const yMax = yTicks[yTicks.length - 1]
+  const px = (i: number) => left + (i / (points.length - 1)) * (right - left)
+  const py = (v: number) => base - (v / yMax) * (base - top)
+  const step = (right - left) / (points.length - 1)
+  return (
+    <figure className={`rchart ${seen ? 'is-seen' : ''}`}>
+      <div className="rchart__poster">
+        <div ref={ref}>
+          <svg width={dims.w} height={h} viewBox={`0 0 ${dims.w} ${h}`} role="img" aria-label={caption}>
+            {yTicks.map((v) => (
+              <g key={v}>
+                <line x1={left} x2={right} y1={py(v)} y2={py(v)} className={v === 0 ? 'rchart__zero' : 'rchart__grid'} />
+                <text x={left - 8} y={py(v) + 4} textAnchor="end" className="rchart__tick">
+                  {format(v)}
+                </text>
+              </g>
+            ))}
+            {points.map((p, i) => (
+              <text key={p.name} x={px(i)} y={base + 20} textAnchor="middle" className="rchart__tick">
+                {p.tick}
+              </text>
+            ))}
+            <text x={(left + right) / 2} y={h - 8} textAnchor="middle" className="rchart__tick">
+              {xTitle}
+            </text>
+            {series.map((s) => (
+              <g key={s.label} className={`rchart__series ${s.highlight ? 'is-hi' : ''}`}>
+                <polyline points={s.values.map((v, i) => `${px(i)},${py(v)}`).join(' ')} className="rchart__lineedge" />
+                <polyline points={s.values.map((v, i) => `${px(i)},${py(v)}`).join(' ')} className="rchart__line" />
+                <text x={right + 10} y={py(s.values[s.values.length - 1]) - 2} className="rchart__value">
+                  {format(s.values[s.values.length - 1])}
+                </text>
+                <text x={right + 10} y={py(s.values[s.values.length - 1]) + 15} className="rchart__tick">
+                  {s.label}
+                </text>
+              </g>
+            ))}
+            {at !== null && (
+              <g pointerEvents="none">
+                <line x1={px(at)} x2={px(at)} y1={top} y2={base} className="rchart__ref" />
+                {series.map((s) => (
+                  <circle key={s.label} cx={px(at)} cy={py(s.values[at])} r={6} className="rchart__dot" />
+                ))}
+                <Tip
+                  x={px(at)}
+                  y={top + 46}
+                  width={dims.w}
+                  text={`${points[at].name}: ${series.map((s) => `${s.label} ${format(s.values[at])}`).join(', ')}`}
+                />
+              </g>
+            )}
+            {points.map((p, i) => (
+              <rect
+                key={p.name}
+                x={px(i) - step / 2}
+                y={top}
+                width={step}
+                height={base - top}
+                className="rchart__hit"
+                onMouseEnter={() => setAt(i)}
+                onMouseLeave={() => setAt(null)}
+                onClick={() => setAt(i)}
+              />
+            ))}
+          </svg>
+        </div>
+      </div>
+      <details className="rchart__table">
+        <summary className="mono">See the numbers</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>{xTitle}</th>
+              {series.map((s) => (
+                <th key={s.label}>{s.label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {points.map((p, i) => (
+              <tr key={p.name}>
+                <td>{p.name}</td>
+                {series.map((s) => (
+                  <td key={s.label}>{format(s.values[i])}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    </figure>
   )
 }

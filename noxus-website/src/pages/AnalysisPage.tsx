@@ -1,5 +1,7 @@
 import { BlackTaxReport } from './reports/BlackTaxReport'
+import { DrivingCentresReport } from './reports/DrivingCentresReport'
 import { Gta6Report } from './reports/Gta6Report'
+import { IsekaiSeasonsReport } from './reports/IsekaiSeasonsReport'
 import { ShiftPayReport } from './reports/ShiftPayReport'
 
 // Picks a report by slug. Each report is its own file in ./reports, built from the
@@ -7,6 +9,8 @@ import { ShiftPayReport } from './reports/ShiftPayReport'
 // data/analyses.ts, its file in ./reports, and a line here.
 
 const reports = new Map<string, () => JSX.Element>([
+  ['driving-test-centres', DrivingCentresReport],
+  ['isekai-seasons', IsekaiSeasonsReport],
   ['black-tax', BlackTaxReport],
   ['shift-pay', ShiftPayReport],
 ])

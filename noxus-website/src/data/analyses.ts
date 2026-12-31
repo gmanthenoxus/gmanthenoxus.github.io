@@ -300,8 +300,69 @@ export const gta6 = {
   us: { total: 729.98 },
 }
 
+export const isekaiSeasons = {
+  meta: {
+    slug: 'isekai-seasons',
+    lane: 'anime',
+    title: 'Will your isekai get a second season?',
+    dek: '35 years of TV anime, counted to see if isekai get left hanging more than everything else.',
+    date: '2026-12-31',
+    repo: 'https://github.com/gmanthenoxus/isekai-seasons-analysis',
+  } satisfies Analysis,
+
+  // The figures live in data/isekaiSeasons.ts, which the analysis repo writes.
+  sources: [
+    {
+      name: 'anime-offline-database, final release, July 2026',
+      url: 'https://github.com/manami-project/anime-offline-database',
+      note: 'Every show, its dates, score, tags and related shows. Open Database License.',
+    },
+    {
+      name: 'Wikipedia: Isekai',
+      url: 'https://en.wikipedia.org/wiki/Isekai',
+      note: "What counts as isekai. Each show's own page was the second check on its season dates.",
+    },
+    {
+      name: 'Anime News Network: The state of isekai anime',
+      url: 'https://www.animenewsnetwork.com/feature/2025-01-22/the-state-of-isekai-anime/.219776',
+      note: 'How many isekai get made each year, if you want that side of it.',
+    },
+    {
+      name: 'The list, code and data steps: isekai-seasons-analysis on GitHub',
+      url: 'https://github.com/gmanthenoxus/isekai-seasons-analysis',
+      note: 'Every show, every yes and no, every script.',
+    },
+  ] satisfies Source[],
+}
+
+export const drivingCentres = {
+  meta: {
+    slug: 'driving-test-centres',
+    lane: 'sneakers',
+    home: 'life',
+    title: 'Is it the driving test centre, or the people who use it?',
+    dek: 'Some centres pass far more people than others. I checked how much of that is down to who turns up.',
+    date: '2026-12-31',
+    repo: 'https://github.com/gmanthenoxus/driving-test-centres-analysis',
+  } satisfies Analysis,
+
+  // The figures live in data/drivingCentres.ts, which the analysis repo writes.
+  sources: [
+    {
+      name: 'DVSA: car driving test data by test centre, to March 2026',
+      url: 'https://www.gov.uk/government/statistical-data-sets/car-driving-test-data-by-test-centre',
+      note: 'Every test and pass by centre, age, sex and first attempt. Tables DRT122A, C, D and F. Open Government Licence v3.0.',
+    },
+    {
+      name: 'The code and data steps: driving-test-centres-analysis on GitHub',
+      url: 'https://github.com/gmanthenoxus/driving-test-centres-analysis',
+      note: 'Every centre, every script, every check.',
+    },
+  ] satisfies Source[],
+}
+
 // Newest first: Writing and the analysis index list them in this order.
-const written: Analysis[] = [blackTax.meta, gta6.meta, shiftPay.meta]
+const written: Analysis[] = [drivingCentres.meta, isekaiSeasons.meta, blackTax.meta, gta6.meta, shiftPay.meta]
 
 /** What the site lists. Parked reports are left out. */
 export const analyses = written.filter((a) => !a.parked)

@@ -53,7 +53,9 @@ export const things: Thing[] = [...apps, ...reports, ...toys, ...reads, ...pages
 
 export const pairs: [string, string][] = [
   ['#/builds/evenweek', '#/analysis/shift-pay'],
+  ['#/analysis/isekai-seasons', '#/lanes/anime/isekai'],
   ['#/analysis/black-tax', '#/analysis/shift-pay'],
+  ['#/analysis/driving-test-centres', '#/analysis/shift-pay'],
   ['#/builds/sporelo', '#/writing/built-it-five-times'],
   ['#/builds/dead-or-injured', '#/lanes/games/handle'],
   ['#/writing/built-it-five-times', '#/lanes/tech/freeze'],

@@ -29,11 +29,11 @@ Things that affect me: my own work and life, business lessons from what I'm buil
 
 | Block | Job | File |
 | --- | --- | --- |
-| Guess first | Hook: reader commits to a number, then sees the real one | The report's own picture (`HourClock.tsx` for shift pay, `SaveUp.tsx` for GTA 6, `PhonePeople.tsx` for black tax). They share `Picture.css` for the frame and `lib/reveal.ts` for the timing. `GuessFirst.tsx` for reports that don't have one yet |
+| Guess first | Hook: reader commits to a number, then sees the real one | The report's own picture (`HourClock.tsx` for shift pay, `SaveUp.tsx` for GTA 6, `PhonePeople.tsx` for black tax, `HundredShows.tsx` for isekai, `SwapCrowds.tsx` for driving tests). They share `Picture.css` for the frame and `lib/reveal.ts` for the timing. `GuessFirst.tsx` for reports that don't have one yet |
 | Hours wall | One square per hour, pick a job | `HoursWall.tsx` |
 | What about you | Personal: reader's own numbers | `YourNumbers.tsx` (shift-pay specific for now) |
 | Play with it | Toy: change the rules, watch the result | `Sandbox.tsx` (shift-pay specific for now) |
-| Charts | StripChart and ScatterGroups in `CountryCharts.tsx`. RangeChart and BarChart, drawn on first view, hover tips, "See the numbers" table | `Charts.tsx` |
+| Charts | StripChart and ScatterGroups in `CountryCharts.tsx`. RangeChart, BarChart and LineChart, drawn on first view, hover tips, "See the numbers" table | `Charts.tsx` |
 
 If a topic has no natural sandbox, ship two good interactions rather than a forced third.
 
@@ -52,7 +52,10 @@ Asked for by Moses, 31 December 2026: standard charts, picked for the question, 
 | Do two numbers move together? | Scatter, one dot per item. If something else could explain it, the same scatter once per group on the same scales (`ScatterGroups`) |
 | How do groups compare, and how spread out are they? | One dot per item with the typical one marked (`StripChart`) |
 | One amount per item, nothing hidden behind it | Bars from zero (`BarChart`) |
+| Is it the same ones year after year? | One dot per item, this year against last, same scale both ways (`YearScatter`) |
 | Low to high for each item | Range (`RangeChart`) |
+| A share worked out from a sample | Bars from zero with an error bar for the likely range (`BarChart` with `range`) |
+| A running total over time | One line per group, named at its end (`LineChart`) |
 | A percentage | 100 people |
 | Numbers that came from different questions | No chart. A list with each question written out |
 
