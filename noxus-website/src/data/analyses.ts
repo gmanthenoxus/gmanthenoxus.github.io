@@ -305,7 +305,7 @@ export const isekaiSeasons = {
     slug: 'isekai-seasons',
     lane: 'anime',
     title: 'Will your isekai get a second season?',
-    dek: 'I counted 35 years of TV anime to see if isekai get left hanging more than everything else.',
+    dek: '35 years of TV anime, counted to see if isekai get left hanging more than everything else.',
     date: '2026-12-31',
     repo: 'https://github.com/gmanthenoxus/isekai-seasons-analysis',
   } satisfies Analysis,
@@ -328,7 +328,7 @@ export const isekaiSeasons = {
       note: 'How many isekai get made each year, if you want that side of it.',
     },
     {
-      name: 'My list, code and data steps: isekai-seasons-analysis on GitHub',
+      name: 'The list, code and data steps: isekai-seasons-analysis on GitHub',
       url: 'https://github.com/gmanthenoxus/isekai-seasons-analysis',
       note: 'Every show, every yes and no, every script.',
     },

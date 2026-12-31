@@ -240,7 +240,7 @@ export const byEra = [
 
 export const fragile = [
   {
-    "choice": "my rules",
+    "choice": "main rules",
     "isekai_shows": 158.0,
     "isekai_pct": 20.2,
     "other_shows": 2388.0,
@@ -290,7 +290,7 @@ export const fragile = [
     "high": 19.8
   },
   {
-    "choice": "site tag instead of my list",
+    "choice": "site tag instead of this list",
     "isekai_shows": 286.0,
     "isekai_pct": 17.6,
     "other_shows": 2260.0,

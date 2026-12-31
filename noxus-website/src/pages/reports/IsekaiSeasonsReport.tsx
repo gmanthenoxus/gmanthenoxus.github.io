@@ -16,19 +16,19 @@ const total = isekai.shows + other.shows
 const wait = (seasons: number) => byWait.find((w) => w.seasons_after === seasons)!
 const thirdYear = wait(12).isekai_returned - wait(8).isekai_returned
 const choice = (name: string) => fragile.find((f) => f.choice === name)!
-const tag = choice('site tag instead of my list')
+const tag = choice('site tag instead of this list')
 const first = choice('first list, 2010 to spring 2023')
 const clear = fragile.filter((f) => f.low > 0).length
 const noughties = byEra.find((e) => e.years === '2000 to 2009')!
 
 const choices: [string, string][] = [
-  ['my rules', 'My rules'],
+  ['main rules', 'Main rules'],
   ['four years instead of three', 'Wait four years'],
   ['borderline titles left out', 'Only clear isekai'],
   ['split seasons count as returns', 'Count split seasons'],
   ['game worlds are not isekai', 'No game worlds'],
-  ['site tag instead of my list', "Fan sites' tag"],
-  ['first list, 2010 to spring 2023', 'My first list'],
+  ['site tag instead of this list', "Fan sites' tag"],
+  ['first list, 2010 to spring 2023', 'First list'],
 ]
 
 export function IsekaiSeasonsReport() {
@@ -99,7 +99,7 @@ export function IsekaiSeasonsReport() {
           {pct(byScore[4].all_pct)}. That's a much bigger gap than isekai against the rest.
         </p>
         <p>
-          When I compare isekai with shows of similar age, score and length, isekai are still{' '}
+          Next to shows of similar age, score and length, isekai are still{' '}
           {Math.round(matched.gap_points)} points ahead, but by then it could be luck.
         </p>
         <BarChart
@@ -129,7 +129,7 @@ export function IsekaiSeasonsReport() {
           {pct(wait(8).other_pct)}. The third year is where isekai pull away and reach {pct(wait(12).isekai_pct)}. That's{' '}
           {thirdYear} shows, so call it a pattern, not a rule.
         </p>
-        <p>Some took longer than that. Re:Zero and The Rising of the Shield Hero both missed my three-year cut.</p>
+        <p>Some took longer than that. Re:Zero and The Rising of the Shield Hero both missed the three-year cut.</p>
         <LineChart
           caption={`Running share of shows with a second season. After two years, isekai ${pct(wait(8).isekai_pct)} and others ${pct(wait(8).other_pct)}. After three years, isekai ${pct(wait(12).isekai_pct)} and others ${pct(wait(12).other_pct)}.`}
           points={byWait.map((w) => ({
@@ -149,8 +149,8 @@ export function IsekaiSeasonsReport() {
 
       <Finding n={4} title="It depends what you call isekai">
         <p>
-          I made the list by hand: someone from our world ends up living in another one. Trapped in a game counts. A demon
-          lord working in fast food in Tokyo doesn't.
+          The rule: someone from our world ends up living in another one. Trapped in a game counts. A demon lord
+          working in fast food in Tokyo doesn't. Claude, an AI, sorted the shows by that rule.
         </p>
         <p>
           Fan sites use the tag more loosely, on {tag.isekai_shows} shows. With their tag the lead drops to about{' '}
@@ -190,7 +190,7 @@ export function IsekaiSeasonsReport() {
       <SimilarShows />
 
       <p>
-        Which of the {shelf.length} shouldn't be on my list, and which one still needs a second season? Tell me on LinkedIn.
+        Which of the {shelf.length} shouldn't be on the list, and which one still needs a second season? Tell me on LinkedIn.
       </p>
 
       <ReportCta repo={meta.repo} />
@@ -207,8 +207,8 @@ export function IsekaiSeasonsReport() {
           seasons and spin-offs don't count. Neither does a second half that starts within nine months.
         </li>
         <li>
-          The anime database links related shows but doesn't say which one is a sequel. I matched them by link and by name,
-          then went through the matches and fixed the wrong ones by hand. I checked all {isekai.shows} isekai against a
+          The anime database links related shows but doesn't say which one is a sequel. Claude matched them by link and by
+          name, read through the matches and corrected the wrong ones. It looked up all {isekai.shows} isekai in a
           second source too.
         </li>
         <li>
@@ -217,12 +217,13 @@ export function IsekaiSeasonsReport() {
           {pct(isekai.pct)}. The show builder leaves those newer shows out.
         </li>
         <li>
-          I set the rules before I worked out any results. My first list stopped at {first.isekai_shows} isekai, from 2010 to
-          spring 2023, and the lead was {Math.round(first.gap_points)} points. I made the list longer after seeing that, with
+          I picked the question and signed off the rules before there were any results. Claude did the sorting and the sums.
+          The first list stopped at {first.isekai_shows} isekai, from 2010 to
+          spring 2023, and the lead was {Math.round(first.gap_points)} points. I asked for a longer list after seeing that, with
           the same rules. Both are in the last chart.
         </li>
         <li>
-          The likely range is a 95% interval. For the gaps, I redrew the shows at random 1,000 times and kept the middle 95%.
+          The likely range is a 95% interval. For the gaps, the shows were redrawn at random 1,000 times and the middle 95% kept.
         </li>
         <li>
           The bars are shares of a whole, so they start at zero. The waiting chart is a running total, so it's a line. The
