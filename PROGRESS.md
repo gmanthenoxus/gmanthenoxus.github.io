@@ -220,3 +220,8 @@ horizontal overflow at 877px) but that is hazard removal, not a mobile pass.
 - Character sheet: six drawn characters (`src/cards/figures.ts`, shared by the quiz and the card). The card went from a 25-square grid to a picture, a name and three beats. Anything on a card has to read at about 310px wide.
 - Isekai check: twelve titles at a time, equal tiles, a wall of 60 squares. The list itself hasn't changed.
 - Court name and playing days are off the site (PR 5). A test stops them coming back.
+
+## 31 December 2026: a touch on every other page (0.5.0)
+
+- Noxus asked for the anime page's touch across the site. Each passion has a scene from its own story, and Writing, Analysis, About, Contact and Work have small drawings. App pages already had something to play with, so they're unchanged.
+- The 49 Project Quest shows this site with its seven passions, the part that stayed. Never a failure picture.

@@ -18,3 +18,5 @@
   border: var(--border);
   border-radius: 10px;
 }
+
+.work .spot { width: clamp(92px, 16vw, 170px); padding: 6px; }

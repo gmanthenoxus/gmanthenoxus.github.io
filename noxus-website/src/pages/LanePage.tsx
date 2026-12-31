@@ -4,6 +4,7 @@ import { laneBySlug, lanes } from '../data/lanes'
 import { thingsIn } from '../data/links'
 import { Tagline } from '../ui/primitives'
 import { LaneMark } from '../ui/Icon'
+import { Scene } from '../ui/Scene'
 import { ThingList } from '../components/ThingList'
 import { IsekaiCheck } from '../components/IsekaiCheck'
 import { LaneNowBlock } from '../components/LaneNowBlock'
@@ -72,6 +73,7 @@ export function LanePage({ slug, toy }: { slug: string; toy?: string }) {
             </p>
           </div>
           {lane.now && <LaneNowBlock now={lane.now} lane={lane.slug} />}
+          {!lane.start && <Scene lane={lane.slug} />}
         </div>
       </header>
       <div className="wrap">
@@ -80,7 +82,10 @@ export function LanePage({ slug, toy }: { slug: string; toy?: string }) {
             <div className="section-head">
               <h2 id="start-h">How it started</h2>
             </div>
-            <p className="lane-start">{lane.start}</p>
+            <div className="lane-story">
+              <Scene lane={lane.slug} />
+              <p className="lane-start">{lane.start}</p>
+            </div>
           </section>
         )}
 

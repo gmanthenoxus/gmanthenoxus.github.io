@@ -207,3 +207,24 @@ test('what you type is readable when the device is set to dark', async ({ page }
     expect(bad, at).toEqual([])
   }
 })
+
+test('every passion, report and post has its own drawing, and the menu stays on one line on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  for (const lane of ['sports', 'anime', 'games', 'music', 'tech', 'fitness', 'sneakers', 'life']) {
+    await page.goto(`/#/lanes/${lane}`)
+    await expect(page.locator(`div.scene[data-lane=${lane}]`)).toHaveCount(1)
+  }
+  await page.goto('/#/writing')
+  const cards = page.locator('main a.raised')
+  expect(await cards.count()).toBeGreaterThan(3)
+  await expect(page.locator('main a.raised > .spot')).toHaveCount(await cards.count())
+  const tops = await page.locator('.nav__links a').evaluateAll((all) => all.map((a) => a.getBoundingClientRect().top))
+  expect(new Set(tops).size).toBe(1)
+})
+
+test('with motion turned off, a scene goes straight to its last frame', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#/lanes/sports')
+  expect(await page.locator('.go--shot').evaluate((el) => el.getAnimations().length)).toBe(0)
+  await expect(page.locator('.go--shot')).toHaveCSS('transform', 'none')
+})
