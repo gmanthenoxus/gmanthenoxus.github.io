@@ -1,4 +1,6 @@
+import './ContactPage.css'
 import { Card, Tagline } from '../ui/primitives'
+import { Scene } from '../ui/Scene'
 import { countsVisits } from '../lib/visits'
 
 // No contact FORM, deliberately. The site has no server, so a form would either
@@ -39,16 +41,19 @@ export function ContactPage() {
   return (
     <>
       <div className="wrap">
-        <section className="section" style={{ borderTop: 0 }}>
-          <Tagline>Contact</Tagline>
-          <h1 style={{ fontSize: 'clamp(2.4rem,6.5vw,4.6rem)', marginTop: 16 }}>
-            Got something
-            <br />
-            worth building?
-          </h1>
-          <p className="lede" style={{ marginTop: 22 }}>
-            Jobs, freelance work, or an idea you want built.
-          </p>
+        <section className="section contact-top" style={{ borderTop: 0 }}>
+          <div>
+            <Tagline>Contact</Tagline>
+            <h1 style={{ fontSize: 'clamp(2.4rem,6.5vw,4.6rem)', marginTop: 16 }}>
+              Got something
+              <br />
+              worth building?
+            </h1>
+            <p className="lede" style={{ marginTop: 22 }}>
+              Jobs, freelance work, or an idea you want built.
+            </p>
+          </div>
+          <Scene lane="tech" of="contact" />
         </section>
 
         <section className="section" aria-label="Ways to reach me">

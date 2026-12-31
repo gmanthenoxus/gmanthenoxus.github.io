@@ -154,6 +154,7 @@ Three everyday moves, reused everywhere, plus one big moment per page (changed 2
 |---|---|
 | Home | The wall opens a passion in place |
 | Dead or Injured, Evenweek, Sporelo | The playable piece answers you |
+| Passions, Contact | The scene: one part of the drawing moves, once, when it comes on screen |
 
 **Reports get one more: the reveal** (29 December 2026). One signature moment per report, on its own picture, when the reader locks in a guess. Under 2 seconds, a tap skips to the end, and under reduced motion it goes straight to the result. Nothing else on that page moves in a new way.
 
@@ -175,6 +176,10 @@ All three no-op under `prefers-reduced-motion: reduce`. The ticker becomes stati
 Lucide, one set, no exceptions. Stroke weight `2.2` to match the heavy display type. Icons are functional only: if it does not aid comprehension, cut it.
 
 The seven passion marks are the only custom icons. They follow Lucide's 24px grid and 2.2 stroke so they sit correctly beside library icons.
+
+### Drawings
+
+Not icons, so the icon rules don't cover them. Flat shapes, an ink outline, and the passion's colour for the thing that matters. A big one is a scene (`src/ui/Scene.tsx`), drawn from that page's own true story. A small one is a spot (`src/ui/Spot.tsx`), beside a title. No people who look like a real person.
 
 **No emoji anywhere on this site**, as UI, as decoration, or in body copy. This inherits from the global icon rule and from `ME.md`.
 

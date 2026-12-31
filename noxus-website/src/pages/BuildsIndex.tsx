@@ -1,6 +1,7 @@
 import './BuildsIndex.css'
 import { projects } from '../data/projects'
 import { Badge, Stamp, Tagline } from '../ui/primitives'
+import { Spot } from '../ui/Spot'
 
 // The proof page. Stalled entries appear here alongside shipped ones, deliberately:
 // a builds index that only lists successes is a brochure.
@@ -30,6 +31,7 @@ export function BuildsIndex() {
                   className="raised card work"
                 >
                   {p.shot && <img className="work__shot" src={p.shot.src} alt="" width={780} height={1520} />}
+                  <Spot name={p.slug} lane={p.lane} />
                   <div>
                   <div
                     style={{

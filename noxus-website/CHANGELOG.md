@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 (31 December 2026)
+
+- Every passion has a drawing of its own story, and one part of it moves when you get to it.
+- Every report and post has a small drawing beside it. So does each step of how I work.
+- Contact has a drawing. The 49 Project Quest shows what stayed from it: the seven passions.
+- The menu fits on one line on a phone.
+
 ## 0.4.0 (31 December 2026)
 
 - Character sheet: a drawing for each of the six roles, a shadow behind every question, and a card you can read on a phone.

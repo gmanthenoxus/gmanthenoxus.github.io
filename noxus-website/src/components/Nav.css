@@ -57,3 +57,9 @@
   outline: 3px solid var(--paper);
   outline-offset: 2px;
 }
+
+/* All five links on one line on a phone. */
+@media (max-width: 440px) {
+  .nav__links { gap: 0; margin-inline: -8px; }
+  .nav__links a { padding: 9px 8px; letter-spacing: 0.02em; }
+}

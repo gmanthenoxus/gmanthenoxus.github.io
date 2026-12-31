@@ -1,6 +1,7 @@
 import { posts, wordCount } from '../data/posts'
 import { analyses } from '../data/analyses'
 import { EmptyState, Stamp, Tagline } from '../ui/primitives'
+import { Spot } from '../ui/Spot'
 
 // Analysis pieces live under Writing until three exist (SITE-PLAN): then they get their
 // own nav item. Until then this is the way in, so they sit first: they're the newest
@@ -30,14 +31,16 @@ export function WritingIndex() {
                 <li key={a.slug} style={{ marginBottom: 12 }}>
                   <a
                     href={`#/analysis/${a.slug}`}
-                    className="raised card card--lane"
+                    className="raised card card--lane with-spot"
                     data-lane={a.lane}
-                    style={{ display: 'block', textDecoration: 'none' }}
                   >
+                    <Spot name={a.slug} lane={a.lane} />
+                    <div>
                     <h2 style={{ fontSize: '1.6rem' }}>{a.title}</h2>
                     <p style={{ fontWeight: 500, marginTop: 8 }}>{a.dek}</p>
                     <div style={{ marginTop: 12 }}>
                       <Stamp date={a.date} />
+                    </div>
                     </div>
                   </a>
                 </li>
@@ -58,9 +61,10 @@ export function WritingIndex() {
                 <li key={p.slug} style={{ marginBottom: 12 }}>
                   <a
                     href={`#/writing/${p.slug}`}
-                    className="raised card"
-                    style={{ display: 'block', textDecoration: 'none' }}
+                    className="raised card with-spot"
                   >
+                    <Spot name={p.slug} lane={p.lane} />
+                    <div>
                     <h2 style={{ fontSize: '1.6rem' }}>{p.title}</h2>
                     <p style={{ fontWeight: 500, marginTop: 8 }}>{p.dek}</p>
                     <div
@@ -76,6 +80,7 @@ export function WritingIndex() {
                       <span className="mono" style={{ opacity: 0.82 }}>
                         {wordCount(p)} words
                       </span>
+                    </div>
                     </div>
                   </a>
                 </li>
